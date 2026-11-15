@@ -1,0 +1,61 @@
+---
+import '../styles/tokens.css';
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+
+const t = {
+  en: { title: 'Kage · your Docker port guardian', desc: 'Kage finds the Docker ports your firewall thinks it is blocking and warns you on your phone.', skip: 'Skip to content', nav: 'Language' },
+  es: { title: 'Kage · tu guardián de puertos Docker', desc: 'Kage encuentra los puertos de Docker que tu firewall cree estar bloqueando y te avisa al móvil.', skip: 'Saltar al contenido', nav: 'Idioma' },
+}[lang];
+const site = Astro.site ?? new URL('http://localhost:4321');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{t.title}</title>
+    <meta name="description" content={t.desc}/>
+    <meta name="theme-color" content="#F4EFE6"/>
+    <link rel="icon" type="image/svg+xml" href="/brand/icon.svg"/>
+    <link rel="canonical" href={new URL(lang === 'es' ? '/es/' : '/', site)}/>
+    <link rel="alternate" hreflang="en" href={new URL('/', site)}/>
+    <link rel="alternate" hreflang="es" href={new URL('/es/', site)}/>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header>
+      <a class="brand" href={lang === 'es' ? '/es/' : '/'}>kage</a>
+      <nav aria-label={t.nav}>
+        <a href="/" lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+        <a href="/es/" lang="es" hreflang="es" aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+      </nav>
+    </header>
+    <main id="main"><slot/></main>
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-ui); line-height: 1.5; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<style>
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1120px; margin-inline: auto; padding: var(--space-3) var(--space-4); min-height: 72px;
+  }
+  .brand { font: 700 var(--text-lg) var(--font-display); color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+  nav { display: flex; gap: var(--space-1); }
+  nav a {
+    display: grid; place-items: center; min-width: 44px; min-height: 44px;
+    font: 600 var(--text-sm) var(--font-ui); color: var(--fg-muted); text-decoration: none; border-radius: var(--radius-sm);
+  }
+  nav a[aria-current] { color: var(--fg); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .skip { position: absolute; left: var(--space-3); top: -100px; background: var(--ink); color: var(--paper); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+  .skip:focus { top: var(--space-3); }
+</style>

@@ -1,0 +1,291 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+
+// Findings shown in the terminal are the real expected results of the reference
+// example "Homelab con problemas" (kage testdata: 28 findings, grade F). Nothing is invented.
+const rows = [
+  { sev: 'CRIT', svc: 'db', rule: 'R1', en: '3306 open to every interface', es: '3306 abierto en todas las interfaces' },
+  { sev: 'CRIT', svc: 'cache', rule: 'R1', en: '6379 open to every interface', es: '6379 abierto en todas las interfaces' },
+  { sev: 'CRIT', svc: 'portainer', rule: 'R2', en: 'Docker socket mounted', es: 'socket de Docker montado' },
+  { sev: 'CRIT', svc: 'portainer', rule: 'R3', en: 'runs privileged', es: 'corre en modo privilegiado' },
+  { sev: 'HIGH', svc: 'nextcloud', rule: 'R4', en: '8080 open to every interface', es: '8080 abierto en todas las interfaces' },
+  { sev: 'HIGH', svc: 'db', rule: 'R6', en: 'secret in plain text', es: 'secreto en texto plano' },
+];
+
+const t = {
+  en: {
+    status: 'In development. Not released yet.',
+    h1: 'What does an attacker see on your server?',
+    sub: 'Kage is a small CLI that finds the Docker ports your firewall thinks it is blocking, and warns you on your phone when a new one opens.',
+    cta: 'See what Kage finds',
+    intruder: 'Intruder Mode',
+    intruderHint: 'Switch it on to see the same server from outside.',
+    termNote: 'Design preview of the CLI output. Results are the real ones for this example file.',
+    summary: 'kage · 5 services · grade F (0/100)',
+    more: '+ 22 more findings',
+    big: 'Docker doesn’t ask your firewall for permission.',
+    probTitle: 'Why your firewall is not enough',
+    prob: [
+      ['UFW says “blocked”', 'You deny incoming traffic and the status looks clean.'],
+      ['Docker opens its own door', 'Publishing a port adds rules in Docker’s own chain, which runs before the ones UFW manages.'],
+      ['The port is on the Internet', 'A line like "3306:3306" exposes your database to anyone who can reach the host.'],
+    ],
+    phoneTitle: 'Kage warns you on your phone',
+    phoneSub: 'A container starts with an open door. You get a message with buttons. One tap closes it, and every action can be undone.',
+    alertHead: 'Kage · homelab',
+    alertBody: 'db publishes 3306 on every interface. Docker bypasses UFW, so it is reachable from outside.',
+    close: 'Close door', stop: 'Stop', intended: 'It’s intended', undo: 'Undo',
+    closed: 'Door closed. 3306 now answers only to localhost, your LAN and Tailscale.',
+    stateOpen: 'Exposed', stateClosed: 'Safe',
+    phoneNote: 'Simulation. The real guardian uses your own Telegram bot and never opens a port to receive commands.',
+    installTitle: 'Install',
+    installSoon: 'Coming soon. Kage is being built in the open; there is no installer to run yet.',
+    faqTitle: 'Questions',
+    faq: [
+      ['Does my compose file leave my machine?', 'No. The CLI reads it locally. Kage has no cloud service and no telemetry.'],
+      ['Does Kage open any port?', 'No. The guardian talks to Telegram with outgoing long polling only.'],
+      ['Can someone else press the buttons?', 'Each button carries a signed, single-use token that expires in 10 minutes, and only your paired chat is accepted.'],
+      ['Does it need root?', 'It needs access to the Docker socket, and you should know that the docker group is equivalent to root. Kage runs a closed menu of actions and never executes free-form commands.'],
+      ['Which systems does it support?', 'Version 1 targets Ubuntu and Debian with UFW. On other setups it will say so clearly instead of guessing.'],
+      ['What does it cost?', 'Nothing. Kage will be open source under Apache-2.0.'],
+    ],
+    footer: 'kagebit · built locally in Barcelona',
+  },
+  es: {
+    status: 'En desarrollo. Aún no publicado.',
+    h1: '¿Qué ve un atacante en tu servidor?',
+    sub: 'Kage es una CLI pequeña que encuentra los puertos de Docker que tu firewall cree estar bloqueando, y te avisa al móvil cuando se abre uno nuevo.',
+    cta: 'Mira lo que encuentra Kage',
+    intruder: 'Modo Intruso',
+    intruderHint: 'Enciéndelo para ver el mismo servidor desde fuera.',
+    termNote: 'Vista previa de diseño de la salida de la CLI. Los resultados son los reales de este archivo de ejemplo.',
+    summary: 'kage · 5 servicios · nota F (0/100)',
+    more: '+ 22 avisos más',
+    big: 'Docker no le pide permiso a tu firewall.',
+    probTitle: 'Por qué tu firewall no basta',
+    prob: [
+      ['UFW dice “bloqueado”', 'Deniegas el tráfico entrante y el estado sale limpio.'],
+      ['Docker abre su propia puerta', 'Publicar un puerto añade reglas en la cadena de Docker, que se evalúa antes que las que gestiona UFW.'],
+      ['El puerto está en Internet', 'Una línea como "3306:3306" expone tu base de datos a cualquiera que llegue al host.'],
+    ],
+    phoneTitle: 'Kage te avisa al móvil',
+    phoneSub: 'Un contenedor arranca con una puerta abierta. Te llega un mensaje con botones. Un toque la cierra, y toda acción se puede deshacer.',
+    alertHead: 'Kage · homelab',
+    alertBody: 'db publica el 3306 en todas las interfaces. Docker se salta UFW, así que es accesible desde fuera.',
+    close: 'Cerrar puerta', stop: 'Apagar', intended: 'Es intencionado', undo: 'Deshacer',
+    closed: 'Puerta cerrada. El 3306 solo responde a localhost, tu LAN y Tailscale.',
+    stateOpen: 'Expuesto', stateClosed: 'Seguro',
+    phoneNote: 'Simulación. El guardián real usa tu propio bot de Telegram y nunca abre un puerto para recibir órdenes.',
+    installTitle: 'Instalar',
+    installSoon: 'Próximamente. Kage se está construyendo; todavía no hay instalador que ejecutar.',
+    faqTitle: 'Preguntas',
+    faq: [
+      ['¿Mi compose sale de mi máquina?', 'No. La CLI lo lee en local. Kage no tiene servicio en la nube ni telemetría.'],
+      ['¿Kage abre algún puerto?', 'No. El guardián habla con Telegram solo con long polling saliente.'],
+      ['¿Puede otra persona pulsar los botones?', 'Cada botón lleva un token firmado de un solo uso que caduca en 10 minutos, y solo se acepta tu chat emparejado.'],
+      ['¿Necesita root?', 'Necesita acceso al socket de Docker, y conviene saber que el grupo docker equivale a root. Kage ejecuta un menú cerrado de acciones y nunca comandos libres.'],
+      ['¿Qué sistemas soporta?', 'La versión 1 apunta a Ubuntu y Debian con UFW. En otros entornos lo dirá con claridad en vez de suponer.'],
+      ['¿Cuánto cuesta?', 'Nada. Kage será código abierto con licencia Apache-2.0.'],
+    ],
+    footer: 'kagebit · hecho en local en Barcelona',
+  },
+}[lang];
+const sprite = '/brand/kage-states.svg';
+---
+
+<Base lang={lang}>
+  <section class="hero" id="scan" data-hero aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <p class="status"><span aria-hidden="true">●</span> {t.status}</p>
+        <h1 id="hero-title">{t.h1}</h1>
+        <p class="sub">{t.sub}</p>
+        <a class="btn" href="#how">{t.cta}</a>
+      </div>
+      <div class="stage">
+        <svg class="kage hero-kage" data-state="warn" viewBox="0 0 512 512" aria-hidden="true"><use data-hero-kage href={`${sprite}#kage-warn`}/></svg>
+        <div class="term" role="img" aria-label={t.termNote}>
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <pre><code><span class="prompt">$</span> kage scan --file docker-compose.yml
+
+  <b>{t.summary}</b>
+
+{rows.map((r) => <span class={`row ${r.sev.toLowerCase()}`}>{`  ${r.sev}  ${r.svc.padEnd(10)} ${r[lang].padEnd(lang === 'es' ? 38 : 30)} ${r.rule}\n`}</span>)}
+  <span class="dim">{t.more}</span></code></pre>
+        </div>
+        <div class="toggle">
+          <button type="button" class="switch" aria-pressed="false" data-intruder><span class="knob" aria-hidden="true"></span>{t.intruder}</button>
+          <p>{t.intruderHint}</p>
+        </div>
+        <p class="note">{t.termNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="big"><p class="wrap">{t.big}</p></section>
+
+  <section class="wrap" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">{t.probTitle}</h2>
+    <ol class="steps">
+      {t.prob.map(([title, body], i) => <li><span class="n" aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{body}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="wrap phone-sec" aria-labelledby="phone-title">
+    <div>
+      <h2 id="phone-title">{t.phoneTitle}</h2>
+      <p class="lead">{t.phoneSub}</p>
+      <p class="note">{t.phoneNote}</p>
+    </div>
+    <div class="phone" data-phone data-door="open">
+      <div class="msg">
+        <div class="msg-head">
+          <svg class="kage" viewBox="0 0 512 512" aria-hidden="true"><use data-phone-kage href={`${sprite}#kage-alert`}/></svg>
+          <strong>{t.alertHead}</strong>
+          <span class="state" data-state="alert" data-pill><span aria-hidden="true" data-pill-icon>✕</span> <span data-pill-text>{t.stateOpen}</span></span>
+        </div>
+        <p data-open>{t.alertBody}</p>
+        <p data-closed hidden>{t.closed}</p>
+        <div class="actions" data-open>
+          <button type="button" class="act primary" data-close>{t.close}</button>
+          <button type="button" class="act" disabled>{t.stop}</button>
+          <button type="button" class="act" disabled>{t.intended}</button>
+        </div>
+        <div class="actions" data-closed hidden><button type="button" class="act" data-undo>{t.undo}</button></div>
+      </div>
+      <p class="sr" aria-live="polite" data-live data-open-text={t.stateOpen} data-closed-text={t.stateClosed}></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="install" aria-labelledby="install-title">
+    <h2 id="install-title">{t.installTitle}</h2>
+    <p class="lead">{t.installSoon}</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="faq-title">
+    <h2 id="faq-title">{t.faqTitle}</h2>
+    <div class="faq">{t.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+
+  <footer class="wrap"><p>{t.footer}</p></footer>
+</Base>
+
+<style>
+  .wrap { max-width: 1120px; margin-inline: auto; padding-inline: var(--space-4); }
+  section.wrap { padding-block: var(--space-7); }
+  h2 { font: 700 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -0.02em; margin: 0 0 var(--space-4); text-wrap: balance; }
+  h3 { font: 700 var(--text-lg)/1.2 var(--font-display); margin: 0 0 var(--space-2); }
+  .lead { font-size: var(--text-lg); color: var(--fg-muted); max-width: 52ch; margin: 0; }
+  .note { font-size: var(--text-sm); color: var(--fg-muted); max-width: 52ch; margin: var(--space-3) 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* Hero: the only place the page goes to night. */
+  .hero { background: var(--bg); color: var(--fg); padding-block: var(--space-5) var(--space-7); transition: background-color 600ms var(--ease-out), color 600ms var(--ease-out); }
+  .hero-grid { display: grid; gap: var(--space-6); }
+  .status { display: inline-flex; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-4); font: 600 var(--text-sm) var(--font-ui); color: var(--warn-text); }
+  h1 { font: 700 clamp(2.5rem, 1.7rem + 3.2vw, 4.5rem)/1.05 var(--font-display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  .sub { font-size: var(--text-lg); color: var(--fg-muted); max-width: 40ch; margin: var(--space-4) 0 0; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: var(--space-5); padding: 0 var(--space-5);
+    background: var(--kage); color: var(--ink); font: 600 var(--text-lg) var(--font-ui); text-decoration: none; border-radius: var(--radius-full); }
+  .btn:hover { background: color-mix(in oklab, var(--kage) 94%, var(--ink)); }
+  .btn:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+  .stage { position: relative; padding-top: 72px; min-width: 0; }
+  .hero-kage { --kage-size: 112px; position: absolute; top: 0; right: var(--space-4); z-index: 1; }
+  .term { background: var(--ink); color: var(--paper); border-radius: var(--radius-md); border: 1px solid color-mix(in oklab, var(--paper) 16%, transparent); overflow: hidden; }
+  .term-bar { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid color-mix(in oklab, var(--paper) 12%, transparent); }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--paper) 28%, transparent); }
+  pre { margin: 0; padding: var(--space-3) var(--space-3) var(--space-4); overflow-x: auto; font: 13px/1.6 var(--font-mono); }
+  .prompt { color: var(--kage-soft); }
+  .dim { color: color-mix(in oklab, var(--paper) 60%, var(--ink)); }
+  .row { transition: color 600ms var(--ease-out); }
+  .row.crit { color: #ff8fa1; }
+  .row.high { color: var(--warn); }
+  .hero[data-theme="night"] .row.crit { color: var(--scarf); font-weight: 700; }
+  .hero[data-theme="night"] .term { box-shadow: 0 0 0 1px var(--scarf); }
+
+  .toggle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+  .toggle p { margin: 0; font-size: var(--text-sm); color: var(--fg-muted); }
+  .switch { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-3) 0 var(--space-2);
+    font: 600 var(--text-base) var(--font-ui); color: var(--fg); background: transparent; border: 1px solid currentColor; border-radius: var(--radius-full); cursor: pointer; }
+  .knob { width: 44px; height: 26px; border-radius: 999px; background: color-mix(in oklab, var(--fg) 22%, transparent); position: relative; transition: background-color var(--dur-base) var(--ease-out); }
+  .knob::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--fg); transition: transform var(--dur-base) var(--ease-out); }
+  .switch[aria-pressed="true"] .knob { background: var(--scarf); }
+  .switch[aria-pressed="true"] .knob::after { transform: translateX(18px); }
+
+  .big { background: var(--ink); color: var(--paper); padding-block: var(--space-8); }
+  .big p { font: 700 clamp(2.25rem, 1.2rem + 5vw, 5.5rem)/1 var(--font-display); letter-spacing: -0.03em; margin: 0 auto; text-wrap: balance; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .steps li { padding: var(--space-4); border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); border-radius: var(--radius-md); background: color-mix(in oklab, var(--paper) 60%, white); }
+  .steps p { margin: 0; color: var(--fg-muted); }
+  .n { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--space-3); border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 var(--text-sm) var(--font-mono); }
+  .steps li:last-child .n { background: var(--scarf-ink); }
+
+  .phone-sec { display: grid; gap: var(--space-5); align-items: center; }
+  .phone { width: min(100%, 340px); margin-inline: auto; padding: var(--space-5) var(--space-3); border-radius: 40px; background: var(--ink); border: 1px solid color-mix(in oklab, var(--ink) 60%, var(--paper)); }
+  .msg { background: var(--paper); color: var(--ink); border-radius: var(--radius-md); padding: var(--space-3); }
+  .msg-head { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+  .msg-head .kage { --kage-size: 40px; animation: none; flex: none; }
+  .msg-head .state { margin-left: auto; padding-inline: var(--space-2); }
+  .msg p { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+  .actions { display: grid; gap: var(--space-2); }
+  .actions[hidden] { display: none; }
+  .act { min-height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 600 var(--text-sm) var(--font-ui); cursor: pointer; }
+  .act.primary { background: var(--ink); color: var(--paper); }
+  .act:disabled { opacity: 0.4; cursor: default; }
+  .act:active:not(:disabled) { transform: translateY(1px); }
+
+  .faq { display: grid; gap: var(--space-2); max-width: 760px; }
+  details { border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); border-radius: var(--radius-md); padding: 0 var(--space-3); }
+  summary { cursor: pointer; padding: var(--space-3) 0; font: 600 var(--text-base) var(--font-ui); min-height: 48px; }
+  details p { margin: 0 0 var(--space-3); color: var(--fg-muted); max-width: 60ch; }
+  footer { padding-block: var(--space-6); color: var(--fg-muted); font-size: var(--text-sm); border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+  footer p { margin: 0; }
+
+  @media (min-width: 960px) {
+    .hero-grid { grid-template-columns: 42fr 58fr; align-items: center; }
+    .btn { display: inline-flex; }
+    pre { font-size: 14px; }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .phone-sec { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero, .row, .knob, .knob::after { transition: none; } }
+</style>
+
+<script>
+  const sprite = '/brand/kage-states.svg';
+  // Intruder Mode: day -> night on the hero only, and Kage goes on alert.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const sw = document.querySelector<HTMLButtonElement>('[data-intruder]');
+  const heroKage = document.querySelector('[data-hero-kage]');
+  sw?.addEventListener('click', () => {
+    const on = sw.getAttribute('aria-pressed') !== 'true';
+    sw.setAttribute('aria-pressed', String(on));
+    if (on) hero?.setAttribute('data-theme', 'night'); else hero?.removeAttribute('data-theme');
+    heroKage?.setAttribute('href', `${sprite}#kage-${on ? 'alert' : 'warn'}`);
+    heroKage?.parentElement?.setAttribute('data-state', on ? 'alert' : 'warn');
+  });
+
+  // Simulated phone: closing the door is instant and reversible.
+  const phone = document.querySelector<HTMLElement>('[data-phone]');
+  if (phone) {
+    const set = (closed: boolean) => {
+      phone.dataset.door = closed ? 'closed' : 'open';
+      phone.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => (el.hidden = closed));
+      phone.querySelectorAll<HTMLElement>('[data-closed]').forEach((el) => (el.hidden = !closed));
+      phone.querySelector('[data-phone-kage]')?.setAttribute('href', `${sprite}#kage-${closed ? 'safe' : 'alert'}`);
+      const live = phone.querySelector<HTMLElement>('[data-live]')!;
+      const text = closed ? live.dataset.closedText! : live.dataset.openText!;
+      phone.querySelector('[data-pill]')?.setAttribute('data-state', closed ? 'safe' : 'alert');
+      phone.querySelector('[data-pill-icon]')!.textContent = closed ? '✓' : '✕';
+      phone.querySelector('[data-pill-text]')!.textContent = text;
+      live.textContent = text;
+      phone.querySelector<HTMLElement>(closed ? '[data-undo]' : '[data-close]')?.focus();
+    };
+    phone.querySelector('[data-close]')?.addEventListener('click', () => set(true));
+    phone.querySelector('[data-undo]')?.addEventListener('click', () => set(false));
+  }
+</script>
