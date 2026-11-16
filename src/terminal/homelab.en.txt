@@ -1,0 +1,48 @@
+kage · homelab · 5 services
+Grade F  0/100
+
+ CRIT  R1  Database port open to every interface
+           cache :6379 · db :3306
+           Docker publishes this port past UFW. Anyone who can reach the host can talk to your database.
+           Bind it to localhost: "127.0.0.1:6379:6379", or remove the port and use an internal network.
+
+ CRIT  R2  Docker socket mounted inside the container
+           portainer
+           Whoever controls this container controls Docker, and Docker is root on the host. Read-only does not help.
+           Remove the mount. If the service really needs the Docker API, put a filtering socket proxy in front of it.
+
+ CRIT  R3  Container runs privileged
+           portainer
+           A privileged container has almost every host capability. Escaping it is trivial.
+           Remove `privileged: true` and add only the capabilities you need with `cap_add`.
+
+ HIGH  R6  Secret written in plain text
+           db MARIADB_ROOT_PASSWORD · nextcloud MYSQL_PASSWORD
+           The compose file ends up in git, backups and screenshots. The secret travels with it.
+           Move it to an `.env` file kept out of git and reference it as ${MARIADB_ROOT_PASSWORD}, or use Docker secrets.
+
+ HIGH  R4  Port open to every interface
+           nextcloud :8080 · portainer :9000
+           Docker publishes it past UFW. Fine for a public web server, a surprise for an admin panel.
+           If only this machine or your VPN needs it, bind it to 127.0.0.1 or to that interface. If it is meant to be public, mark it as intended.
+
+ MED   R7  Image uses :latest
+           cache · db · nextcloud · portainer · proxy
+           You do not know what you will run after the next pull, and you cannot roll back to it.
+           Pin a version tag, for example `redis:<version>`.
+
+ MED   R8  No memory limit
+           cache · db · nextcloud · portainer · proxy
+           One leaking container can take the whole machine down.
+           Set `mem_limit` to a value that fits your hardware.
+
+ LOW   R9  No healthcheck
+           cache · db · nextcloud · portainer · proxy
+           Docker says "running" even when the service inside has stopped answering.
+           Add a `healthcheck` that calls the service.
+
+ LOW   R10 No restart policy
+           cache · db · nextcloud · portainer · proxy
+           After a crash or a reboot the service stays down until someone notices.
+           Add `restart: unless-stopped`.
+

@@ -1,0 +1,48 @@
+kage · homelab · 5 servicios
+Nota F  0/100
+
+ CRIT  R1  Puerto de base de datos abierto en todas las interfaces
+           cache :6379 · db :3306
+           Docker publica este puerto saltándose UFW. Cualquiera que llegue al host puede hablar con tu base de datos.
+           Átalo a localhost: "127.0.0.1:6379:6379", o quita el puerto y usa una red interna.
+
+ CRIT  R2  Socket de Docker montado dentro del contenedor
+           portainer
+           Quien controle este contenedor controla Docker, y Docker es root en el host. Montarlo en solo lectura no ayuda.
+           Quita el montaje. Si el servicio necesita de verdad la API de Docker, pon delante un proxy de socket que filtre.
+
+ CRIT  R3  El contenedor corre en modo privilegiado
+           portainer
+           Un contenedor privilegiado tiene casi todas las capacidades del host. Escapar de él es trivial.
+           Quita `privileged: true` y añade solo las capacidades que necesites con `cap_add`.
+
+ HIGH  R6  Secreto escrito en texto plano
+           db MARIADB_ROOT_PASSWORD · nextcloud MYSQL_PASSWORD
+           El compose acaba en git, en copias de seguridad y en capturas. El secreto viaja con él.
+           Muévelo a un `.env` fuera de git y referéncialo como ${MARIADB_ROOT_PASSWORD}, o usa Docker secrets.
+
+ HIGH  R4  Puerto abierto en todas las interfaces
+           nextcloud :8080 · portainer :9000
+           Docker lo publica saltándose UFW. Bien para una web pública, una sorpresa para un panel de administración.
+           Si solo lo necesita esta máquina o tu VPN, átalo a 127.0.0.1 o a esa interfaz. Si debe ser público, márcalo como intencionado.
+
+ MED   R7  La imagen usa :latest
+           cache · db · nextcloud · portainer · proxy
+           No sabes qué vas a ejecutar tras el próximo pull, ni puedes volver atrás.
+           Fija una etiqueta de versión, por ejemplo `redis:<versión>`.
+
+ MED   R8  Sin límite de memoria
+           cache · db · nextcloud · portainer · proxy
+           Un contenedor con una fuga puede tumbar toda la máquina.
+           Pon un `mem_limit` acorde a tu hardware.
+
+ LOW   R9  Sin healthcheck
+           cache · db · nextcloud · portainer · proxy
+           Docker dice "running" aunque el servicio de dentro haya dejado de responder.
+           Añade un `healthcheck` que llame al servicio.
+
+ LOW   R10 Sin política de reinicio
+           cache · db · nextcloud · portainer · proxy
+           Tras un fallo o un reinicio, el servicio se queda caído hasta que alguien se dé cuenta.
+           Añade `restart: unless-stopped`.
+

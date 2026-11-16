@@ -2,7 +2,7 @@
   "name": "compose-city",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -13,22 +13,21 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
     "astro": "^7.4.12",
-    "three": "0.187.0",
-    "yaml": "2.9.1",
     "lz-string": "1.5.0",
-    "@fontsource/space-grotesk": "5.3.0",
-    "@fontsource/geist-sans": "5.3.0",
-    "@fontsource/geist-mono": "5.3.0"
+    "three": "0.187.0",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
-    "ajv": "8.20.0",
-    "vitest": "5.1.0",
-    "@playwright/test": "1.65.1",
-    "@axe-core/playwright": "4.14.0",
-    "@types/three": "0.187.0",
-    "lighthouse": "13.6.0",
     "@astrojs/check": "*",
-    "typescript": "*"
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "@types/three": "0.187.0",
+    "ajv": "8.20.0",
+    "lighthouse": "13.6.0",
+    "typescript": "*",
+    "vitest": "5.1.0"
   }
 }

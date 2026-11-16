@@ -6,7 +6,7 @@
 
 Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](../kage) command line tool gives, and the fix to copy.
 
-The page opens with a scroll story: scroll, and a small server is built, then night falls on it and the doors Docker left open light up. Every finding and grade in it is kage's real result for the example.
+The page opens with kage's real output for an example homelab, typed into a terminal, then shows why UFW does not see Docker's ports and how the grade climbs from F to A as each problem is fixed. Every finding and grade on the page is kage's real result.
 
 Everything runs in your browser. The file is never uploaded.
 

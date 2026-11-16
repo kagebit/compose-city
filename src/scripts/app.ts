@@ -10,7 +10,7 @@ import { CARD_H, CARD_W, drawCard } from '../lib/card';
 import { doorKey, layoutCity } from '../scene/layout';
 import type { City, Anchor } from '../scene/city';
 import type { Finding } from '../lib/types';
-import { startStory } from './story';
+import { startTerminal } from './terminal';
 
 const EXAMPLES: Record<string, string> = { homelab, 'ai-stack': aiStack, hardened };
 const SPRITE = '/brand/kage-states.svg';
@@ -153,7 +153,18 @@ for (const b of root.querySelectorAll<HTMLElement>('[data-example]')) {
   b.addEventListener('click', () => load(EXAMPLES[b.dataset.example!], b.dataset.example));
 }
 
-$('[data-focus-editor]').addEventListener('click', () => setTimeout(() => editor.focus({ preventScroll: true }), reduced ? 0 : 400));
+// Hero command: copy it, and say so on the button itself.
+const copyBtn = $<HTMLButtonElement>('[data-copy]');
+const copyLabel = copyBtn.textContent;
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('[data-copy-src]').textContent ?? '');
+    copyBtn.textContent = T.copied;
+  } catch {
+    copyBtn.textContent = T.copyFailedShort;
+  }
+  setTimeout(() => (copyBtn.textContent = copyLabel), 1600);
+});
 
 // Intruder Mode: the hero goes to night and the city shows what is reachable from outside.
 const sw = $<HTMLButtonElement>('[data-intruder]');
@@ -281,7 +292,7 @@ async function startCity() {
   city.setIntruder(intruder);
 }
 
-startStory(T);
+startTerminal();
 
 const shared = decodeShare(location.hash);
 if (shared) load(shared);

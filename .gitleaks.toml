@@ -1,0 +1,8 @@
+# Lighthouse reports keep base64 screenshots in older commits; those blobs match the
+# aws-access-token pattern by chance. Reports are now committed without screenshots.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "base64 images inside Lighthouse JSON reports"
+paths = [ 'docs/lighthouse/.*\.json' ]

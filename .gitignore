@@ -6,3 +6,5 @@ dist/
 !.env.example
 *:Zone.Identifier
 .DS_Store
+# Chrome profiles Lighthouse creates when TEMP is a Windows path
+C:*
