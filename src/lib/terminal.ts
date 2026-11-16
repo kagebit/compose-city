@@ -27,9 +27,12 @@ export function parseTerm(text: string): Term {
   for (let i = 2; i < lines.length; i++) {
     const m = lines[i].match(ROW);
     if (!m) continue;
-    const [targets, why, fix] = [1, 2, 3].map((k) => (lines[i + k] ?? '').trim());
+    const block: string[] = [];
+    for (let k = i + 1; k < lines.length && lines[k].trim() !== ''; k++) block.push(lines[k].trim());
+    if (block.length !== 3) throw new Error(`terminal fixture: ${m[2]} has ${block.length} lines, expected targets, why and fix`);
+    const [targets, why, fix] = block;
     findings.push({ sev: m[1], rule: m[2], title: m[3].trim(), targets, why, fix });
-    i += 3;
+    i += block.length;
   }
   if (!findings.length) throw new Error('terminal fixture: no findings');
   return { header, gradeLabel: g[1], grade: g[2], score: g[3], findings };

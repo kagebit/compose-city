@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [1.2.1] - 2026-11-16
+### Fixed (code review of 1.2.0)
+- Terminal: leaving and coming back during the pause before the repeat no longer loses the repeat or leaves Pause visible; the latest visibility entry is used; a hidden Pause hands focus to Replay; the button label carries the state (no aria-pressed on top).
+- The screen reader summary takes the grade from kage output too, not from a hand-written sentence.
+- The fixture parser reads each finding up to the blank line and fails if it is not three lines; the order test really checks the order; a test guards the nine scroll timelines the board uses.
+- gen-terminal.sh stops on a kage error and replaces the hostname literally.
+- An old hero rule no longer overrides the desktop padding; copy feedback is announced and does not flicker.
+
 ## [1.2.0] - 2026-11-16
 ### Changed
 - New landing, direction "night watch" approved by kagebit: ink and amber, Bricolage Grotesque and JetBrains Mono, Kage standing guard over a terminal.

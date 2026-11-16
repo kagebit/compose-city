@@ -34,7 +34,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
         <p class="lede">{t.heroLede}</p>
         <div class="cmd">
           <code id="cmd" aria-label={t.cmdLabel}><span aria-hidden="true">$ </span><b data-copy-src>kage scan -f docker-compose.yml</b></code>
-          <button type="button" class="copy" data-copy aria-describedby="cmd">{t.copy}</button>
+          <button type="button" class="copy" data-copy aria-describedby="cmd" aria-live="polite">{t.copy}</button>
         </div>
         <p class="install">{t.installNote}</p>
         <div class="ctas">
@@ -52,7 +52,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
           <div class="term-bar">
             <i></i><i></i><i></i><span>{t.termTitle}</span>
             <div class="term-ctl">
-              <button type="button" class="ctl" data-term-pause aria-pressed="false" data-pause={t.termPause} data-play={t.termPlay} hidden>{t.termPause}</button>
+              <button type="button" class="ctl" data-term-pause data-pause={t.termPause} data-play={t.termPlay} hidden>{t.termPause}</button>
               <button type="button" class="ctl" data-term-replay>{t.termReplay}</button>
             </div>
           </div>
@@ -72,7 +72,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
             <p class="ln" data-term-prompt><span class="p">$ </span><span class="cursor"></span></p>
           </div>
           <div class="sr">
-            <p>{t.termSr}</p>
+            <p>{t.termSr} {term.header}. {term.gradeLabel} {term.grade}, {term.score}.</p>
             <ul>{term.findings.map((f) => <li>{f.sev} {f.rule}: {f.title}. {f.targets}.</li>)}</ul>
           </div>
         </div>
@@ -321,7 +321,6 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   [data-paused] .cursor { animation-play-state: paused; }
   .beam { position: absolute; inset: 0 0 auto; height: 40%; opacity: 0; pointer-events: none;
     background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--amber) 12%, transparent) 70%, color-mix(in oklab, var(--amber) 50%, transparent) 99%, transparent); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* ---------- How it works ---------- */
   .how { padding-block: 96px 128px; }
@@ -545,8 +544,6 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
 
 
   @media (min-width: 960px) {
-    .hero { padding-block: 48px 64px; }
-    .hero-grid { grid-template-columns: 5fr 7fr; align-items: center; gap: 56px; }
     .console-grid { grid-template-columns: 1fr 1fr; align-items: start; }
     .editor-col { position: sticky; top: 16px; } /* stays beside a long report */
     .steps { grid-template-columns: repeat(3, 1fr); }

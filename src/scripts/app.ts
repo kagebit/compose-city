@@ -156,14 +156,16 @@ for (const b of root.querySelectorAll<HTMLElement>('[data-example]')) {
 // Hero command: copy it, and say so on the button itself.
 const copyBtn = $<HTMLButtonElement>('[data-copy]');
 const copyLabel = copyBtn.textContent;
+let copyReset = 0;
 copyBtn.addEventListener('click', async () => {
+  clearTimeout(copyReset);
   try {
     await navigator.clipboard.writeText($('[data-copy-src]').textContent ?? '');
     copyBtn.textContent = T.copied;
   } catch {
     copyBtn.textContent = T.copyFailedShort;
   }
-  setTimeout(() => (copyBtn.textContent = copyLabel), 1600);
+  copyReset = window.setTimeout(() => (copyBtn.textContent = copyLabel), 1600);
 });
 
 // Intruder Mode: the hero goes to night and the city shows what is reachable from outside.

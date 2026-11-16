@@ -27,6 +27,7 @@ export function startTerminal() {
   let userPaused = false;
   let visible = false;
   let repeatTimer = 0;
+  let waiting = false; // finished a run and holding before the repeat
 
   const add = (a: Animation) => (anims.push(a), a);
   const appear = (el: Element, delay: number, from: Keyframe = { opacity: 0, transform: 'translateY(6px)' }, duration = 260) =>
@@ -37,6 +38,7 @@ export function startTerminal() {
 
   function play() {
     clearTimeout(repeatTimer);
+    waiting = false;
     anims.forEach((a) => a.cancel());
     anims = [];
     runs++;
@@ -75,15 +77,24 @@ export function startTerminal() {
 
   function done() {
     delete root!.dataset.playing;
-    if (runs < MAX_RUNS && !userPaused) repeatTimer = window.setTimeout(() => visible && !userPaused && play(), HOLD);
-    else setPauseUI(false, true);
+    if (runs < MAX_RUNS && !userPaused) {
+      waiting = true;
+      scheduleRepeat();
+    } else setPauseUI(false, true);
+  }
+  function scheduleRepeat() {
+    clearTimeout(repeatTimer);
+    repeatTimer = window.setTimeout(() => {
+      waiting = false;
+      play();
+    }, HOLD);
   }
   const pauseAll = () => anims.forEach((a) => a.playState === 'running' && a.pause());
   const resumeAll = () => anims.forEach((a) => a.playState === 'paused' && a.play());
   function setPauseUI(paused: boolean, finished = false) {
-    pauseBtn.setAttribute('aria-pressed', String(paused));
     root!.toggleAttribute('data-paused', paused);
     pauseBtn.textContent = paused ? lblPlay : lblPause;
+    if (finished && document.activeElement === pauseBtn) replayBtn.focus();
     pauseBtn.hidden = finished;
   }
 
@@ -93,6 +104,7 @@ export function startTerminal() {
     clearTimeout(repeatTimer);
     if (userPaused) pauseAll();
     else if (anims.some((a) => a.playState === 'paused')) resumeAll();
+    else if (waiting) scheduleRepeat();
     else play();
   });
   replayBtn.addEventListener('click', () => {
@@ -103,11 +115,12 @@ export function startTerminal() {
   });
 
   // Only plays while on screen; leaving pauses it where it is, coming back resumes.
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
     if (!visible) return pauseAll(), clearTimeout(repeatTimer);
     if (userPaused) return;
     if (!anims.length) play();
+    else if (waiting) scheduleRepeat();
     else resumeAll();
   }, { threshold: 0.4 }).observe(screen);
 

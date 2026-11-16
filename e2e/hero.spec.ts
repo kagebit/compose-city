@@ -31,11 +31,13 @@ test('the terminal animation can be paused and replayed', async ({ page }) => {
   const pause = page.locator('[data-term-pause]');
   await expect(pause).toBeVisible();
   await pause.click();
-  await expect(pause).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-term]')).toHaveAttribute('data-paused', '');
+  await expect(pause).toHaveText('Play');
   const running = await page.locator('[data-term]').evaluate((e) => e.getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition) && a.playState === 'running').length);
   expect(running).toBe(0);
   await page.locator('[data-term-replay]').click();
-  await expect(pause).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('[data-term]')).not.toHaveAttribute('data-paused', '');
+  await expect(pause).toHaveText('Pause');
 });
 
 test('without scroll-driven animations the fixes and the board show the final state', async ({ page }) => {
