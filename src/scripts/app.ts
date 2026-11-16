@@ -1,0 +1,262 @@
+// Wires the page: editor → scan → report, fix, share, card and the city. Nothing here talks to a network.
+import homelab from '../examples/homelab.yml?raw';
+import aiStack from '../examples/ai-stack.yml?raw';
+import hardened from '../examples/hardened.yml?raw';
+import { scan, type ScanResult } from '../lib/scan';
+import { ruleText, type Lang } from '../lib/rules';
+import { fixCompose } from '../lib/fix';
+import { decodeShare, encodeShare } from '../lib/share';
+import { CARD_H, CARD_W, drawCard } from '../lib/card';
+import { layoutCity } from '../scene/layout';
+import type { City, Anchor } from '../scene/city';
+import type { Finding } from '../lib/types';
+
+const EXAMPLES: Record<string, string> = { homelab, 'ai-stack': aiStack, hardened };
+const SPRITE = '/brand/kage-states.svg';
+const SEV: Record<string, string> = { critical: 'CRIT', high: 'HIGH', medium: 'MED', low: 'LOW' };
+
+const root = document.querySelector<HTMLElement>('[data-app]')!;
+const T = JSON.parse(root.dataset.t!) as Record<string, string> & { lang: Lang };
+const $ = <E extends Element = HTMLElement>(sel: string) => root.querySelector<E>(sel)!;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const editor = $<HTMLTextAreaElement>('[data-editor]');
+const hero = $('[data-hero]');
+const toast = $('[data-toast]');
+const fixSubText = $('[data-fix] .fix-sub').textContent ?? '';
+let report: ScanResult = scan('');
+let fixed = '';
+let city: City | null = null;
+let intruder = false;
+
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many.replace('{n}', String(n)));
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text; // always textContent: the file is untrusted
+  return e;
+};
+const say = (msg: string) => {
+  toast.textContent = msg;
+};
+
+function kageState(): string {
+  if (report.error || report.services.length === 0) return 'asleep';
+  const open = report.findings.some((f) => f.port && (f.ruleID === 'R1' || f.ruleID === 'R4'));
+  if (intruder) return open ? 'alert' : 'safe';
+  return ['A', 'B'].includes(report.grade) ? 'safe' : ['C', 'D'].includes(report.grade) ? 'warn' : 'alert';
+}
+
+function setKage() {
+  const s = kageState();
+  const use = $('[data-kage]');
+  use.setAttribute('href', `${SPRITE}#kage-${s}`);
+  use.parentElement!.setAttribute('data-state', s);
+}
+
+function target(f: Finding): string {
+  if (f.port) return `${f.service} :${f.port.hostPort || f.port.containerPort}`;
+  if (f.vars.key) return `${f.service} ${f.vars.key}`;
+  return f.service;
+}
+
+function renderReport() {
+  const grade = $('[data-grade]');
+  grade.textContent = report.grade || '–';
+  grade.dataset.g = report.grade;
+  $('[data-grade-mini]').textContent = report.grade || '–';
+  const errorBox = $('[data-error]');
+  errorBox.hidden = !report.error;
+  errorBox.textContent = report.error ? `${T.error}: ${report.error}` : '';
+
+  const open = new Set(report.findings.filter((f) => f.port && (f.ruleID === 'R1' || f.ruleID === 'R4')).map((f) => `${f.service}:${f.port!.hostPort}/${f.port!.containerPort}`)).size;
+  $('[data-score-line]').textContent = report.error ? '' : `${report.score}/100 · ${plural(report.services.length, T.servicesOne, T.servicesMany)}`;
+  $('[data-score-sub]').textContent = report.error ? '' : plural(open, T.doorsOne, T.doorsMany);
+  $('[data-city-summary]').textContent = report.error ? '' : `${T.grade} ${report.grade}. ${plural(report.services.length, T.servicesOne, T.servicesMany)}. ${plural(open, T.doorsOne, T.doorsMany)}.`;
+
+  const list = $('[data-findings]');
+  list.replaceChildren();
+  const groups = new Map<string, Finding[]>();
+  for (const f of report.findings) groups.set(f.ruleID, [...(groups.get(f.ruleID) ?? []), f]);
+  for (const [id, fs] of groups) {
+    const li = el('li');
+    li.append(
+      el('span', `sev ${fs[0].severity}`, `${SEV[fs[0].severity] ?? fs[0].severity} ${id}`),
+      el('span', 'title', ruleText(id, 'title', T.lang, fs[0].vars)),
+      el('span', 'targets', fs.map(target).join(' · ')),
+      el('span', 'why', ruleText(id, 'why', T.lang, fs[0].vars)),
+    );
+    list.append(li);
+  }
+  for (const w of report.services.flatMap((s) => s.unparsed.map((u) => `${s.name} ${u}`))) {
+    const li = el('li');
+    li.append(el('span', 'sev unread', '?'), el('span', 'title', T.unreadable), el('span', 'targets', w));
+    list.append(li);
+  }
+  if (!report.error && list.children.length === 0) list.append(el('li', 'empty', T.clean));
+
+  const { fixed: out, diff, manual } = report.error ? { fixed: '', diff: [], manual: [] } : fixCompose(editor.value, report);
+  fixed = out;
+  const pre = $('[data-diff]');
+  pre.replaceChildren();
+  for (const d of diff) {
+    pre.append(el('span', 'svc', `# ${d.service}\n`), el('span', 'del', `- ${d.before}\n`), el('span', 'add', `+ ${d.after}\n`));
+  }
+  const man = $('[data-manual]');
+  man.replaceChildren(...manual.map((m) => el('li', undefined, `${T.fixManual} ${m.service} :${m.port}`)));
+  const copy = $<HTMLButtonElement>('[data-copy-fixed]');
+  copy.hidden = diff.length === 0;
+  $('[data-fix] .fix-sub').textContent = diff.length || manual.length ? fixSubText : T.fixNone;
+}
+
+function update() {
+  report = scan(editor.value);
+  renderReport();
+  setKage();
+  city?.update(layoutCity(report));
+}
+
+let pending = 0;
+editor.addEventListener('input', () => {
+  clearTimeout(pending);
+  pending = window.setTimeout(update, 200);
+  for (const b of root.querySelectorAll('[data-example]')) b.setAttribute('aria-pressed', 'false');
+});
+
+function load(text: string, example?: string) {
+  editor.value = text;
+  for (const b of root.querySelectorAll<HTMLElement>('[data-example]')) b.setAttribute('aria-pressed', String(b.dataset.example === example));
+  update();
+}
+for (const b of root.querySelectorAll<HTMLElement>('[data-example]')) {
+  b.addEventListener('click', () => load(EXAMPLES[b.dataset.example!], b.dataset.example));
+}
+
+$('[data-focus-editor]').addEventListener('click', () => setTimeout(() => editor.focus({ preventScroll: true }), reduced ? 0 : 400));
+
+// Intruder Mode: the hero goes to night and the city shows what is reachable from outside.
+const sw = $<HTMLButtonElement>('[data-intruder]');
+sw.addEventListener('click', () => {
+  intruder = !intruder;
+  sw.setAttribute('aria-pressed', String(intruder));
+  if (intruder) hero.dataset.theme = 'night';
+  else delete hero.dataset.theme;
+  city?.setIntruder(intruder);
+  setKage();
+});
+
+// Share: the file goes into the URL fragment, which browsers never send to a server.
+$('[data-share]').addEventListener('click', async () => {
+  const { hash, ok } = encodeShare(editor.value);
+  if (!ok) return say(T.shareLong);
+  history.replaceState(null, '', hash);
+  try {
+    await navigator.clipboard.writeText(location.href);
+  } catch {
+    /* clipboard can be refused; the link is still in the address bar */
+  }
+  say(T.shareDone);
+});
+
+$('[data-copy-fixed]').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(fixed);
+    say(T.copied);
+  } catch {
+    say(T.copied);
+  }
+});
+
+$('[data-card]').addEventListener('click', async () => {
+  if (report.error) return;
+  const img = new Image();
+  img.src = '/brand/kage.svg';
+  await Promise.all([img.decode().catch(() => undefined), document.fonts.ready]);
+  const canvas = document.createElement('canvas');
+  canvas.width = CARD_W;
+  canvas.height = CARD_H;
+  drawCard(canvas.getContext('2d')!, report, T.lang, img);
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `compose-city-${report.grade || 'card'}.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, 'image/png');
+});
+
+// Phone simulation (v0.2): closing the door also closes it in the city.
+const phone = $('[data-phone]');
+function setDoor(closed: boolean) {
+  phone.dataset.door = closed ? 'closed' : 'open';
+  for (const e of phone.querySelectorAll<HTMLElement>('[data-open]')) e.hidden = closed;
+  for (const e of phone.querySelectorAll<HTMLElement>('[data-closed]')) e.hidden = !closed;
+  phone.querySelector('[data-phone-kage]')!.setAttribute('href', `${SPRITE}#kage-${closed ? 'safe' : 'alert'}`);
+  const pill = phone.querySelector<HTMLElement>('[data-pill]')!;
+  pill.dataset.state = closed ? 'safe' : 'alert';
+  pill.textContent = closed ? T.stateClosed : T.stateOpen;
+  phone.querySelector<HTMLElement>(closed ? '[data-undo]' : '[data-close]')!.focus();
+  if (closed) city?.closeDoor('db', 3306);
+  else city?.update(layoutCity(report));
+}
+phone.querySelector('[data-close]')!.addEventListener('click', () => setDoor(true));
+phone.querySelector('[data-undo]')!.addEventListener('click', () => setDoor(false));
+
+// Tagline: words light up as they cross the middle of the viewport.
+const words = root.querySelectorAll<HTMLElement>('[data-word]');
+if (reduced) words.forEach((w) => w.setAttribute('data-on', ''));
+else {
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && (e.target.setAttribute('data-on', ''), io.unobserve(e.target))),
+    { rootMargin: '0px 0px -45% 0px' },
+  );
+  words.forEach((w) => io.observe(w));
+}
+
+// The city: desktop only, loaded after the page is usable.
+const overlay = $('[data-overlay]');
+const kageSvg = $<SVGElement>('.city-kage');
+function onFrame(anchors: Anchor[], k: { x: number; y: number; visible: boolean }) {
+  overlay.replaceChildren(
+    ...anchors
+      .filter((a) => a.visible)
+      .map((a) => {
+        const tag = el('span', `tag ${a.kind === 'service' ? 'service' : a.state}`, a.kind === 'service' ? a.label : `${a.service} ${a.label}`);
+        tag.style.left = `${a.x}px`;
+        tag.style.top = `${a.y - (a.kind === 'door' ? 8 : 0)}px`;
+        return tag;
+      }),
+  );
+  kageSvg.style.left = `${k.x + 52}px`; // beside the building's label, not on it
+  kageSvg.style.top = `${Math.max(k.y, 104)}px`; // keep the whole of Kage inside the frame
+}
+
+function webglAvailable(): boolean {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+async function startCity() {
+  if (!matchMedia('(min-width: 768px)').matches) return;
+  const note = $('[data-city-note]');
+  if (!webglAvailable()) {
+    note.textContent = T.noWebgl;
+    note.hidden = false;
+    return;
+  }
+  const { createCity } = await import('../scene/city');
+  city = createCity($<HTMLCanvasElement>('[data-city]'), onFrame, { reducedMotion: reduced });
+  city.update(layoutCity(report));
+  city.setIntruder(intruder);
+}
+
+const shared = decodeShare(location.hash);
+if (shared) load(shared);
+else load(homelab, 'homelab');
+const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 300));
+idle(() => void startCity());

@@ -69,6 +69,7 @@ export function createCity(
   let doors: BuiltDoor[] = [];
   let bodies: { mesh: Mesh; edges: LineSegments; windows: Mesh[]; building: Building }[] = [];
   let plan: CityPlan = { buildings: [], worst: null, extent: 1 };
+  let lookY = 0.6;
   let night = 0; // 0 day … 1 night
   let nightTarget = 0;
   let buildStart = -1;
@@ -144,6 +145,7 @@ export function createCity(
         doors.push({ mesh: door, beam, state: d.state, service: b.service, label: d.label, hostPort: d.hostPort, world: new Vector3(x, 0.6, b.z + w / 2) });
       });
     }
+    lookY = Math.max(0.6, Math.max(0, ...p.buildings.map((b) => b.height)) * 0.42);
     const size = Math.max(p.extent + 4, 8);
     ground.scale.set(size, size, 1);
   }
@@ -153,7 +155,7 @@ export function createCity(
     const h = canvas.clientHeight || 1;
     renderer.setSize(w, h, false);
     const aspect = w / h;
-    const view = Math.max(plan.extent * 0.62, 4.2);
+    const view = Math.max(plan.extent * 0.5, 3.6);
     camera.left = -view * aspect;
     camera.right = view * aspect;
     camera.top = view;
@@ -190,7 +192,7 @@ export function createCity(
 
     const r = 22;
     camera.position.set(r + parallax.x, r * 0.82 + parallax.y, r - parallax.x);
-    camera.lookAt(0, 0.6, 0);
+    camera.lookAt(0, lookY, 0);
     renderer.render(scene, camera);
 
     const rect = { w: canvas.clientWidth, h: canvas.clientHeight };
@@ -210,7 +212,7 @@ export function createCity(
     }
     const worst = bodies.find((b) => b.building.service === plan.worst);
     const kage = worst
-      ? { ...project(new Vector3(worst.building.x, worst.building.height + 1.1, worst.building.z)), visible: true }
+      ? { ...project(new Vector3(worst.building.x, worst.building.height + 2.2, worst.building.z)), visible: true }
       : { x: rect.w / 2, y: rect.h * 0.4, visible: true };
     onFrame(anchors, kage);
   }
