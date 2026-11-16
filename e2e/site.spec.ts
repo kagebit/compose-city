@@ -1,0 +1,159 @@
+import { readFileSync, mkdirSync } from 'node:fs';
+import { expect, test, type Page, type Request } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const MARKER = 'kagebit-marker-7f3a9c';
+const pasted = `services:\n  db:\n    image: postgres:16\n    ports: ["5432:5432"]\n    environment:\n      - POSTGRES_PASSWORD=${MARKER}\n`;
+
+function watchErrors(page: Page) {
+  const errors: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(e.message));
+  return errors;
+}
+
+test('the compose file never leaves the browser', async ({ page, baseURL }) => {
+  const requests: Request[] = [];
+  page.on('request', (r) => requests.push(r));
+  await page.goto('/');
+  await page.locator('[data-editor]').fill(pasted);
+  await expect(page.locator('[data-grade]')).not.toHaveText('–');
+  await page.locator('[data-intruder]').click();
+  await page.locator('[data-share]').click(); // refused: the file holds a secret
+  const download = page.waitForEvent('download');
+  await page.locator('[data-card]').click();
+  await download;
+  for (const ex of ['ai-stack', 'homelab', 'hardened']) await page.locator(`[data-example="${ex}"]`).click();
+  await page.waitForTimeout(500);
+
+  expect(requests.length).toBeGreaterThan(0);
+  for (const r of requests) {
+    const url = r.url();
+    expect(url.startsWith(baseURL!) || url.startsWith('blob:') || url.startsWith('data:'), url).toBe(true);
+    expect(r.method()).toBe('GET');
+    expect(url).not.toContain(MARKER);
+    expect(r.postData() ?? '').not.toContain(MARKER);
+  }
+  // A safe file goes into the fragment, which is never sent.
+  await page.locator('[data-share]').click();
+  expect(page.url()).toContain('#c=');
+  expect(requests.some((r) => r.url().includes('#'))).toBe(false);
+});
+
+test('a strict content security policy is in the page', async ({ page }) => {
+  await page.goto('/');
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+  expect(csp).toContain("connect-src 'none'");
+  expect(csp).toContain("script-src 'self'");
+  expect(csp).not.toContain('unsafe');
+});
+
+test('grades match kage for the three examples', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/');
+  for (const [ex, grade] of [['homelab', 'F'], ['ai-stack', 'F'], ['hardened', 'A']]) {
+    await page.locator(`[data-example="${ex}"]`).click();
+    await expect(page.locator('[data-grade]')).toHaveText(grade);
+    await expect(page.locator('[data-grade-mini]')).toHaveText(grade);
+  }
+  await expect(page.locator('[data-findings]')).toContainText('Every door is closed');
+  expect(errors).toEqual([]);
+});
+
+test('the fix binds exposed ports to localhost', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-diff]')).toContainText('+ "127.0.0.1:3306:3306"');
+  await expect(page.locator('[data-copy-fixed]')).toBeVisible();
+});
+
+test('a file with a plain-text secret is not put in a link', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-editor]').fill(pasted);
+  await page.locator('[data-share]').click();
+  await expect(page.locator('[data-toast]')).toContainText('not put in a link');
+  expect(page.url()).not.toContain('#c=');
+});
+
+test('a share link reopens the same file', async ({ page, context }) => {
+  await page.goto('/');
+  const safe = pasted.replace(MARKER, '${POSTGRES_PASSWORD}');
+  await page.locator('[data-editor]').fill(safe);
+  await page.locator('[data-share]').click();
+  const url = page.url();
+  const other = await context.newPage();
+  await other.goto(url);
+  await expect(other.locator('[data-editor]')).toHaveValue(safe);
+  await expect(other.locator('[data-grade]')).toHaveText(await page.locator('[data-grade]').innerText());
+});
+
+test('the card is a 1200×630 PNG', async ({ page }) => {
+  await page.goto('/');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-card]').click()]);
+  const png = readFileSync((await download.path())!);
+  expect(png.subarray(1, 4).toString()).toBe('PNG');
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+});
+
+test('a broken file shows a calm error without quoting it', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-editor]').fill(`DB_PASSWORD=${MARKER}\n`);
+  await expect(page.locator('[data-error]')).toBeVisible();
+  await expect(page.locator('[data-error]')).not.toContainText(MARKER);
+  await expect(page.locator('[data-editor]')).toHaveAttribute('aria-invalid', 'true');
+});
+
+test('intruder mode and the phone are usable from the keyboard', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-intruder]').focus();
+  await page.keyboard.press('Space');
+  await expect(page.locator('[data-intruder]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-hero]')).toHaveAttribute('data-theme', 'night');
+  await page.locator('[data-close]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-pill]')).toHaveText('Safe');
+  await expect(page.locator('[data-undo]')).toBeFocused();
+});
+
+test('mobile gets the landing and the check, not the 3D city', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  await page.goto('/');
+  await expect(page.locator('[data-city]')).toBeHidden();
+  await expect(page.locator('.desktop-note')).toBeVisible();
+  await expect(page.locator('[data-grade]')).toHaveText('F');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+  await page.close();
+});
+
+test('reduced motion shows everything at once', async ({ browser }) => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const off = await page.locator('[data-word]:not([data-on])').count();
+  expect(off).toBe(0);
+  await page.close();
+});
+
+for (const path of ['/', '/es/']) {
+  test(`no serious accessibility violations on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForTimeout(800);
+    const results = await new AxeBuilder({ page }).analyze();
+    const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);
+  });
+}
+
+test('screenshots at 375, 768, 1280 and 1920', async ({ browser }) => {
+  mkdirSync('docs/screenshots', { recursive: true });
+  for (const width of [375, 768, 1280, 1920]) {
+    for (const lang of ['', 'es/']) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const errors = watchErrors(page);
+      await page.goto('/' + lang);
+      await page.waitForTimeout(2200);
+      await page.screenshot({ path: `docs/screenshots/${width}${lang ? '-es' : ''}.png`, fullPage: true });
+      expect(errors).toEqual([]);
+      await page.close();
+    }
+  }
+});

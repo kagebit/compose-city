@@ -1,0 +1,6 @@
+services:
+  a:
+    image: x:1
+    ports: ["5432:5432"]
+---
+foo: bar

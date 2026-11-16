@@ -1,0 +1,16 @@
+services:
+  s1: {image: "a:1", restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}, volumes: ["//var/run/docker.sock:/s"]}
+  s2: {image: "a:1", restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}, volumes: ["/var/run:/var/run"]}
+  s3: {image: "a:1", restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}, volumes: ["/:/host:ro"]}
+  s4: {image: "a:1", restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}, volumes: ["/run/user/1000/docker.sock:/s"]}
+  s5: {image: "a:1", restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}, volumes: ["/var/running:/x", "data:/data", "./run:/r"]}
+  s6:
+    image: "a:1"
+    restart: always
+    mem_limit: 1m
+    healthcheck: {test: ["CMD","x"]}
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true

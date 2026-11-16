@@ -1,0 +1,8 @@
+services:
+  p1: {image: "a:1", privileged: yes, restart: "on-failure:3", mem_limit: 1m, healthcheck: {test: ["NONE"]}}
+  p2: {image: "a:1", privileged: "true", restart: "no", deploy: {resources: {limits: {memory: 512M}}}, healthcheck: {disable: true}}
+  p3: {image: "a:1", privileged: false, restart: always, mem_limit: "-1", network_mode: host, healthcheck: {test: "CMD-SHELL true"}}
+  p4: {image: "localhost:5000/app", restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}}
+  p5: {image: "nginx@sha256:abc", restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}}
+  p6: {build: ., restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}}
+  p7: {image: "redis", restart: always, mem_limit: 1m, healthcheck: {test: ["CMD","x"]}}

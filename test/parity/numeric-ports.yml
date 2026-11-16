@@ -1,0 +1,9 @@
+services:
+  a:
+    image: x:1
+    restart: always
+    mem_limit: 1m
+    healthcheck: {test: ["CMD", "x"]}
+    ports:
+      - 6379
+      - 3306:3306

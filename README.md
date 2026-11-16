@@ -1,8 +1,46 @@
-# compose-city
+# Compose City
 
-Landing (and, later, the public demo) for Kage. Work in progress. See `docs/context.md`.
+> See your docker-compose.yml the way an attacker does. · [Español](README.es.md)
 
+**Status: v1.0.0, built locally. Not published yet.**
+
+Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](../kage) command line tool gives, and the fix to copy.
+
+Everything runs in your browser. The file is never uploaded.
+
+## Demo
+Not hosted yet. Run it locally (below).
+
+## Run it
 ```
 npm install
+npm run sync      # copies and validates ../kage/rules/rules.yaml
 npm run dev
 ```
+Tests: `npm test` (Vitest: parser, rules, parity with kage, fix, share, layout) and `npm run e2e` (Playwright with Debian's `chromium`, set `CHROME_PATH` elsewhere).
+
+## Architecture
+```mermaid
+flowchart LR
+  rules[kage rules.yaml] -- npm run sync --> json[src/rules/rules.json]
+  editor[textarea] --> scan[src/lib: parse, rules, score]
+  json --> scan
+  scan --> report[report + fix + share + card]
+  scan --> layout[src/scene/layout.ts] --> city[src/scene/city.ts, Three.js]
+```
+- `src/lib/` is a TypeScript port of kage's parser and rules. `test/parity.test.ts` holds it to results recorded from the kage binary (`scripts/gen-parity.sh`).
+- The city loads only on screens 768 px and wider, after the page is usable, and renders only while something moves.
+- Kage is the canonical SVG sprite laid over the canvas, never redrawn in 3D.
+
+## Security and privacy
+- No server side, no analytics, no third-party resources. The page's Content Security Policy sets `connect-src 'none'`, so the page cannot make a network request at all.
+- Share links put the file in the URL fragment (`#c=…`), which browsers never send to a server. Anyone with the link can read the file: share it like you would share the file.
+- Parse errors never quote the file. Pasted text reaches the page only as text, never as markup.
+
+## Limits of v1.0.0
+- The phone section simulates kage v0.2, which does not exist yet. It is labelled as such.
+- Long-syntax ports (`target:` / `published:`) are reported, but the fix only rewrites short-syntax ones; the others are listed for a manual change.
+- The site is not deployed anywhere.
+
+## License
+MIT. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The names and the mascot are not covered by the license ([`TRADEMARKS.md`](TRADEMARKS.md)).

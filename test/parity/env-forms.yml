@@ -1,0 +1,23 @@
+services:
+  a:
+    image: x:1
+    restart: always
+    mem_limit: 1g
+    healthcheck: {test: ["CMD", "true"]}
+    environment:
+      - "API_TOKEN: abc123=zz"
+      - "DB PASSWORD hunter2=1"
+      - API_KEY: abc123
+      - GOOD_KEY=1
+      - DB_PASSWORD=
+      - PASSED_THROUGH
+  b:
+    image: x:1
+    restart: always
+    mem_limit: 1g
+    healthcheck: {test: ["CMD", "true"]}
+    environment:
+      API_TOKEN: true
+      SECRET_RATIO: 1.5
+      NOTHING:
+      private_key: "----x"

@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "kage rules.yaml (schema_version 1)",
+  "type": "object",
+  "required": ["schema_version", "severities", "scoring", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "severities": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "scoring": {
+      "type": "object",
+      "required": ["start", "grades"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "integer", "minimum": 1 },
+        "grades": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[A-F]$" },
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "check", "severity", "applies_to", "title", "why", "fix", "autofix"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^R[0-9]+$" },
+          "check": {
+            "enum": [
+              "db_port_published", "docker_socket_mounted", "privileged", "port_published", "host_network",
+              "plaintext_secret", "image_tag_latest", "no_memory_limit", "no_healthcheck", "no_restart_policy"
+            ]
+          },
+          "severity": { "type": "string" },
+          "applies_to": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["compose", "runtime"] }
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "exposure": { "type": "array", "items": { "enum": ["loopback", "specific", "all"] } },
+              "ports": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 65535 } },
+              "paths": { "type": "array", "items": { "type": "string" } },
+              "exclude_rule": { "type": "string" },
+              "web_ports": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 65535 } },
+              "key_patterns": { "type": "array", "items": { "type": "string" } },
+              "ignore_suffixes": { "type": "array", "items": { "type": "string" } },
+              "tags": { "type": "array", "items": { "type": "string" } },
+              "missing_tag_counts": { "type": "boolean" },
+              "skip_build_only": { "type": "boolean" },
+              "accepted": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "title": { "$ref": "#/definitions/text" },
+          "why": { "$ref": "#/definitions/text" },
+          "fix": { "$ref": "#/definitions/text" },
+          "autofix": { "enum": ["none", "bind_loopback"] }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "object",
+      "required": ["en", "es"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "es": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
