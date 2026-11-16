@@ -229,7 +229,7 @@ function onFrame(anchors: Anchor[], k: { x: number; y: number; visible: boolean 
       }),
   );
   kageSvg.style.left = `${k.x + 52}px`; // beside the building's label, not on it
-  kageSvg.style.top = `${Math.max(k.y, 104)}px`; // keep the whole of Kage inside the frame
+  kageSvg.style.top = `${Math.max(k.y, 156)}px`; // keep the whole of Kage inside the frame
 }
 
 function webglAvailable(): boolean {

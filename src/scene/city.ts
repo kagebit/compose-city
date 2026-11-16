@@ -134,9 +134,9 @@ export function createCity(
       const n = b.doors.length;
       b.doors.forEach((d, i) => {
         const door = new Mesh(geoPlane, new MeshLambertMaterial({ color: DOOR[d.state].day, emissive: '#000000' }));
-        door.scale.set(0.24, 0.5, 1);
+        door.scale.set(0.3, 0.62, 1);
         const x = b.x + (i - (n - 1) / 2) * (w / Math.max(n, 3));
-        door.position.set(x, 0.25, b.z + w / 2 + 0.01);
+        door.position.set(x, 0.31, b.z + w / 2 + 0.01);
         const beam = new Mesh(geoPlane, new MeshLambertMaterial({ color: '#FF3B5C', emissive: '#FF3B5C', transparent: true, opacity: 0, depthWrite: false }));
         beam.rotation.x = -Math.PI / 2;
         beam.scale.set(0.3, 1.4, 1);
