@@ -35,6 +35,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
           <code id="cmd" aria-label={t.cmdLabel}><span aria-hidden="true">$ </span><b data-copy-src>kage scan -f docker-compose.yml</b></code>
           <button type="button" class="copy" data-copy aria-describedby="cmd">{t.copy}</button>
         </div>
+        <p class="install">{t.installNote}</p>
         <div class="ctas">
           <a class="btn primary" href="#demo">{t.tryDemo}</a>
           <a class="btn ghost" href="#how">{t.howLink}</a>
@@ -253,7 +254,8 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .cmd b { font-weight: 400; }
   .copy { flex: none; min-width: 88px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--fg-muted); font: 400 0.8125rem/1 var(--font-mono); cursor: pointer; transition: color 150ms ease, background-color 150ms ease; }
   @media (hover: hover) { .copy:hover { color: var(--fg); background: var(--surface); } }
-  .ctas { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .install { margin: 8px 0 0; font: 400 0.75rem/1rem var(--font-mono); color: var(--fg-muted); }
+  .ctas { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 10px; font: 650 1.0625rem/1 var(--font-ui); text-decoration: none; transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease; }
   .btn:active, .copy:active, .ctl:active { transform: scale(0.96); }
   .btn.primary { background: var(--amber); color: var(--on-amber); }
