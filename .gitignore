@@ -8,3 +8,6 @@ dist/
 .DS_Store
 # Chrome profiles Lighthouse creates when TEMP is a Windows path
 C:*
+
+# Local copy of the Modern Web Guidance skill (CC-BY 4.0 guides, see its ATTRIBUTION.md): project level, not versioned
+.claude/skills/modern-web-guidance/
