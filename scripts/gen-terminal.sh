@@ -10,9 +10,12 @@ KAGE=${KAGE:-../kage/kage}
 mkdir -p src/terminal
 host=$(hostname)
 for lang in en es; do
-  "$KAGE" scan --no-color --lang "$lang" -f src/examples/homelab.yml \
-    | sed "1s/ · ${host} · / · homelab · /" > "src/terminal/homelab.$lang.txt" || true
-  # kage exits non-zero when it finds problems; an empty file means it did not run.
-  [ -s "src/terminal/homelab.$lang.txt" ] || { echo "gen-terminal: kage produced no output ($lang)" >&2; exit 1; }
-  head -1 "src/terminal/homelab.$lang.txt"
+  out="src/terminal/homelab.$lang.txt"
+  tmp=$(mktemp)
+  # kage exits 0 with findings and 1 on an error; pipefail makes an error stop the script.
+  "$KAGE" scan --no-color --lang "$lang" -f src/examples/homelab.yml > "$tmp"
+  # Plain string match, so a hostname with regex characters is replaced literally.
+  awk -v host=" · $host · " 'NR == 1 { i = index($0, host); if (i) $0 = substr($0, 1, i - 1) " · homelab · " substr($0, i + length(host)) } { print }' "$tmp" > "$out"
+  rm -f "$tmp"
+  head -1 "$out"
 done
