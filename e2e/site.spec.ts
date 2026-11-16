@@ -104,6 +104,7 @@ test('a broken file shows a calm error without quoting it', async ({ page }) => 
 
 test('intruder mode and the phone are usable from the keyboard', async ({ page }) => {
   await page.goto('/');
+  await page.locator('[data-intruder]').scrollIntoViewIfNeeded();
   await page.locator('[data-intruder]').focus();
   await page.keyboard.press('Space');
   await expect(page.locator('[data-intruder]')).toHaveAttribute('aria-pressed', 'true');
