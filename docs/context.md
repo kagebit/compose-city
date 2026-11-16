@@ -26,3 +26,8 @@ Ver `../_hq/HANDOFF.md`. Lighthouse en `docs/lighthouse/`, capturas en `docs/scr
 - Hero terminal text comes from `src/terminal/homelab.{en,es}.txt`, written by `scripts/gen-terminal.sh` from the kage binary. Never edit them by hand; `test/terminal.test.ts` fails if they drift from the web scan.
 - Scroll effects are CSS only (`animation-timeline`), inside `@supports` and `prefers-reduced-motion: no-preference`. Write `animation-timeline` in a separate, more specific rule than the `animation` shorthand: the CSS minifier merges them into one shorthand that Chromium rejects.
 - Lighthouse SEO is 91 because the CSP (`connect-src 'none'`) stops Lighthouse from fetching robots.txt. Accepted: the CSP is what keeps the pasted file in the browser.
+
+## Modern Web Guidance audit (branch chore/modern-web-guidance, 2026-11-16, not merged)
+- Landing audited against the offline copy of Google Chrome's guides (skill `modern-web-guidance`). What was applied and what was deliberately not: `docs/modern-web-guidance-audit.md`.
+- Mobile Lighthouse is bimodal (100 with LCP 1.1 s, or 95-96 with LCP 2.8-3.0 s) on main (2 slow of 10 runs) and on the branch (4 of 10); cause not investigated.
+- Landmarks: `<main id="main">` is in `Landing.astro`, `Base.astro` only has the header and the slot.

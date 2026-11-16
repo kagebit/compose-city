@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [Unreleased] (branch chore/modern-web-guidance, awaiting approval)
+### Changed (audit against Google Chrome's Modern Web Guidance; see docs/modern-web-guidance-audit.md)
+- Landmarks: `<main>` now lives in the landing and ends before the footer, so the footer is the page's `contentinfo` (it used to sit inside `<main>`). Five sections no longer carry `aria-labelledby`, which turned them into landmark regions; their headings still navigate. The FAQ keeps its label.
+- Hero copy button: the announcement moved out of the button into its own `role="status"` element, emptied after 1.6 s, with a no-break space on repeats so VoiceOver does not swallow them.
+- Keyboard: the hero command (it scrolls at 320 px with its scrollbar hidden) and the fix diff are focusable; the diff is a named region.
+- The phone still of the city is a lazy `<img>` instead of a CSS background: it is not fetched on phones until the demo is near, and never on desktop.
+- FAQ items slide open and closed (`::details-content`, `interpolate-size`), only without reduced motion; browsers without `interpolate-size` open instantly.
+
 ## [1.2.1] - 2026-11-16
 ### Fixed (code review of 1.2.0)
 - Terminal: leaving and coming back during the pause before the repeat no longer loses the repeat or leaves Pause visible; the latest visibility entry is used; a hidden Pause hands focus to Replay; the button label carries the state (no aria-pressed on top).
