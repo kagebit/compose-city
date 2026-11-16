@@ -22,6 +22,7 @@ const report = scan(homelab);
 const steps = fixSteps(report.findings);
 const board = [{ rules: [] as string[], grade: report.grade, score: report.score }, ...steps];
 const doors = term.findings.filter((f) => f.rule === 'R1' || f.rule === 'R4').flatMap((f) => f.targets.split(' · '));
+const r1 = term.findings.find((f) => f.rule === 'R1')!;
 const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'safe' : 'warn');
 ---
 
@@ -76,6 +77,31 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="problem wrap" id="problem" aria-labelledby="prob-title">
+      <header class="sec-head reveal">
+        <h2 id="prob-title">{t.probTitle}</h2>
+        <p class="lead">{t.probSub}</p>
+      </header>
+      <div class="prob-grid reveal">
+        <figure class="snip">
+          <figcaption>{t.probSeeCap}</figcaption>
+          <pre><span class="p">$</span> sudo ufw status{'\n'}Status: active{'\n'}Default: deny (incoming)</pre>
+        </figure>
+        <figure class="snip">
+          <figcaption>{t.probFileCap}</figcaption>
+          <pre>  db:{'\n'}    image: mariadb:latest{'\n'}    ports:{'\n'}      - <mark>"3306:3306"</mark></pre>
+        </figure>
+        <figure class="snip says">
+          <figcaption>{t.probKageCap}</figcaption>
+          <p><span class="sev crit">CRIT</span> {r1.rule} {r1.title}</p>
+          <p class="why">{r1.why}</p>
+        </figure>
+      </div>
+      <ol class="flow reveal">
+        {t.prob.map(([h, p], i) => <li><span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></li>)}
+      </ol>
     </section>
 
     <section class="how wrap" id="how" aria-labelledby="how-title">
@@ -207,17 +233,18 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
       </div>
     </section>
 
-    <section class="wrap block" aria-labelledby="install-title">
-      <h2 id="install-title">{t.installTitle}</h2>
-      <p class="lead">{t.installSoon}</p>
-    </section>
-
-    <section class="wrap block" id="faq" aria-labelledby="faq-title">
+    <section class="wrap block faq-sec" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">{t.faqTitle}</h2>
       <div class="faq">{t.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
 
-    <footer class="wrap foot"><p>{t.footer}</p></footer>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p class="foot-brand"><svg class="kage" data-state="safe" viewBox="0 0 512 512" aria-hidden="true"><use href={`${sprite}#kage-safe`} /></svg>kage</p>
+        <p>{t.footLicence}</p>
+        <p>{t.footer}</p>
+      </div>
+    </footer>
   </div>
 </Base>
 
@@ -303,7 +330,6 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   h2 { margin: 0; font: 700 clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem) / 1.02 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
   .three { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 32px; }
   .three li { padding-top: 24px; border-top: 1px solid var(--line); }
-  .three h3 { margin: 16px 0 8px; font: 650 1.25rem/1.75rem var(--font-display); }
   .three p { margin: 0; color: var(--fg-muted); text-wrap: pretty; }
   .num { font: 700 0.875rem/1 var(--font-mono); color: var(--amber); }
 
@@ -536,5 +562,77 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   @media (prefers-reduced-motion: reduce) {
     .hero, .w, .btn, .chip, .knob, .knob::after, .act, .msg-btn { transition: none; }
     .w { opacity: 1; }
+  }
+
+  /* ---------- Problem ---------- */
+  .problem { padding-block: 96px; border-top: 1px solid var(--line); }
+  .prob-grid { margin-top: 48px; display: grid; gap: 16px; }
+  .snip { margin: 0; padding: 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+  .snip figcaption { margin-bottom: 12px; font: 400 0.75rem/1rem var(--font-mono); color: var(--fg-muted); }
+  .snip pre { margin: 0; font: 400 0.875rem/1.7 var(--font-mono); white-space: pre-wrap; }
+  .snip mark { background: color-mix(in oklab, var(--crit) 22%, transparent); color: var(--fg); border-radius: 3px; padding-inline: 2px; }
+  .says p { margin: 0; font: 400 0.875rem/1.6 var(--font-mono); }
+  .says .why { margin-top: 8px; color: var(--fg-muted); font-family: var(--font-ui); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+  .flow { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 32px; }
+  .flow li { padding-top: 24px; border-top: 1px solid var(--line); }
+  .flow li:last-child { border-top-color: var(--crit); }
+  .flow h3, .three h3 { margin: 16px 0 8px; font: 650 1.25rem/1.75rem var(--font-display); }
+  .flow p { margin: 0; color: var(--fg-muted); text-wrap: pretty; }
+
+  /* ---------- Demo, tagline, phone, FAQ, footer on the night palette ---------- */
+  .console { padding-block: 96px 64px; border-top: 1px solid var(--line); }
+  .console .head p { margin-top: 16px; font-size: 1.125rem; line-height: 1.75rem; }
+  .console .city { border-color: var(--line); border-radius: 14px; }
+  .hud .switch, .hud .grade-mini { background: color-mix(in oklab, var(--bg) 82%, transparent); color: var(--fg); border-color: var(--line); }
+  .hud .grade-mini strong { color: var(--fg); }
+  .city-note, .desktop-note { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); }
+  .chip { border-color: var(--line); }
+  .chip[aria-pressed='true'] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+  textarea { background: #06080B; color: var(--fg); border-color: var(--line); }
+  textarea:focus-visible { outline-color: var(--amber); }
+  .act { border-color: var(--line); color: var(--fg); }
+  @media (hover: hover) { .act:hover { background: var(--surface); } }
+  .score { border-bottom-color: var(--line); }
+  .findings :global(li) { border-bottom-color: var(--line); }
+  .findings :global(.sev.critical) { color: var(--crit); }
+  .findings :global(.sev.high) { color: var(--high); }
+  .findings :global(.empty) { color: var(--ok); }
+  .error { border-color: var(--crit); color: var(--crit); }
+  .diff { background: #06080B; color: var(--fg); border: 1px solid var(--line); }
+  .big { margin-top: 0; background: transparent; border-block: 1px solid var(--line); }
+  .big p { color: var(--fg); font-weight: 750; }
+  .phone-sec { border-top: 1px solid var(--line); }
+  .phone-stage { background: var(--surface); border: 1px solid var(--line); }
+  .phone { background: #05070A; border-color: #222A35; }
+  .msg { background: var(--surface-2); color: var(--fg); }
+  .msg .state[data-state='alert'] { color: var(--crit); }
+  .msg .state[data-state='safe'] { color: var(--ok); }
+  .msg-btn { border-color: var(--line); color: var(--fg); }
+  .msg-btn.primary { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+  #faq { border-top: 1px solid var(--line); }
+  details { border-color: var(--line); background: var(--surface); }
+  details[open] summary { color: var(--amber); }
+  summary { list-style-position: inside; }
+  .foot { margin-top: 0; padding-block: 48px; border-top: 1px solid var(--line); color: var(--fg-muted); font-size: 0.875rem; line-height: 1.25rem; }
+  .foot-in { display: grid; gap: 8px; }
+  .foot p { margin: 0; }
+  .foot-brand { display: flex; align-items: center; gap: 8px; font: 700 1.125rem/1 var(--font-display); color: var(--fg); }
+  .foot-brand :global(.kage) { width: 28px; animation: none; }
+
+  @media (min-width: 960px) {
+    .prob-grid { grid-template-columns: 1fr 1fr 1.3fr; }
+    .flow { grid-template-columns: repeat(3, 1fr); }
+    .foot-in { grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; }
+  }
+  .phone-sec h2 { margin-bottom: 16px; }
+  .faq-sec .faq { margin-top: 32px; max-width: none; }
+  @media (min-width: 960px) {
+    .faq-sec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
+    .faq-sec h2 { position: sticky; top: 96px; }
+    .faq-sec .faq { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .console .city { aspect-ratio: 16 / 10; }
+    .desktop-note { inset: auto 8px 8px; padding: 8px 12px; font-size: 0.75rem; line-height: 1rem; }
   }
 </style>

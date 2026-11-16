@@ -12,8 +12,8 @@ import {
 } from 'three';
 import type { Building, CityPlan, DoorState } from './layout';
 
-const DAY = { ground: '#E7E0D3', body: '#FBF8F2', edge: '#0B0B10', window: '#D8D0C2', sky: '#F4EFE6', scaffold: '#8A8A99' };
-const NIGHT = { ground: '#0E1433', body: '#1A2251', edge: '#3A4590', window: '#121842', sky: '#141B3D', scaffold: '#3A4590' };
+const DAY = { ground: '#10151C', body: '#1E2632', edge: '#3E4A5B', window: '#2B3442', sky: '#0A0D12', scaffold: '#3E4A5B' }; // night-watch palette of the landing
+const NIGHT = { ground: '#06080B', body: '#121821', edge: '#2A3340', window: '#0B0F14', sky: '#05070A', scaffold: '#2A3340' };
 const DOOR: Record<DoorState | 'closed', { day: string; night: string; glow: number }> = {
   open: { day: '#0B0B10', night: '#FF3B5C', glow: 1 },
   public: { day: '#0B0B10', night: '#4A4A57', glow: 0 },

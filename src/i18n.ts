@@ -71,6 +71,11 @@ export const ui = {
     doorsOpen: (n: number) => `${n} door${n === 1 ? '' : 's'} open to every interface`,
     big: "Docker doesn't ask your firewall for permission.",
     probTitle: 'Why your firewall is not enough',
+    probSub: 'UFW filters the traffic addressed to the server itself. A port published by Docker is forwarded to a container before those rules are checked.',
+    probSeeCap: 'What you check',
+    probFileCap: 'What your compose file says',
+    probKageCap: 'What kage tells you',
+    footLicence: 'Compose City is MIT licensed. kage is Apache 2.0.',
     prob: [
       ['UFW says blocked', 'You deny incoming traffic and the status looks clean.'],
       ['Docker opens its own door', 'Publishing a port adds rules in Docker’s own chain, which runs before the ones UFW manages.'],
@@ -167,6 +172,11 @@ export const ui = {
     doorsOpen: (n: number) => `${n} puerta${n === 1 ? '' : 's'} abierta${n === 1 ? '' : 's'} en todas las interfaces`,
     big: 'Docker no le pide permiso a tu firewall.',
     probTitle: 'Por qué tu firewall no basta',
+    probSub: 'UFW filtra el tráfico dirigido al propio servidor. Un puerto que publica Docker se reenvía a un contenedor antes de que se miren esas reglas.',
+    probSeeCap: 'Lo que tú compruebas',
+    probFileCap: 'Lo que dice tu compose',
+    probKageCap: 'Lo que te dice kage',
+    footLicence: 'Compose City tiene licencia MIT. kage, Apache 2.0.',
     prob: [
       ['UFW dice bloqueado', 'Deniegas el tráfico entrante y el estado sale limpio.'],
       ['Docker abre su propia puerta', 'Publicar un puerto añade reglas en la cadena de Docker, que se evalúa antes que las que gestiona UFW.'],

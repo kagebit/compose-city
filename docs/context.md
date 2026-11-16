@@ -21,3 +21,8 @@ Ver `../_hq/HANDOFF.md`. Lighthouse en `docs/lighthouse/`, capturas en `docs/scr
 - El arreglo no reescribe puertos en sintaxis larga.
 - Sin desplegar; sin dominio; sin hreflang.
 - El móvil de la sección v0.2 no usa el kit de stageshow (React).
+
+## Landing 1.2.0 (2026-11-16)
+- Hero terminal text comes from `src/terminal/homelab.{en,es}.txt`, written by `scripts/gen-terminal.sh` from the kage binary. Never edit them by hand; `test/terminal.test.ts` fails if they drift from the web scan.
+- Scroll effects are CSS only (`animation-timeline`), inside `@supports` and `prefers-reduced-motion: no-preference`. Write `animation-timeline` in a separate, more specific rule than the `animation` shorthand: the CSS minifier merges them into one shorthand that Chromium rejects.
+- Lighthouse SEO is 91 because the CSP (`connect-src 'none'`) stops Lighthouse from fetching robots.txt. Accepted: the CSP is what keeps the pasted file in the browser.

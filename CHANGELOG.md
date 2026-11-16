@@ -2,7 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
-## [1.1.0] - 2026-11-16 (PROVISIONAL: rejected by kagebit on 2026-11-16; the landing is being redesigned, nothing new will be tagged until he approves)
+## [1.2.0] - 2026-11-16
+### Changed
+- New landing, direction "night watch" approved by kagebit: ink and amber, Bricolage Grotesque and JetBrains Mono, Kage standing guard over a terminal.
+- Hero: one sentence, the `kage scan -f docker-compose.yml` command with a copy button and the line "Install: coming with the public v0.1", "Try the demo", and kage's real output for the homelab example. The output is recorded from the kage binary by `scripts/gen-terminal.sh` (EN and ES) and checked against the web scan by a test.
+- The terminal replays how the result came in with the Web Animations API: plays when on screen, once plus one repeat, with Pause and Replay; a static summary for screen readers; the final state under reduced motion or without JavaScript.
+- New sections: the problem (UFW status, the compose line, kage's own words) and "From F to A", where kage's real grade after each fix follows the scroll through CSS scroll-driven animations behind `@supports` and `prefers-reduced-motion: no-preference`.
+- The 3D city stays as the demo, on the night palette. Telegram section kept as "Coming in v0.2". FAQ and footer with licences.
+### Removed
+- The six-act scroll story of 1.1.0, which took over the scroll, and its still frames.
+### Security
+- Lighthouse reports are committed without base64 screenshots; `.gitleaks.toml` allowlists the older ones, which matched a token pattern by chance.
+
+## [1.1.0] - 2026-11-16 (PROVISIONAL: rejected by kagebit on 2026-11-16 and replaced by 1.2.0)
 ### Added
 - A scroll story replaces the static hero: one 3D city pinned on screen, six acts driven only by the scroll. The city builds itself with scaffolding one step ahead; the camera leans in on `db`; night falls with the scroll and the open doors light up one by one (the peak); `kage scan` diagnoses it; each door closes and the real grade climbs, rule by rule, back to day; then "now check yours".
 - Phones get the same six acts as still frames rendered from the same city (`public/story/`, `scripts/story-shots.mjs --stills`).
