@@ -39,7 +39,9 @@ export function fixCompose(text: string, report: Report): FixResult {
     }
     if (edits.has(range[0])) continue; // a range expands to several ports from one entry
     const before = text.slice(range[0], range[1]);
-    const quote = before[0] === '"' || before[0] === "'" ? before[0] : '';
+    // A bare number (- 6379) becomes a quoted string: a plain 127.0.0.1:… scalar would be fine,
+    // but quoting matches how compose files usually write ports.
+    const quote = before[0] === '"' || before[0] === "'" ? before[0] : /^\d+$/.test(before) ? '"' : '';
     edits.set(range[0], { end: range[1], line: { service: f.service, before, after: quote + loopbackSpec(raw) + quote } });
   }
   let fixed = text;

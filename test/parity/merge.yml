@@ -1,0 +1,17 @@
+x-base: &base
+  privileged: true
+  image: x:1
+x-ports: &ports
+  ports: ["3306:3306"]
+  restart: always
+services:
+  a:
+    <<: *base
+    mem_limit: 1g
+    restart: always
+    healthcheck: {test: ["CMD", "true"]}
+  b:
+    <<: [*ports, *base]
+    mem_limit: 1g
+    healthcheck: {test: ["CMD", "true"]}
+  c: *ports

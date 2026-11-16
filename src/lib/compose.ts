@@ -1,7 +1,7 @@
 // TypeScript port of kage's compose parser (../kage/internal/scan/compose.go). Same inputs, same
 // results: test/parity.test.ts holds it to the kage binary. It never interpolates variables, never
 // reads .env, and never keeps the value of an environment variable.
-import { parseDocument, isMap, isScalar, isSeq } from 'yaml';
+import { parseAllDocuments, isMap, isScalar, isSeq, type Document } from 'yaml';
 import { classify } from './ip';
 import type { EnvVar, Exposure, Mount, Port, Service } from './types';
 
@@ -171,7 +171,7 @@ export function parsePort(v: unknown): Port[] {
 }
 
 /** Source ranges of each short-syntax port scalar, per service, in list order. */
-function portRanges(doc: ReturnType<typeof parseDocument>): Map<string, ([number, number] | undefined)[]> {
+function portRanges(doc: Document.Parsed): Map<string, ([number, number] | undefined)[]> {
   const out = new Map<string, ([number, number] | undefined)[]>();
   const services = doc.get('services', true);
   if (!isMap(services)) return out;
@@ -181,14 +181,20 @@ function portRanges(doc: ReturnType<typeof parseDocument>): Map<string, ([number
     if (!isMap(def)) continue;
     const ports = def.get('ports', true);
     if (!isSeq(ports)) continue;
-    out.set(name, ports.items.map((n) => (isScalar(n) && typeof n.value === 'string' && n.range ? [n.range[0], n.range[1]] : undefined)));
+    out.set(name, ports.items.map((n) => (isScalar(n) && (typeof n.value === 'string' || typeof n.value === 'number') && n.range ? [n.range[0], n.range[1]] : undefined)));
   }
   return out;
 }
 
 export function parseCompose(text: string): ParseResult {
-  if (text.length > MAX_COMPOSE_BYTES) return { services: [], error: `larger than ${MAX_COMPOSE_BYTES} bytes` };
-  const doc = parseDocument(text, { uniqueKeys: true, prettyErrors: false });
+  // Bytes, not characters, like kage. A cheap length check first spares encoding a huge paste.
+  if (text.length > MAX_COMPOSE_BYTES || new TextEncoder().encode(text).length > MAX_COMPOSE_BYTES) {
+    return { services: [], error: `larger than ${MAX_COMPOSE_BYTES} bytes` };
+  }
+  // Like yaml.v3: the first document only, and merge keys (<<: *anchor) applied.
+  const docs = parseAllDocuments(text, { uniqueKeys: true, prettyErrors: false, merge: true });
+  const doc = (Array.isArray(docs) ? docs[0] : undefined) as Document.Parsed | undefined;
+  if (!doc) return { services: [], error: 'no services found' };
   if (doc.errors.length) {
     // Never pass the parser's message on: it quotes the file, and the file may be a secret.
     const line = doc.errors[0].linePos?.[0]?.line;
@@ -196,9 +202,9 @@ export function parseCompose(text: string): ParseResult {
   }
   let root: unknown;
   try {
-    root = doc.toJS({ maxAliasCount: 100 });
+    root = doc.toJS({ maxAliasCount: 1000 });
   } catch {
-    return { services: [], error: 'not valid YAML (too many aliases)' };
+    return { services: [], error: 'too many aliases to expand safely' };
   }
   if (root !== null && root !== undefined && !isObj(root)) {
     return { services: [], error: 'not a compose file: the top level must be a mapping with services' };
@@ -249,7 +255,7 @@ export function parseCompose(text: string): ParseResult {
         return { services: [], error: `service ${name}: ${(e as Error).message}` };
       }
       const range = nameRanges[i];
-      if (typeof entry === 'string' && range) for (const p of parsed) Object.assign(p, { raw: entry, range });
+      if ((typeof entry === 'string' || typeof entry === 'number') && range) for (const p of parsed) Object.assign(p, { raw: String(entry), range });
       svc.ports.push(...parsed);
       totalPorts += parsed.length;
       if (totalPorts > MAX_PORTS_PER_FILE) return { services: [], error: `more than ${MAX_PORTS_PER_FILE} published ports` };

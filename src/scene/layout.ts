@@ -3,6 +3,8 @@ import type { Report } from '../lib/types';
 import { defaultRules } from '../lib/rules';
 
 export const MAX_DOORS = 6;
+/** More buildings than this would not read as a city and would cost a draw call each. */
+export const MAX_BUILDINGS = 60;
 export const SPACING = 3.4;
 
 /** open: exposed and reported · public: on every interface on purpose (80/443) · bound: localhost or one interface. */
@@ -29,22 +31,30 @@ export interface CityPlan {
   buildings: Building[];
   worst: string | null;
   extent: number;
+  /** Services left out of the drawing because of MAX_BUILDINGS. */
+  hidden: number;
 }
 
+export const doorKey = (p: { hostIP: string; hostPort: number; containerPort: number; proto: string }) =>
+  `${p.hostIP}|${p.hostPort}|${p.containerPort}|${p.proto}`;
+
 export function layoutCity(report: Report): CityPlan {
-  const n = report.services.length;
+  const byService = new Map<string, Report['findings']>();
+  for (const f of report.findings) if (!f.allowed) byService.set(f.service, [...(byService.get(f.service) ?? []), f]);
+  const services = report.services.slice(0, MAX_BUILDINGS);
+  const n = services.length;
   const cols = Math.max(1, Math.ceil(Math.sqrt(n)));
   const rows = Math.ceil(n / cols);
-  const buildings = report.services.map((svc, i): Building => {
-    const own = report.findings.filter((f) => f.service === svc.name && !f.allowed);
+  const buildings = services.map((svc, i): Building => {
+    const own = byService.get(svc.name) ?? [];
     const penalty = own.reduce((sum, f) => sum + defaultRules.severities[f.severity], 0);
-    const exposed = new Set(own.filter((f) => f.port).map((f) => `${f.port!.hostPort}/${f.port!.containerPort}`));
+    const exposed = new Set(own.filter((f) => f.port).map((f) => doorKey(f.port!)));
     const all = svc.ports.map(
       (p): Door => ({
         label: `:${p.hostPort || p.containerPort}`,
         hostPort: p.hostPort,
         containerPort: p.containerPort,
-        state: exposed.has(`${p.hostPort}/${p.containerPort}`) ? 'open' : p.exposure === 'all' ? 'public' : 'bound',
+        state: exposed.has(doorKey(p)) ? 'open' : p.exposure === 'all' ? 'public' : 'bound',
       }),
     );
     const col = i % cols;
@@ -60,5 +70,5 @@ export function layoutCity(report: Report): CityPlan {
     };
   });
   const worst = buildings.reduce<Building | null>((w, b) => (b.penalty > (w?.penalty ?? 0) ? b : w), null);
-  return { buildings, worst: worst?.service ?? null, extent: Math.max(cols, rows) * SPACING };
+  return { buildings, worst: worst?.service ?? null, extent: Math.max(cols, rows) * SPACING, hidden: report.services.length - n };
 }

@@ -19,11 +19,11 @@ test('the compose file never leaves the browser', async ({ page, baseURL }) => {
   await page.locator('[data-editor]').fill(pasted);
   await expect(page.locator('[data-grade]')).not.toHaveText('–');
   await page.locator('[data-intruder]').click();
-  await page.locator('[data-share]').click();
+  await page.locator('[data-share]').click(); // refused: the file holds a secret
   const download = page.waitForEvent('download');
   await page.locator('[data-card]').click();
   await download;
-  for (const ex of ['ai-stack', 'hardened', 'homelab']) await page.locator(`[data-example="${ex}"]`).click();
+  for (const ex of ['ai-stack', 'homelab', 'hardened']) await page.locator(`[data-example="${ex}"]`).click();
   await page.waitForTimeout(500);
 
   expect(requests.length).toBeGreaterThan(0);
@@ -34,7 +34,8 @@ test('the compose file never leaves the browser', async ({ page, baseURL }) => {
     expect(url).not.toContain(MARKER);
     expect(r.postData() ?? '').not.toContain(MARKER);
   }
-  // The share link carries the file only in the fragment, which is never sent.
+  // A safe file goes into the fragment, which is never sent.
+  await page.locator('[data-share]').click();
   expect(page.url()).toContain('#c=');
   expect(requests.some((r) => r.url().includes('#'))).toBe(false);
 });
@@ -65,14 +66,23 @@ test('the fix binds exposed ports to localhost', async ({ page }) => {
   await expect(page.locator('[data-copy-fixed]')).toBeVisible();
 });
 
-test('a share link reopens the same file', async ({ page, context }) => {
+test('a file with a plain-text secret is not put in a link', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-editor]').fill(pasted);
+  await page.locator('[data-share]').click();
+  await expect(page.locator('[data-toast]')).toContainText('not put in a link');
+  expect(page.url()).not.toContain('#c=');
+});
+
+test('a share link reopens the same file', async ({ page, context }) => {
+  await page.goto('/');
+  const safe = pasted.replace(MARKER, '${POSTGRES_PASSWORD}');
+  await page.locator('[data-editor]').fill(safe);
   await page.locator('[data-share]').click();
   const url = page.url();
   const other = await context.newPage();
   await other.goto(url);
-  await expect(other.locator('[data-editor]')).toHaveValue(pasted);
+  await expect(other.locator('[data-editor]')).toHaveValue(safe);
   await expect(other.locator('[data-grade]')).toHaveText(await page.locator('[data-grade]').innerText());
 });
 
@@ -89,6 +99,7 @@ test('a broken file shows a calm error without quoting it', async ({ page }) => 
   await page.locator('[data-editor]').fill(`DB_PASSWORD=${MARKER}\n`);
   await expect(page.locator('[data-error]')).toBeVisible();
   await expect(page.locator('[data-error]')).not.toContainText(MARKER);
+  await expect(page.locator('[data-editor]')).toHaveAttribute('aria-invalid', 'true');
 });
 
 test('intruder mode and the phone are usable from the keyboard', async ({ page }) => {

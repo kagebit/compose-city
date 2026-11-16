@@ -49,7 +49,7 @@ const words = t.big.split(' ');
       <div class="console-grid">
         <div class="editor-col">
           <label class="editor-label" for="compose">{t.editorLabel}</label>
-          <textarea id="compose" data-editor spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+          <textarea id="compose" data-editor spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="compose-error"></textarea>
           <div class="actions">
             <button type="button" class="act" data-share>{t.share}</button>
             <button type="button" class="act" data-card>{t.card}</button>
@@ -64,7 +64,7 @@ const words = t.big.split(' ');
               <p class="score-sub" data-score-sub></p>
             </div>
           </div>
-          <p class="error" data-error role="alert" hidden></p>
+          <p class="error" id="compose-error" data-error role="status" hidden></p>
           <h3 class="col-title">{t.findings}</h3>
           <ol class="findings" data-findings></ol>
           <div class="fix" data-fix>

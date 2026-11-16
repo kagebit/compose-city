@@ -11,3 +11,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Share links that keep the file in the URL fragment, and a 1200×630 PNG card.
 - Landing in English and Spanish: hero, problem, phone simulation of kage v0.2 (labelled as coming), install (coming soon), FAQ.
 - Content Security Policy with `connect-src 'none'` and a Playwright test that pasted text never appears in a request.
+### Fixed before release (code review)
+- YAML merge keys (`<<: *common`) and multi-document files are read like kage reads them; a file kage graded C was graded A.
+- Up to 1000 alias uses; the size limit counts bytes; huge or crafted share links are refused.
+- A file with a plain-text secret is not put in a share link.
+- Numeric short ports (`- 6379`) are fixed in place; doors are keyed on address and protocol.
+- Large files stay responsive: the city draws at most 60 buildings and the layout is linear.
+- The error is announced politely, only when it changes, and the editor is marked invalid.

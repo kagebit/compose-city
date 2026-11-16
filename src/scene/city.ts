@@ -68,7 +68,7 @@ export function createCity(
   scene.add(group);
   let doors: BuiltDoor[] = [];
   let bodies: { mesh: Mesh; edges: LineSegments; windows: Mesh[]; building: Building }[] = [];
-  let plan: CityPlan = { buildings: [], worst: null, extent: 1 };
+  let plan: CityPlan = { buildings: [], worst: null, extent: 1, hidden: 0 };
   let lookY = 0.6;
   let night = 0; // 0 day … 1 night
   let nightTarget = 0;
@@ -93,8 +93,10 @@ export function createCity(
     scene.add(group);
   }
 
+  let windowMat = new MeshLambertMaterial({ color: DAY.window });
   function build(p: CityPlan) {
     disposeGroup();
+    windowMat = new MeshLambertMaterial({ color: DAY.window });
     doors = [];
     bodies = [];
     for (const b of p.buildings) {
@@ -113,7 +115,7 @@ export function createCity(
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < 3; c++) {
           for (const face of [0, 1]) {
-            const win = new Mesh(geoPlane, new MeshLambertMaterial({ color: DAY.window }));
+            const win = new Mesh(geoPlane, windowMat);
             win.scale.set(0.32, 0.2, 1);
             const y = 0.95 + r * 0.42;
             const off = (c - 1) * 0.55;
@@ -173,10 +175,7 @@ export function createCity(
       mesh.scale.y = edges.scale.y = Math.max(building.height * k, 0.001);
       (mesh.material as MeshLambertMaterial).color.copy(mix(DAY.body, NIGHT.body, night));
       (edges.material as LineBasicMaterial).color.copy(mix(DAY.edge, NIGHT.edge, night));
-      for (const win of windows) {
-        win.visible = win.userData.y < building.height * k;
-        (win.material as MeshLambertMaterial).color.copy(mix(DAY.window, NIGHT.window, night));
-      }
+      for (const win of windows) win.visible = win.userData.y < building.height * k;
     });
     for (const d of doors) {
       const c = DOOR[d.state];
@@ -185,6 +184,7 @@ export function createCity(
       d.beam.material.opacity = d.state === 'open' ? 0.32 * night : 0;
       d.mesh.visible = build > 0.6;
     }
+    windowMat.color.copy(mix(DAY.window, NIGHT.window, night));
     (ground.material as MeshLambertMaterial).color.copy(mix(DAY.ground, NIGHT.ground, night));
     (scene.background as Color).copy(mix(DAY.sky, NIGHT.sky, night));
     hemi.intensity = 1.6 - 0.9 * night;

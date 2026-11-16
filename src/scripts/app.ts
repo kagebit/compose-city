@@ -5,9 +5,9 @@ import hardened from '../examples/hardened.yml?raw';
 import { scan, type ScanResult } from '../lib/scan';
 import { ruleText, type Lang } from '../lib/rules';
 import { fixCompose } from '../lib/fix';
-import { decodeShare, encodeShare } from '../lib/share';
+import { decodeShare, encodeShare, hasPlainSecrets } from '../lib/share';
 import { CARD_H, CARD_W, drawCard } from '../lib/card';
-import { layoutCity } from '../scene/layout';
+import { doorKey, layoutCity } from '../scene/layout';
 import type { City, Anchor } from '../scene/city';
 import type { Finding } from '../lib/types';
 
@@ -65,19 +65,26 @@ function renderReport() {
   grade.textContent = report.grade || '–';
   grade.dataset.g = report.grade;
   $('[data-grade-mini]').textContent = report.grade || '–';
+  // Live regions change only when their text does, so a screen reader is not interrupted on every keystroke.
+  const setText = (e: HTMLElement, text: string) => e.textContent !== text && (e.textContent = text);
   const errorBox = $('[data-error]');
   errorBox.hidden = !report.error;
-  errorBox.textContent = report.error ? `${T.error}: ${report.error}` : '';
+  setText(errorBox, report.error ? `${T.error}: ${report.error}` : '');
+  editor.setAttribute('aria-invalid', String(!!report.error));
 
-  const open = new Set(report.findings.filter((f) => f.port && (f.ruleID === 'R1' || f.ruleID === 'R4')).map((f) => `${f.service}:${f.port!.hostPort}/${f.port!.containerPort}`)).size;
+  const open = new Set(report.findings.filter((f) => f.port && (f.ruleID === 'R1' || f.ruleID === 'R4')).map((f) => `${f.service}|${doorKey(f.port!)}`)).size;
   $('[data-score-line]').textContent = report.error ? '' : `${report.score}/100 · ${plural(report.services.length, T.servicesOne, T.servicesMany)}`;
   $('[data-score-sub]').textContent = report.error ? '' : plural(open, T.doorsOne, T.doorsMany);
-  $('[data-city-summary]').textContent = report.error ? '' : `${T.grade} ${report.grade}. ${plural(report.services.length, T.servicesOne, T.servicesMany)}. ${plural(open, T.doorsOne, T.doorsMany)}.`;
+  setText($('[data-city-summary]'), report.error ? '' : `${T.grade} ${report.grade}. ${plural(report.services.length, T.servicesOne, T.servicesMany)}. ${plural(open, T.doorsOne, T.doorsMany)}.`);
 
   const list = $('[data-findings]');
   list.replaceChildren();
   const groups = new Map<string, Finding[]>();
-  for (const f of report.findings) groups.set(f.ruleID, [...(groups.get(f.ruleID) ?? []), f]);
+  for (const f of report.findings) {
+    const g = groups.get(f.ruleID);
+    if (g) g.push(f);
+    else groups.set(f.ruleID, [f]);
+  }
   for (const [id, fs] of groups) {
     const li = el('li');
     li.append(
@@ -109,11 +116,24 @@ function renderReport() {
   $('[data-fix] .fix-sub').textContent = diff.length || manual.length ? fixSubText : T.fixNone;
 }
 
+let drawn = '';
+function drawCity() {
+  const plan = layoutCity(report);
+  const note = $('[data-city-note]');
+  note.hidden = plan.hidden === 0;
+  note.textContent = plan.hidden ? T.hidden.replace('{n}', String(plan.buildings.length)) : '';
+  // Rebuild (and replay the rise) only when the city itself changes, not on every keystroke.
+  const shape = JSON.stringify(plan);
+  if (shape === drawn) return;
+  drawn = shape;
+  city?.update(plan);
+}
+
 function update() {
   report = scan(editor.value);
   renderReport();
   setKage();
-  city?.update(layoutCity(report));
+  drawCity();
 }
 
 let pending = 0;
@@ -147,6 +167,7 @@ sw.addEventListener('click', () => {
 
 // Share: the file goes into the URL fragment, which browsers never send to a server.
 $('[data-share]').addEventListener('click', async () => {
+  if (hasPlainSecrets(report)) return say(T.shareSecret);
   const { hash, ok } = encodeShare(editor.value);
   if (!ok) return say(T.shareLong);
   history.replaceState(null, '', hash);
@@ -163,7 +184,7 @@ $('[data-copy-fixed]').addEventListener('click', async () => {
     await navigator.clipboard.writeText(fixed);
     say(T.copied);
   } catch {
-    say(T.copied);
+    say(T.copyFailed);
   }
 });
 
@@ -198,7 +219,10 @@ function setDoor(closed: boolean) {
   pill.textContent = closed ? T.stateClosed : T.stateOpen;
   phone.querySelector<HTMLElement>(closed ? '[data-undo]' : '[data-close]')!.focus();
   if (closed) city?.closeDoor('db', 3306);
-  else city?.update(layoutCity(report));
+  else {
+    drawn = '';
+    drawCity();
+  }
 }
 phone.querySelector('[data-close]')!.addEventListener('click', () => setDoor(true));
 phone.querySelector('[data-undo]')!.addEventListener('click', () => setDoor(false));
@@ -251,7 +275,8 @@ async function startCity() {
   }
   const { createCity } = await import('../scene/city');
   city = createCity($<HTMLCanvasElement>('[data-city]'), onFrame, { reducedMotion: reduced });
-  city.update(layoutCity(report));
+  drawn = '';
+  drawCity();
   city.setIntruder(intruder);
 }
 
