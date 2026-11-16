@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
-## [1.1.0] - 2026-11-16
+## [1.1.0] - 2026-11-16 (PROVISIONAL: rejected by kagebit on 2026-11-16; the landing is being redesigned, nothing new will be tagged until he approves)
 ### Added
 - A scroll story replaces the static hero: one 3D city pinned on screen, six acts driven only by the scroll. The city builds itself with scaffolding one step ahead; the camera leans in on `db`; night falls with the scroll and the open doors light up one by one (the peak); `kage scan` diagnoses it; each door closes and the real grade climbs, rule by rule, back to day; then "now check yours".
 - Phones get the same six acts as still frames rendered from the same city (`public/story/`, `scripts/story-shots.mjs --stills`).
