@@ -1,0 +1,46 @@
+# Compose City
+
+> Mira tu docker-compose.yml como lo ve un atacante. · [English](README.md)
+
+**Estado: v1.0.0, construida en local. Aún no publicada.**
+
+Pega un archivo compose y Compose City lo dibuja como una pequeña ciudad isométrica: un edificio por servicio y una puerta por puerto publicado. Enciende el **Modo Intruso** y la ciudad se apaga; solo quedan encendidas las puertas que Docker abrió saltándose tu firewall. Recibes la misma nota, de la A a la F, que la herramienta de línea de comandos [kage](../kage), y el arreglo para copiar.
+
+Todo funciona en tu navegador. El archivo nunca se sube.
+
+## Demo
+Todavía no está alojada. Ejecútala en local (abajo).
+
+## Ejecutarla
+```
+npm install
+npm run sync      # copia y valida ../kage/rules/rules.yaml
+npm run dev
+```
+Tests: `npm test` (Vitest: parser, reglas, paridad con kage, arreglo, compartir, ciudad) y `npm run e2e` (Playwright con el `chromium` de Debian; en otro sistema, define `CHROME_PATH`).
+
+## Arquitectura
+```mermaid
+flowchart LR
+  rules[rules.yaml de kage] -- npm run sync --> json[src/rules/rules.json]
+  editor[textarea] --> scan[src/lib: leer, reglas, nota]
+  json --> scan
+  scan --> report[informe + arreglo + compartir + tarjeta]
+  scan --> layout[src/scene/layout.ts] --> city[src/scene/city.ts, Three.js]
+```
+- `src/lib/` es una traducción a TypeScript del parser y las reglas de kage. `test/parity.test.ts` la compara con resultados grabados del binario de kage (`scripts/gen-parity.sh`).
+- La ciudad solo se carga en pantallas de 768 px o más, cuando la página ya se puede usar, y solo se redibuja mientras algo se mueve.
+- Kage es el sprite SVG canónico colocado sobre el lienzo; nunca se redibuja en 3D.
+
+## Seguridad y privacidad
+- Sin servidor, sin analítica, sin recursos de terceros. La política de seguridad de la página fija `connect-src 'none'`: la página no puede hacer ninguna petición de red.
+- Los enlaces para compartir guardan el archivo en el fragmento de la URL (`#c=…`), que los navegadores nunca envían a un servidor. Quien tenga el enlace puede leer el archivo: compártelo como compartirías el archivo.
+- Los errores de lectura nunca citan el archivo. El texto pegado solo llega a la página como texto, nunca como marcado.
+
+## Límites de la v1.0.0
+- La sección del móvil simula kage v0.2, que aún no existe. Está rotulada así.
+- Los puertos en sintaxis larga (`target:` / `published:`) se avisan, pero el arreglo solo reescribe los de sintaxis corta; los otros se listan para cambiarlos a mano.
+- El sitio no está desplegado en ningún sitio.
+
+## Licencia
+MIT. Ver [`LICENSE`](LICENSE) y [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Los nombres y la mascota no quedan cubiertos por la licencia ([`TRADEMARKS.md`](TRADEMARKS.md)).
