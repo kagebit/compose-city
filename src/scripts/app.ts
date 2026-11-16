@@ -10,6 +10,7 @@ import { CARD_H, CARD_W, drawCard } from '../lib/card';
 import { doorKey, layoutCity } from '../scene/layout';
 import type { City, Anchor } from '../scene/city';
 import type { Finding } from '../lib/types';
+import { startStory } from './story';
 
 const EXAMPLES: Record<string, string> = { homelab, 'ai-stack': aiStack, hardened };
 const SPRITE = '/brand/kage-states.svg';
@@ -279,6 +280,8 @@ async function startCity() {
   drawCity();
   city.setIntruder(intruder);
 }
+
+startStory(T);
 
 const shared = decodeShare(location.hash);
 if (shared) load(shared);

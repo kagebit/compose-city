@@ -11,17 +11,54 @@ const words = t.big.split(' ');
 
 <Base lang={lang}>
   <div class="app" data-app data-t={JSON.stringify(scriptStrings(lang))}>
-    <section class="hero" data-hero aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="copy">
+    <section class="story" data-story aria-labelledby="hero-title">
+      <div class="story-stage" data-story-stage>
+        <canvas data-story-canvas aria-hidden="true"></canvas>
+        <div class="story-stills" aria-hidden="true">
+          {[1, 2, 3, 4, 5, 6].map((n) => <img src={`/story/act-${n}.jpg`} alt="" data-still={n - 1} width="800" height="1000" loading={n === 1 ? 'eager' : 'lazy'} decoding="async" />)}
+        </div>
+        <div class="overlay" data-story-overlay aria-hidden="true"></div>
+        <svg class="kage story-kage" data-state="asleep" viewBox="0 0 512 512" aria-hidden="true"><use data-story-kage href={`${sprite}#kage-asleep`} /></svg>
+
+        <div class="beat beat-1" data-act="0">
           <p class="status"><span class="dot" aria-hidden="true"></span>{t.status}</p>
           <h1 id="hero-title">{t.h1}</h1>
-          <p class="sub">{t.sub}</p>
+          <p class="sub">{t.storySub}</p>
+        </div>
+        <div class="beat beat-2" data-act="1">
+          <pre class="ufw" aria-label={t.ufwLabel}>{t.ufw.map((l, i) => <span data-line={i}>{l}{'\n'}</span>)}</pre>
+          <p class="act-line">{t.safeLine}</p>
+        </div>
+        <div class="beat beat-3" data-act="2">
+          <h2>{t.nightTitle}</h2>
+          <p>{t.nightBody}</p>
+        </div>
+        <div class="beat beat-4" data-act="3">
+          <div class="term">
+            <p class="term-cmd"><span aria-hidden="true">$ </span>kage scan --file docker-compose.yml</p>
+            <ol class="term-rows" data-term-rows></ol>
+            <p class="term-grade" data-term-grade></p>
+          </div>
+        </div>
+        <div class="beat beat-5" data-act="4">
+          <h2>{t.fixTitle2}</h2>
+          <ol class="steps-list" data-fix-steps></ol>
+          <p class="fix-grade"><span>{t.grade}</span> <strong data-fix-grade>F</strong> <span data-fix-score></span></p>
+        </div>
+        <div class="beat beat-6" data-act="5">
+          <h2>{t.yoursTitle}</h2>
           <a class="btn" href="#console" data-focus-editor>{t.cta}</a>
           <p class="local">{t.local}</p>
         </div>
+      </div>
+    </section>
 
-        <div class="stage">
+    <section class="console wrap" id="console" aria-labelledby="console-title">
+      <div class="head">
+        <h2 id="console-title">{t.consoleTitle}</h2>
+        <p>{t.consoleSub}</p>
+      </div>
+      <div class="stage" data-hero>
           <div class="city" data-city-box>
             <canvas data-city aria-hidden="true"></canvas>
             <div class="overlay" data-overlay aria-hidden="true"></div>
@@ -38,14 +75,7 @@ const words = t.big.split(' ');
             {examples.map((id) => <button type="button" class="chip" data-example={id} aria-pressed="false">{t.exampleNames[id]}</button>)}
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="console wrap" id="console" aria-labelledby="console-title">
-      <div class="head">
-        <h2 id="console-title">{t.consoleTitle}</h2>
-        <p>{t.consoleSub}</p>
-      </div>
       <div class="console-grid">
         <div class="editor-col">
           <label class="editor-label" for="compose">{t.editorLabel}</label>
@@ -80,13 +110,6 @@ const words = t.big.split(' ');
 
     <section class="big" aria-label={t.big}>
       <p class="wrap" aria-hidden="true">{words.map((w) => <span class="w" data-word>{w} </span>)}</p>
-    </section>
-
-    <section class="wrap block" aria-labelledby="how-title">
-      <h2 id="how-title">{t.probTitle}</h2>
-      <ol class="steps">
-        {t.prob.map(([title, body], i) => <li><span class="n" aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{body}</p></li>)}
-      </ol>
     </section>
 
     <section class="wrap block phone-sec" aria-labelledby="phone-title">
@@ -155,12 +178,12 @@ const words = t.big.split(' ');
   .btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 0 24px; background: var(--ink); color: var(--paper);
     font: 600 1rem/1.5rem var(--font-ui); text-decoration: none; border-radius: 8px; transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out); }
   .btn:active { transform: scale(0.96); }
-  .hero[data-theme='night'] .btn { background: var(--paper); color: var(--ink); }
+  [data-hero][data-theme='night'] .btn { background: var(--paper); color: var(--ink); }
   .local { margin: 16px 0 0; font-size: 0.875rem; line-height: 1.25rem; color: var(--fg-muted); }
 
   .stage { min-width: 0; }
   .city { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #E7E0D3; border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
-  .hero[data-theme='night'] .city { background: #0E1433; border-color: color-mix(in oklab, var(--scarf) 40%, transparent); }
+  [data-hero][data-theme='night'] .city { background: #0E1433; border-color: color-mix(in oklab, var(--scarf) 40%, transparent); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .overlay { position: absolute; inset: 0; pointer-events: none; }
   .city-kage { --kage-size: 88px; position: absolute; left: 0; top: 0; translate: -50% -100%; pointer-events: none; }
@@ -172,11 +195,11 @@ const words = t.big.split(' ');
   .hud { position: absolute; inset: 16px 16px auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; pointer-events: none; }
   .hud > * { pointer-events: auto; }
   .hud .switch { background: color-mix(in oklab, var(--paper) 92%, transparent); color: var(--ink); border-color: var(--ink); }
-  .hero[data-theme='night'] .hud .switch { background: color-mix(in oklab, var(--night) 88%, transparent); color: var(--paper); border-color: var(--paper); }
+  [data-hero][data-theme='night'] .hud .switch { background: color-mix(in oklab, var(--night) 88%, transparent); color: var(--paper); border-color: var(--paper); }
   .hud .grade-mini { padding: 6px 12px; border-radius: 8px; background: color-mix(in oklab, var(--paper) 92%, transparent); color: var(--ink-soft); }
   .hud .grade-mini strong { color: var(--ink); }
-  .hero[data-theme='night'] .hud .grade-mini { background: color-mix(in oklab, var(--night) 88%, transparent); color: #B9B6C9; }
-  .hero[data-theme='night'] .hud .grade-mini strong { color: var(--paper); }
+  [data-hero][data-theme='night'] .hud .grade-mini { background: color-mix(in oklab, var(--night) 88%, transparent); color: #B9B6C9; }
+  [data-hero][data-theme='night'] .hud .grade-mini strong { color: var(--paper); }
   .chip { min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid color-mix(in oklab, var(--fg) 24%, transparent); background: transparent; color: var(--fg); font: 500 0.875rem/1.25rem var(--font-ui); cursor: pointer; transition: background-color 200ms var(--ease-out), transform 160ms var(--ease-out); }
   .chip[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
   .chip:active { transform: scale(0.96); }
@@ -193,10 +216,12 @@ const words = t.big.split(' ');
   .overlay :global(.tag.service) { color: var(--ink); background: color-mix(in oklab, var(--paper) 86%, transparent); }
   .overlay :global(.tag.open) { color: #fff; background: var(--scarf-ink); }
   .overlay :global(.tag.closed) { color: var(--ink); background: var(--safe); }
-  .hero[data-theme='night'] .overlay :global(.tag.service) { color: var(--paper); background: color-mix(in oklab, var(--night) 70%, transparent); }
+  [data-hero][data-theme='night'] .overlay :global(.tag.service) { color: var(--paper); background: color-mix(in oklab, var(--night) 70%, transparent); }
 
   /* Console */
-  .console { padding-block: 64px 32px; }
+  .console { padding-block: 96px 32px; }
+  .console .stage { margin-top: 32px; }
+  .console .city { aspect-ratio: 16 / 9; }
   .head p { margin: 0; color: var(--fg-muted); max-width: 60ch; }
   .console-grid { display: grid; gap: 32px; margin-top: 32px; }
   .editor-label { display: block; font: 500 0.875rem/1.25rem var(--font-mono); color: var(--fg-muted); margin-bottom: 8px; }
@@ -274,6 +299,68 @@ const words = t.big.split(' ');
   details p { margin: 0 0 16px; color: var(--fg-muted); max-width: 64ch; }
   .foot { padding-block: 40px; color: var(--fg-muted); font-size: 0.875rem; border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
   .foot p { margin: 0; }
+
+
+  /* Scroll story: one city pinned on screen; the scroll drives the camera, the light and the doors. */
+  .story { position: relative; height: 640vh; }
+  .story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--paper); }
+  .story-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .story-stills { position: absolute; inset: 0; display: none; }
+  .story-stills img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; opacity: 0; transition: opacity 400ms var(--ease-out); }
+  .story-stills img[data-on] { opacity: 1; }
+  .story-kage { --kage-size: 96px; position: absolute; left: 0; top: 0; translate: -50% -100%; pointer-events: none; }
+  .story .overlay :global(.tag) { font-size: 0.8125rem; }
+  .beat { position: absolute; max-width: 520px; opacity: 0; translate: 0 16px; pointer-events: none; transition: opacity 360ms var(--ease-out), translate 360ms var(--ease-out); }
+  .beat[data-on] { opacity: 1; translate: 0 0; pointer-events: auto; }
+  .beat-1 { left: max(24px, calc((100vw - 1200px) / 2 + 24px)); top: 18vh; }
+  .beat-1 .sub { max-width: 40ch; }
+  .beat-2 { left: max(24px, calc((100vw - 1200px) / 2 + 24px)); bottom: 12vh; }
+  .ufw { margin: 0; padding: 16px 20px; border-radius: 12px; background: var(--ink); color: var(--paper); font: 500 1rem/1.6 var(--font-mono); }
+  .ufw :global(span) { opacity: 0; transition: opacity 240ms var(--ease-out); }
+  .ufw :global(span[data-on]) { opacity: 1; }
+  .beat-line { margin: 16px 0 0; font: 600 1.25rem/1.75rem var(--font-display); }
+  .beat-3 { right: max(24px, calc((100vw - 1200px) / 2 + 24px)); top: 14vh; color: var(--paper); text-align: right; }
+  .beat-3 h2 { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; }
+  .beat-3 p { margin: 16px 0 0 auto; max-width: 36ch; color: #CFCBDA; font-size: 1.125rem; line-height: 1.75rem; }
+  .beat-4 { right: max(24px, calc((100vw - 1200px) / 2 + 24px)); top: 50%; translate: 0 -40%; width: min(560px, calc(100vw - 48px)); }
+  .beat-4[data-on] { translate: 0 -50%; }
+  .term { padding: 20px; border-radius: 14px; background: color-mix(in oklab, var(--ink) 94%, transparent); color: var(--paper); font: 400 0.875rem/1.5 var(--font-mono); border: 1px solid color-mix(in oklab, var(--paper) 14%, transparent); }
+  .term-cmd { margin: 0 0 12px; color: var(--kage-soft); }
+  .term-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-height: 9lh; }
+  .term-rows :global(li) { display: grid; grid-template-columns: 4.5ch 4ch 1fr; gap: 8px; }
+  .term-rows :global(.critical) { color: #ff8fa1; }
+  .term-rows :global(.high) { color: var(--warn); }
+  .term-rows :global(.low), .term-rows :global(.medium) { color: #B9B6C9; }
+  .term-grade { margin: 12px 0 0; font: 700 1.5rem/1 var(--font-display); color: var(--scarf); min-height: 1lh; }
+  .beat-5 { left: max(24px, calc((100vw - 1200px) / 2 + 24px)); top: 16vh; padding: 24px; border-radius: 16px; background: color-mix(in oklab, var(--paper) 90%, transparent); }
+  .steps-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; font: 500 0.9375rem/1.4 var(--font-ui); }
+  .steps-list :global(li) { display: flex; gap: 10px; align-items: baseline; color: var(--fg-muted); }
+  .steps-list :global(li)::before { content: ''; width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid currentColor; flex: none; translate: 0 1px; }
+  .steps-list :global(li[data-done]) { color: var(--fg); }
+  .steps-list :global(li[data-done])::before { background: var(--safe-ink); border-color: var(--safe-ink); }
+  .fix-grade { margin: 20px 0 0; display: flex; align-items: baseline; gap: 10px; color: var(--fg-muted); }
+  .fix-grade strong { font: 700 3.75rem/1 var(--font-display); color: var(--fg); font-variant-numeric: tabular-nums; }
+  .beat-6 { right: max(24px, calc((100vw - 1200px) / 2 + 24px)); top: 38vh; text-align: right; }
+  .beat-6 h2 { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); line-height: 1.05; }
+  .story[data-night] .beat-1, .story[data-night] .beat-2 { color: var(--paper); }
+  .story.no-webgl .story-stills { display: block; }
+  @media (max-width: 767px) {
+    .story { height: 520vh; }
+    .story-stage canvas, .story-kage, .story .overlay { display: none; }
+    .story-stills { display: block; }
+    .beat { left: 16px; right: 16px; max-width: none; }
+    .beat-1 { top: 10vh; }
+    .beat-3 { top: auto; bottom: 10vh; text-align: left; }
+    .beat-3 p { margin-left: 0; }
+    .beat-4 { top: auto; bottom: 6vh; right: 16px; translate: 0 16px; width: auto; }
+    .beat-4[data-on] { translate: 0 0; }
+    .beat-5 { top: auto; bottom: 8vh; padding: 16px; border-radius: 12px; background: color-mix(in oklab, var(--paper) 92%, transparent); }
+    .beat-6 { left: 16px; right: 16px; top: auto; bottom: 10vh; text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beat, .ufw :global(span), .story-stills img { transition: none; translate: none; }
+    .beat-4, .beat-4[data-on] { translate: 0 -50%; }
+  }
 
   @media (min-width: 960px) {
     .hero { padding-block: 48px 64px; }

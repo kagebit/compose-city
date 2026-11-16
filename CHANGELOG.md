@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [1.1.0] - 2026-11-16
+### Added
+- A scroll story replaces the static hero: one 3D city pinned on screen, six acts driven only by the scroll. The city builds itself with scaffolding one step ahead; the camera leans in on `db`; night falls with the scroll and the open doors light up one by one (the peak); `kage scan` diagnoses it; each door closes and the real grade climbs, rule by rule, back to day; then "now check yours".
+- Phones get the same six acts as still frames rendered from the same city (`public/story/`, `scripts/story-shots.mjs --stills`).
+- Scroll-story tests (Vitest timeline, Playwright desktop, reduced motion and phone).
+### Changed
+- The interactive city moved into the "Now paste yours" section. The separate problem section is now told by the story.
+
 ## [1.0.0] - 2026-11-16
 ### Added
 - In-browser check of a docker-compose file with kage's rules R1 to R10, the same score and the same grade A to F. Rules synced from kage's `rules.yaml` with schema validation (`npm run sync`).

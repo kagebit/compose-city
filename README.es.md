@@ -6,6 +6,8 @@
 
 Pega un archivo compose y Compose City lo dibuja como una pequeña ciudad isométrica: un edificio por servicio y una puerta por puerto publicado. Enciende el **Modo Intruso** y la ciudad se apaga; solo quedan encendidas las puertas que Docker abrió saltándose tu firewall. Recibes la misma nota, de la A a la F, que la herramienta de línea de comandos [kage](../kage), y el arreglo para copiar.
 
+La página empieza con una historia guiada por el scroll: bajas y se construye un pequeño servidor; luego cae la noche y se encienden las puertas que Docker dejó abiertas. Cada aviso y cada nota que aparecen son el resultado real de kage para el ejemplo.
+
 Todo funciona en tu navegador. El archivo nunca se sube.
 
 ## Demo
