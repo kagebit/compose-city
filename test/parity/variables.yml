@@ -1,0 +1,23 @@
+services:
+  app:
+    image: ${APP_IMAGE}
+    restart: unless-stopped
+    mem_limit: 0
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+      - "${BIND_IP:-127.0.0.1}:5432:5432"
+      - "3306:3306"
+    environment:
+      A_PASSWORD: ${DB_PASSWORD:-hunter2}
+      B_PASSWORD: ${DB_PASSWORD:-}
+      C_PASSWORD: ${DB_PASSWORD-hunter2}
+      D_PASSWORD: ${DB_PASSWORD:?must be set}
+      E_TOKEN: $TOKEN
+      F_SECRET: plain
+      G_KEY_FILE: /run/secrets/key
+      TZ: Europe/Madrid
+  tagged:
+    image: app:${TAG:-latest}
+    restart: always
+    mem_limit: 64m
+    healthcheck: {test: ["CMD", "true"]}
