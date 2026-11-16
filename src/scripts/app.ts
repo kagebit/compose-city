@@ -157,15 +157,29 @@ for (const b of root.querySelectorAll<HTMLElement>('[data-example]')) {
 const copyBtn = $<HTMLButtonElement>('[data-copy]');
 const copyLabel = copyBtn.textContent;
 let copyReset = 0;
-copyBtn.addEventListener('click', async () => {
+// The announcement lives in its own role=status element, not in the button; empty until a copy.
+const copyStatus = $('[data-copy-status]');
+let lastCopyMsg = '';
+function reportCopy(msg: string) {
   clearTimeout(copyReset);
+  copyBtn.textContent = msg;
+  copyStatus.textContent = '';
+  // VoiceOver skips a message equal to the previous one: a no-break space makes it differ.
+  const out = msg === lastCopyMsg ? `${msg} ` : msg;
+  lastCopyMsg = out;
+  requestAnimationFrame(() => (copyStatus.textContent = out));
+  copyReset = window.setTimeout(() => {
+    copyBtn.textContent = copyLabel;
+    copyStatus.textContent = '';
+  }, 1600);
+}
+copyBtn.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText($('[data-copy-src]').textContent ?? '');
-    copyBtn.textContent = T.copied;
+    reportCopy(T.copied);
   } catch {
-    copyBtn.textContent = T.copyFailedShort;
+    reportCopy(T.copyFailedShort);
   }
-  copyReset = window.setTimeout(() => (copyBtn.textContent = copyLabel), 1600);
 });
 
 // Intruder Mode: the hero goes to night and the city shows what is reachable from outside.

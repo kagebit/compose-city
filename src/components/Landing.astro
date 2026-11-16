@@ -28,13 +28,15 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
 
 <Base lang={lang}>
   <div class="app" data-app data-t={JSON.stringify(scriptStrings(lang))}>
-    <section class="hero wrap" aria-labelledby="hero-title">
+    <main id="main">
+    <section class="hero wrap">
       <div class="hero-copy">
         <h1 id="hero-title"><span>{t.heroA}</span> <em>{t.heroB}</em></h1>
         <p class="lede">{t.heroLede}</p>
         <div class="cmd">
-          <code id="cmd" aria-label={t.cmdLabel}><span aria-hidden="true">$ </span><b data-copy-src>kage scan -f docker-compose.yml</b></code>
-          <button type="button" class="copy" data-copy aria-describedby="cmd" aria-live="polite">{t.copy}</button>
+          <code id="cmd" tabindex="0" aria-label={t.cmdLabel}><span aria-hidden="true">$ </span><b data-copy-src>kage scan -f docker-compose.yml</b></code>
+          <button type="button" class="copy" data-copy aria-describedby="cmd">{t.copy}</button>
+          <span class="sr" role="status" data-copy-status></span>
         </div>
         <p class="install">{t.installNote}</p>
         <div class="ctas">
@@ -79,7 +81,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
       </div>
     </section>
 
-    <section class="problem wrap" id="problem" aria-labelledby="prob-title">
+    <section class="problem wrap" id="problem">
       <header class="sec-head reveal">
         <h2 id="prob-title">{t.probTitle}</h2>
         <p class="lead">{t.probSub}</p>
@@ -104,7 +106,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
       </ol>
     </section>
 
-    <section class="how wrap" id="how" aria-labelledby="how-title">
+    <section class="how wrap" id="how">
       <header class="sec-head reveal">
         <h2 id="how-title">{t.howTitle}</h2>
         <p class="lead">{t.howSub}</p>
@@ -145,13 +147,14 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
       </div>
     </section>
 
-    <section class="console wrap" id="demo" aria-labelledby="console-title">
+    <section class="console wrap" id="demo">
       <div class="head">
         <h2 id="console-title">{t.consoleTitle}</h2>
         <p>{t.consoleSub}</p>
       </div>
       <div class="stage" data-hero>
           <div class="city" data-city-box>
+            <img class="poster" src="/city-poster.jpg" alt="" width="1152" height="649" loading="lazy" decoding="async" />
             <canvas data-city aria-hidden="true"></canvas>
             <div class="overlay" data-overlay aria-hidden="true"></div>
             <svg class="kage city-kage" data-state="warn" viewBox="0 0 512 512" aria-hidden="true"><use data-kage href={`${sprite}#kage-warn`} /></svg>
@@ -192,7 +195,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
           <div class="fix" data-fix>
             <h3 class="col-title">{t.fixTitle}</h3>
             <p class="fix-sub">{t.fixSub}</p>
-            <pre class="diff" data-diff></pre>
+            <pre class="diff" data-diff tabindex="0" role="region" aria-label={t.fixTitle}></pre>
             <ul class="manual" data-manual></ul>
             <button type="button" class="act" data-copy-fixed>{t.copyFixed}</button>
           </div>
@@ -204,7 +207,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
       <p class="wrap" aria-hidden="true">{words.map((w) => <span class="w" data-word>{w} </span>)}</p>
     </section>
 
-    <section class="wrap block phone-sec" aria-labelledby="phone-title">
+    <section class="wrap block phone-sec">
       <div>
         <p class="soon">{t.phoneSoon}</p>
         <h2 id="phone-title">{t.phoneTitle}</h2>
@@ -237,6 +240,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
       <h2 id="faq-title">{t.faqTitle}</h2>
       <div class="faq">{t.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
+    </main>
 
     <footer class="foot">
       <div class="wrap foot-in">
@@ -277,6 +281,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .lede { margin: 24px 0 0; max-width: 34ch; color: var(--fg-muted); font-size: 1.125rem; line-height: 1.75rem; text-wrap: pretty; }
   .cmd { margin-top: 32px; display: flex; max-width: 520px; background: #06080B; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 400 0.9375rem/1 var(--font-mono); }
   .cmd code { flex: 1; min-width: 0; padding: 18px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cmd code:focus-visible { outline-offset: -4px; } /* inside the box: .cmd clips anything outside */
   .cmd code > span { color: var(--amber); }
   .cmd b { font-weight: 400; }
   .copy { flex: none; min-width: 88px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--fg-muted); font: 400 0.8125rem/1 var(--font-mono); cursor: pointer; transition: color 150ms ease, background-color 150ms ease; }
@@ -427,6 +432,9 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .city { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
   [data-hero][data-theme='night'] .city { background: #0E1433; border-color: color-mix(in oklab, var(--scarf) 40%, transparent); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Phones get this still instead of WebGL; lazy, so it is not fetched before the demo is near. */
+  .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 768px) { .poster { display: none; } }
   .overlay { position: absolute; inset: 0; pointer-events: none; }
   .city-kage { --kage-size: 88px; position: absolute; left: 0; top: 0; translate: -50% -100%; pointer-events: none; }
   .city-note, .desktop-note { position: absolute; inset: auto 16px 16px; margin: 0; padding: 12px 16px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.875rem; line-height: 1.25rem; }
@@ -551,8 +559,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   }
   @media (max-width: 767px) {
     canvas, .overlay, .city-kage, .hud .switch { display: none; }
-    .city { aspect-ratio: auto; min-height: 120px; background-image: url('/city-poster.jpg'); background-size: cover; background-position: center; }
-    .city { aspect-ratio: 4 / 3; }
+    .city { aspect-ratio: 4 / 3; min-height: 120px; }
     .desktop-note { display: block; position: absolute; }
     textarea { min-height: 320px; font-size: 1rem; } /* 16px: iOS zooms smaller inputs */
   }
@@ -609,6 +616,12 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   #faq { border-top: 1px solid var(--line); }
   details { border-color: var(--line); background: var(--surface); }
   details[open] summary { color: var(--amber); }
+  /* Slide open and closed. interpolate-size is Chromium-only: elsewhere items just open at once. */
+  details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+  details:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content { transition: block-size 300ms var(--ease-out), content-visibility 300ms, display 300ms; transition-behavior: allow-discrete; }
+  }
   summary { list-style-position: inside; }
   .foot { margin-top: 0; padding-block: 48px; border-top: 1px solid var(--line); color: var(--fg-muted); font-size: 0.875rem; line-height: 1.25rem; }
   .foot-in { display: grid; gap: 8px; }
