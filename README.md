@@ -39,8 +39,8 @@ flowchart LR
 - Share links put the file in the URL fragment (`#c=…`), which browsers never send to a server. Anyone with the link can read the file: share it like you would share the file.
 - Parse errors never quote the file. Pasted text reaches the page only as text, never as markup.
 
-## Limits of v1.0.0
-- The phone section simulates kage v0.2, which does not exist yet. It is labelled as such.
+## Limits
+- The phone section simulates kage's Telegram alerts; kage v0.2 exists but is not published yet. The section is labelled "Coming in v0.2".
 - Long-syntax ports (`target:` / `published:`) are reported, but the fix only rewrites short-syntax ones; the others are listed for a manual change.
 - The site is not deployed anywhere.
 

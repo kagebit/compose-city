@@ -34,7 +34,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
         <h1 id="hero-title"><span>{t.heroA}</span> <em>{t.heroB}</em></h1>
         <p class="lede">{t.heroLede}</p>
         <div class="cmd">
-          <code id="cmd" tabindex="0" aria-label={t.cmdLabel}><span aria-hidden="true">$ </span><b data-copy-src>kage scan -f docker-compose.yml</b></code>
+          <code id="cmd" tabindex="0"><span aria-hidden="true">$ </span><b data-copy-src>kage scan -f docker-compose.yml</b></code>
           <button type="button" class="copy" data-copy aria-describedby="cmd">{t.copy}</button>
           <span class="sr" role="status" data-copy-status></span>
         </div>
@@ -193,9 +193,9 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
           <h3 class="col-title">{t.findings}</h3>
           <ol class="findings" data-findings></ol>
           <div class="fix" data-fix>
-            <h3 class="col-title">{t.fixTitle}</h3>
+            <h3 class="col-title" id="fix-title">{t.fixTitle}</h3>
             <p class="fix-sub">{t.fixSub}</p>
-            <pre class="diff" data-diff tabindex="0" role="region" aria-label={t.fixTitle}></pre>
+            <pre class="diff" data-diff tabindex="0" role="region" aria-labelledby="fix-title"></pre>
             <ul class="manual" data-manual></ul>
             <button type="button" class="act" data-copy-fixed>{t.copyFixed}</button>
           </div>
@@ -387,7 +387,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
 
       /* Reveals and a little depth, all on the scroll position. */
       .reveal { animation: rise linear both; }
-      .how .reveal { animation-timeline: view(); animation-range: entry 0% entry 70%; }
+      main .reveal { animation-timeline: view(); animation-range: entry 0% entry 70%; }
       @keyframes rise { from { opacity: 0; transform: translateY(32px); } }
       .hero::before { animation: drift linear both; }
       .app .hero::before { animation-timeline: view(); animation-range: exit 0% exit 100%; }

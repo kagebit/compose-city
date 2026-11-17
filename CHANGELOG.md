@@ -2,7 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
-## [Unreleased] (branch chore/modern-web-guidance, awaiting approval)
+## [1.3.0] - 2026-11-16
+### Repository
+- History rewritten without push (approved by kagebit): the Chrome profiles Lighthouse had left in old commits (2968 paths starting with `C:\Users\…`) are gone from every commit; tags v1.0.0–v1.2.1 recreated on the clean commits. Every tree is identical to before except those paths. Backup bundle in `~/src/_backups/`.
+- The local Modern Web Guidance skill lives in `.claude/skills/` at project level and is not versioned.
+
+## Modern Web Guidance audit (merged in 1.3.0)
 ### Changed (audit against Google Chrome's Modern Web Guidance; see docs/modern-web-guidance-audit.md)
 - Landmarks: `<main>` now lives in the landing and ends before the footer, so the footer is the page's `contentinfo` (it used to sit inside `<main>`). Five sections no longer carry `aria-labelledby`, which turned them into landmark regions; their headings still navigate. The FAQ keeps its label.
 - Hero copy button: the announcement moved out of the button into its own `role="status"` element, emptied after 1.6 s, with a no-break space on repeats so VoiceOver does not swallow them.

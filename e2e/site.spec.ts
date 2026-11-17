@@ -158,3 +158,40 @@ test('screenshots at 375, 768, 1280 and 1920', async ({ browser }) => {
     }
   }
 });
+
+test('landmarks: one main, the footer outside it, and the skip link lands in main', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('main')).toHaveCount(1);
+  await expect(page.locator('main#main')).toHaveCount(1);
+  await expect(page.locator('main footer')).toHaveCount(0);
+  await expect(page.locator('body > footer, footer:not(main footer)')).not.toHaveCount(0);
+});
+
+test('the command and the fix diff can be reached with the keyboard', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#cmd')).toHaveAttribute('tabindex', '0');
+  await expect(page.locator('[data-diff]')).toHaveAttribute('tabindex', '0');
+});
+
+test('copying the command is announced, also the second time', async ({ browser }) => {
+  const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const status = page.locator('[data-copy-status]');
+  await page.locator('[data-copy]').click();
+  await expect(status).not.toHaveText('');
+  const first = await status.textContent();
+  await page.locator('[data-copy]').click();
+  await expect(status).not.toHaveText(first ?? '');
+  await ctx.close();
+});
+
+test('desktop never downloads the phone still of the city', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => r.url().includes('city-poster') && asked.push(r.url()));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.locator('#demo').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  expect(asked).toEqual([]);
+});

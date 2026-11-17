@@ -21,7 +21,16 @@ export function decodeShare(hash: string): string | null {
   return text && text.length <= MAX_COMPOSE_BYTES ? text : null;
 }
 
-/** A link is plain compression, not encryption: never put a flagged secret into one. */
-export function hasPlainSecrets(report: Report): boolean {
-  return report.findings.some((f) => f.ruleID === 'R6' && !f.allowed);
+// Anything that looks like a credential in the raw text, whatever the YAML says: a key named
+// like a password with a literal value, or a URL with a user and password.
+const RAW_SECRET = /(pass(word)?|pwd|secret|token|api[_-]?key|private[_-]?key)\w*["']?\s*[:=]\s*["']?(?!\$\{|\$[A-Za-z_])[^\s"'#]{3,}|[a-z][a-z0-9+.-]*:\/\/[^\s:@/]+:[^\s@/]+@/i;
+
+/**
+ * A link is plain compression, not encryption: never put a secret into one. Besides kage's own
+ * R6 finding, a file that does not parse, or raw text that looks like a credential, is refused.
+ */
+export function hasPlainSecrets(report: Report & { error?: string }, text = ''): boolean {
+  if (report.error) return true;
+  if (report.findings.some((f) => f.ruleID === 'R6' && !f.allowed)) return true;
+  return RAW_SECRET.test(text);
 }

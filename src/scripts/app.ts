@@ -37,9 +37,16 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   if (text !== undefined) e.textContent = text; // always textContent: the file is untrusted
   return e;
 };
-const say = (msg: string) => {
-  toast.textContent = msg;
-};
+// Live regions skip a message equal to the previous one (VoiceOver): empty the region, write on
+// the next frame, and add a no-break space when the text repeats.
+const lastSaid = new WeakMap<Element, string>();
+function announce(region: Element, msg: string) {
+  region.textContent = '';
+  const out = msg === lastSaid.get(region) ? `${msg}\u00a0` : msg;
+  lastSaid.set(region, out);
+  requestAnimationFrame(() => (region.textContent = out));
+}
+const say = (msg: string) => announce(toast, msg);
 
 function kageState(): string {
   if (report.error || report.services.length === 0) return 'asleep';
@@ -159,15 +166,10 @@ const copyLabel = copyBtn.textContent;
 let copyReset = 0;
 // The announcement lives in its own role=status element, not in the button; empty until a copy.
 const copyStatus = $('[data-copy-status]');
-let lastCopyMsg = '';
 function reportCopy(msg: string) {
   clearTimeout(copyReset);
   copyBtn.textContent = msg;
-  copyStatus.textContent = '';
-  // VoiceOver skips a message equal to the previous one: a no-break space makes it differ.
-  const out = msg === lastCopyMsg ? `${msg} ` : msg;
-  lastCopyMsg = out;
-  requestAnimationFrame(() => (copyStatus.textContent = out));
+  announce(copyStatus, msg);
   copyReset = window.setTimeout(() => {
     copyBtn.textContent = copyLabel;
     copyStatus.textContent = '';
@@ -195,7 +197,7 @@ sw.addEventListener('click', () => {
 
 // Share: the file goes into the URL fragment, which browsers never send to a server.
 $('[data-share]').addEventListener('click', async () => {
-  if (hasPlainSecrets(report)) return say(T.shareSecret);
+  if (hasPlainSecrets(report, editor.value)) return say(T.shareSecret);
   const { hash, ok } = encodeShare(editor.value);
   if (!ok) return say(T.shareLong);
   history.replaceState(null, '', hash);

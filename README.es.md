@@ -39,8 +39,8 @@ flowchart LR
 - Los enlaces para compartir guardan el archivo en el fragmento de la URL (`#c=…`), que los navegadores nunca envían a un servidor. Quien tenga el enlace puede leer el archivo: compártelo como compartirías el archivo.
 - Los errores de lectura nunca citan el archivo. El texto pegado solo llega a la página como texto, nunca como marcado.
 
-## Límites de la v1.0.0
-- La sección del móvil simula kage v0.2, que aún no existe. Está rotulada así.
+## Límites
+- La sección del móvil simula los avisos de kage por Telegram; kage v0.2 existe pero aún no está publicado. La sección lleva la etiqueta «Llega en la v0.2».
 - Los puertos en sintaxis larga (`target:` / `published:`) se avisan, pero el arreglo solo reescribe los de sintaxis corta; los otros se listan para cambiarlos a mano.
 - El sitio no está desplegado en ningún sitio.
 

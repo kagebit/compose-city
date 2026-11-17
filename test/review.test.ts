@@ -36,7 +36,16 @@ describe('share links', () => {
   });
   it('detect plain-text secrets so the page can refuse to put them in a URL', () => {
     expect(hasPlainSecrets(scan('services:\n  a:\n    image: x:1\n    environment: [DB_PASSWORD=hunter2]\n'))).toBe(true);
-    expect(hasPlainSecrets(scan('services:\n  a:\n    image: x:1\n    environment: [DB_PASSWORD=${DB_PASSWORD}]\n'))).toBe(false);
+    // block list: inside a flow list "{" would make the file invalid YAML
+    expect(hasPlainSecrets(scan('services:\n  a:\n    image: x:1\n    environment:\n      - DB_PASSWORD=${DB_PASSWORD}\n'))).toBe(false);
+  });
+  it('refuses a link for a broken file or a credential the rules do not name', () => {
+    const t = (yml: string) => hasPlainSecrets(scan(yml), yml);
+    expect(t('POSTGRES_PASSWORD=hunter2\n')).toBe(true); // not YAML at all
+    expect(t('services:\n  a:\n    image: x:1\n    environment: [DATABASE_URL=postgres://u:pass@db/x]\n')).toBe(true);
+    expect(t('services:\n  a:\n    image: x:1\n    command: ["--api-key=abc123def"]\n')).toBe(true);
+    expect(t('services:\n  a:\n    image: x:1\n    environment:\n      - DB_PASS=${DB_PASS}\n')).toBe(false);
+    expect(t('services:\n  web:\n    image: nginx:1.27\n    ports: ["8080:80"]\n')).toBe(false);
   });
 });
 
