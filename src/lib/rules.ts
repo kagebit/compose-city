@@ -11,6 +11,7 @@ interface Params {
   web_ports?: number[];
   key_patterns?: string[];
   ignore_suffixes?: string[];
+  ignore_values?: string[];
   tags?: string[];
   missing_tag_counts?: boolean;
   accepted?: string[];
@@ -35,6 +36,11 @@ export interface RuleSet {
 export type Lang = 'en' | 'es';
 
 export const defaultRules = data as unknown as RuleSet;
+
+/** R6 ignore_values (settings, not secrets), trimmed and lower-cased for compose.ts. Same as kage's SwitchValues. */
+export const switchValues = (defaultRules.rules.find((r) => r.check === 'plaintext_secret')?.params?.ignore_values ?? []).map((v) =>
+  v.trim().toLowerCase(),
+);
 
 type Partial = Pick<Finding, 'port' | 'vars'>;
 type Check = (set: RuleSet, r: Rule, svc: Service) => Partial[];

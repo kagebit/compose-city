@@ -2,6 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [1.3.1] - 2026-11-20
+### Fixed
+- R6 no longer reports switch values as plain-text secrets (`MARIADB_RANDOM_ROOT_PASSWORD: "1"` is a setting). The list (`0`, `1`, `true`, `false`, `yes`, `no`, `on`, `off`; trimmed, case-insensitive) is R6 `ignore_values` in kage's `rules.yaml` and arrives through `npm run sync`, so a sync can no longer undo it. The parser still keeps only a boolean, never the value. Parity corpus re-recorded from the kage binary.
+
 ## [1.3.0] - 2026-11-16
 ### Repository
 - History rewritten without push (approved by kagebit): the Chrome profiles Lighthouse had left in old commits (2968 paths starting with `C:\Users\…`) are gone from every commit; tags v1.0.0–v1.2.1 recreated on the clean commits. Every tree is identical to before except those paths. Backup bundle in `~/src/_backups/`.

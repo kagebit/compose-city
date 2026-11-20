@@ -58,6 +58,7 @@
               "web_ports": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 65535 } },
               "key_patterns": { "type": "array", "items": { "type": "string" } },
               "ignore_suffixes": { "type": "array", "items": { "type": "string" } },
+              "ignore_values": { "type": "array", "items": { "type": "string" } },
               "tags": { "type": "array", "items": { "type": "string" } },
               "missing_tag_counts": { "type": "boolean" },
               "skip_build_only": { "type": "boolean" },

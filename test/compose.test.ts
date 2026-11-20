@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseCompose, parsePort } from '../src/lib/compose';
 import { classify } from '../src/lib/ip';
-import { evaluate } from '../src/lib/rules';
+import { defaultRules, evaluate, switchValues } from '../src/lib/rules';
 
 const p = (hostIP: string, hostPort: number, containerPort: number, proto: string, exposure: string) =>
   expect.objectContaining({ hostIP, hostPort, containerPort, proto, exposure });
@@ -107,5 +107,11 @@ describe('R6 ignores switch values', () => {
       .filter((f) => f.ruleID === 'R6')
       .map((f) => f.vars.key);
     expect(keys).toEqual(['DB_PASSWORD']);
+  });
+
+  it('takes the list from the synced rules (R6 ignore_values), not from code', () => {
+    const r6 = defaultRules.rules.find((r) => r.id === 'R6');
+    expect(r6?.params?.ignore_values).toHaveLength(8);
+    expect(switchValues).toEqual(r6?.params?.ignore_values?.map((v) => v.trim().toLowerCase()));
   });
 });
