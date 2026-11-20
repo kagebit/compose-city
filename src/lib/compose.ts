@@ -3,6 +3,7 @@
 // reads .env, and never keeps the value of an environment variable.
 import { parseAllDocuments, isMap, isScalar, isSeq, type Document } from 'yaml';
 import { classify } from './ip';
+import { switchValues } from './rules';
 import type { EnvVar, Exposure, Mount, Port, Service } from './types';
 
 export const MAX_COMPOSE_BYTES = 1 << 20;
@@ -56,7 +57,7 @@ function parseBytes(v: unknown): number {
 
 function envVar(key: string, value: unknown, present: boolean): EnvVar {
   const s = str(value);
-  return { key, hasValue: present && s !== '', reference: isReference(s) };
+  return { key, hasValue: present && s !== '', reference: isReference(s), switch: switchValues.includes(s.trim().toLowerCase()) };
 }
 
 /** The variables it understood, and a note per entry it did not. The note never carries the entry's text. */

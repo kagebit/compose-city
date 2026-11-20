@@ -182,6 +182,16 @@
         ],
         "ignore_suffixes": [
           "_FILE"
+        ],
+        "ignore_values": [
+          "0",
+          "1",
+          "true",
+          "false",
+          "yes",
+          "no",
+          "on",
+          "off"
         ]
       },
       "title": {
