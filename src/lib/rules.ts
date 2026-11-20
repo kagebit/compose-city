@@ -93,6 +93,7 @@ const checks: Record<string, Check> = {
         return (
           e.hasValue &&
           !e.reference &&
+          !e.switch &&
           (r.params?.key_patterns ?? []).some((k) => key.includes(k)) &&
           !(r.params?.ignore_suffixes ?? []).some((s) => key.endsWith(s))
         );

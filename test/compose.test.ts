@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseCompose, parsePort } from '../src/lib/compose';
 import { classify } from '../src/lib/ip';
+import { evaluate } from '../src/lib/rules';
 
 const p = (hostIP: string, hostPort: number, containerPort: number, proto: string, exposure: string) =>
   expect.objectContaining({ hostIP, hostPort, containerPort, proto, exposure });
@@ -49,8 +50,8 @@ describe('parseCompose', () => {
     expect(error).toBeUndefined();
     const web = services[0];
     expect(web.env).toEqual([
-      { key: 'DB_PASSWORD', hasValue: true, reference: false },
-      { key: 'API_TOKEN', hasValue: true, reference: true },
+      { key: 'DB_PASSWORD', hasValue: true, reference: false, switch: false },
+      { key: 'API_TOKEN', hasValue: true, reference: true, switch: false },
     ]);
     expect(JSON.stringify(services)).not.toContain('hunter2');
     expect([web.memoryLimit, web.restartPolicy, web.privileged, web.hasHealthcheck]).toEqual([256 << 20, 'on-failure:3', true, true]);
@@ -85,5 +86,26 @@ describe('parseCompose', () => {
   it('refuses more than 4096 ports in a file', () => {
     const lines = Array.from({ length: 10 }, () => '      - "1000-2000:1000-2000"').join('\n');
     expect(parseCompose(`services:\n  a:\n    image: x:1\n    ports:\n${lines}\n`).error).toMatch(/4096/);
+  });
+});
+
+// A switch such as MARIADB_RANDOM_ROOT_PASSWORD: "1" is a setting, not a secret (same case as kage).
+describe('R6 ignores switch values', () => {
+  it('flags only the real secret', () => {
+    const yml = [
+      'services:',
+      '  db:',
+      '    image: x:1',
+      '    environment:',
+      '      MARIADB_RANDOM_ROOT_PASSWORD: "1"',
+      '      ALLOW_EMPTY_PASSWORD: yes',
+      '      SKIP_TOKEN: "off"',
+      '      DB_PASSWORD: hunter2',
+      '',
+    ].join('\n');
+    const keys = evaluate(parseCompose(yml).services)
+      .filter((f) => f.ruleID === 'R6')
+      .map((f) => f.vars.key);
+    expect(keys).toEqual(['DB_PASSWORD']);
   });
 });

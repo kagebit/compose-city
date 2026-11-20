@@ -56,7 +56,7 @@ function parseBytes(v: unknown): number {
 
 function envVar(key: string, value: unknown, present: boolean): EnvVar {
   const s = str(value);
-  return { key, hasValue: present && s !== '', reference: isReference(s) };
+  return { key, hasValue: present && s !== '', reference: isReference(s), switch: /^(0|1|true|false|yes|no|on|off)$/i.test(s.trim()) };
 }
 
 /** The variables it understood, and a note per entry it did not. The note never carries the entry's text. */

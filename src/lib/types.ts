@@ -25,6 +25,8 @@ export interface EnvVar {
   key: string;
   hasValue: boolean;
   reference: boolean;
+  /** 0/1, true/false, yes/no or on/off: a setting, not a secret. */
+  switch: boolean;
 }
 
 export interface Service {
