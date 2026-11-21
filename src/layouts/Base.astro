@@ -11,8 +11,8 @@ interface Props { lang: 'en' | 'es' }
 const { lang } = Astro.props;
 
 const t = {
-  en: { title: 'kage · Docker opened the ports your firewall says are closed', desc: 'kage reads your docker-compose files and tells you which ports, sockets and secrets you left open. Try the demo in your browser.', skip: 'Skip to content', nav: 'Main', how: 'How it works', demo: 'Demo', faq: 'FAQ', pre: 'Pre-release v0.1' },
-  es: { title: 'kage · Docker abrió los puertos que tu firewall da por cerrados', desc: 'kage lee tus docker-compose y te dice qué puertos, sockets y secretos has dejado abiertos. Prueba la demo en tu navegador.', skip: 'Saltar al contenido', nav: 'Principal', how: 'Cómo funciona', demo: 'Demo', faq: 'Preguntas', pre: 'Pre-release v0.1' },
+  en: { title: 'kage · Docker opened the ports your firewall says are closed', desc: 'kage reads your docker-compose files and tells you which ports, sockets and secrets you left open. Try the demo in your browser.', skip: 'Skip to content', nav: 'Main', how: 'How it works', demo: 'Demo', faq: 'FAQ', pre: 'Pre-release' },
+  es: { title: 'kage · Docker abrió los puertos que tu firewall da por cerrados', desc: 'kage lee tus docker-compose y te dice qué puertos, sockets y secretos has dejado abiertos. Prueba la demo en tu navegador.', skip: 'Saltar al contenido', nav: 'Principal', how: 'Cómo funciona', demo: 'Demo', faq: 'Preguntas', pre: 'Pre-lanzamiento' },
 }[lang];
 // The YAML never leaves the browser: connect-src 'none' forbids every fetch, beacon and socket.
 const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";

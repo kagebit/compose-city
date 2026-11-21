@@ -3,6 +3,14 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+Proposed as 1.3.3 (not tagged).
+### Fixed
+- The hero pill said "Pre-release v0.1" and the install notes "the public v0.1" while kage is at v0.5.0. The copy no
+  longer names a kage version ("Pre-release" / «Pre-lanzamiento», "the first public release"; the phone mock
+  said "Coming in v0.2" for a guard that exists: now "Built, not published yet"); a test keeps
+  version numbers out of the site copy.
+### Changed
+- README in EN and ES: hero image, kagebit project links, security, v1.3.2 status.
 
 ## [1.3.2] - 2026-11-21
 ### Changed
