@@ -30,7 +30,7 @@ flowchart LR
   scan --> report[report + fix + share + card]
   scan --> layout[src/scene/layout.ts] --> city[src/scene/city.ts, Three.js]
 ```
-- `src/lib/` is a TypeScript port of kage's parser and rules. `test/parity.test.ts` holds it to results recorded from the kage binary (`scripts/gen-parity.sh`).
+- `src/lib/` is a TypeScript port of kage's parser and rules. `test/parity.test.ts` holds it to results recorded from the kagectl binary (`scripts/gen-parity.sh`).
 - The city loads only on screens 768 px and wider, after the page is usable, and renders only while something moves.
 - Kage is the canonical SVG sprite laid over the canvas, never redrawn in 3D.
 

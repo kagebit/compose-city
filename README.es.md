@@ -30,7 +30,7 @@ flowchart LR
   scan --> report[informe + arreglo + compartir + tarjeta]
   scan --> layout[src/scene/layout.ts] --> city[src/scene/city.ts, Three.js]
 ```
-- `src/lib/` es una traducción a TypeScript del parser y las reglas de kage. `test/parity.test.ts` la compara con resultados grabados del binario de kage (`scripts/gen-parity.sh`).
+- `src/lib/` es una traducción a TypeScript del parser y las reglas de kage. `test/parity.test.ts` la compara con resultados grabados del binario kagectl (`scripts/gen-parity.sh`).
 - La ciudad solo se carga en pantallas de 768 px o más, cuando la página ya se puede usar, y solo se redibuja mientras algo se mueve.
 - Kage es el sprite SVG canónico colocado sobre el lienzo; nunca se redibuja en 3D.
 

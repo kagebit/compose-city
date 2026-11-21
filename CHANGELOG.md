@@ -2,6 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+### Changed
+- The CLI command is now `kagectl`; Compose City is unchanged otherwise. The hero command, the terminal prompt, the how-it-works steps and the FAQ name `kagectl`; the brand stays Kage. Rules, hero terminal fixture and parity corpus re-run from kage's rename branch with the `kagectl` binary: no change.
+
 ## [1.3.1] - 2026-11-20
 ### Fixed
 - R6 no longer reports switch values as plain-text secrets (`MARIADB_RANDOM_ROOT_PASSWORD: "1"` is a setting). The list (`0`, `1`, `true`, `false`, `yes`, `no`, `on`, `off`; trimmed, case-insensitive) is R6 `ignore_values` in kage's `rules.yaml` and arrives through `npm run sync`, so a sync can no longer undo it. The parser still keeps only a boolean, never the value. Parity corpus re-recorded from the kage binary.

@@ -11,7 +11,7 @@ La landing y la demo pública de kage, en el navegador. Desktop-first, EN en `/`
 - `src/rules/rules.json` lo genera `npm run sync` desde `../kage/rules/rules.yaml`; nunca se edita a mano.
 
 ## Comandos
-`npm run sync` · `npm test` · `npm run e2e` · `npx astro check` · `npm run build` · `node scripts/poster.mjs` (con el preview en marcha) · `scripts/gen-parity.sh` (con el binario de kage compilado).
+`npm run sync` · `npm test` · `npm run e2e` · `npx astro check` · `npm run build` · `node scripts/poster.mjs` (con el preview en marcha) · `scripts/gen-parity.sh` (con el binario kagectl compilado).
 
 ## Verificación al cerrar v1.0.0
 Ver `../_hq/HANDOFF.md`. Lighthouse en `docs/lighthouse/`, capturas en `docs/screenshots/`.
@@ -23,7 +23,7 @@ Ver `../_hq/HANDOFF.md`. Lighthouse en `docs/lighthouse/`, capturas en `docs/scr
 - El móvil de la sección v0.2 no usa el kit de stageshow (React).
 
 ## Landing 1.2.0 (2026-11-16)
-- Hero terminal text comes from `src/terminal/homelab.{en,es}.txt`, written by `scripts/gen-terminal.sh` from the kage binary. Never edit them by hand; `test/terminal.test.ts` fails if they drift from the web scan.
+- Hero terminal text comes from `src/terminal/homelab.{en,es}.txt`, written by `scripts/gen-terminal.sh` from the kagectl binary. Never edit them by hand; `test/terminal.test.ts` fails if they drift from the web scan.
 - Scroll effects are CSS only (`animation-timeline`), inside `@supports` and `prefers-reduced-motion: no-preference`. Write `animation-timeline` in a separate, more specific rule than the `animation` shorthand: the CSS minifier merges them into one shorthand that Chromium rejects.
 - Lighthouse SEO is 91 because the CSP (`connect-src 'none'`) stops Lighthouse from fetching robots.txt. Accepted: the CSP is what keeps the pasted file in the browser.
 
