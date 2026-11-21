@@ -4,7 +4,7 @@ Interview: kagebit, 2026-11-16, answering a written proposal (not the eight open
 
 ## The eight topics
 1. **Vibe and references.** Not asked separately. Kagebit brand: a friendly guardian; day is what you believe, night is what is real. References from the plan: louisraille.fr for 3D and the CCTV look, Coucou for clarity.
-2. **The journey, in order.** The city builds itself · it looks safe · night falls and the open doors light up · `kage scan` diagnoses it · each door closes and the day comes back · "now paste yours".
+2. **The journey, in order.** The city builds itself · it looks safe · night falls and the open doors light up · `kagectl scan` diagnoses it · each door closes and the day comes back · "now paste yours".
 3. **Energy curve.** Calm build, quiet tension, loud peak, crisp diagnosis, release, calm hand-off.
 4. **Feeling, and the one moment.** Approved: "night falls with your scroll and the doors light up".
 5. **What no site does.** The scroll is the sun: the visitor's own scrolling sets it, and the darkness shows the server as an attacker sees it.
