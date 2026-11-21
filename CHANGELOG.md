@@ -3,6 +3,8 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.3.2] - 2026-11-21
 ### Changed
 - The CLI command is now `kagectl`; Compose City is unchanged otherwise. The hero command, the terminal prompt, the how-it-works steps and the FAQ name `kagectl`; the brand stays Kage. Rules, hero terminal fixture and parity corpus re-run from kage's rename branch with the `kagectl` binary: no change.
 
