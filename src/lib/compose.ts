@@ -1,5 +1,5 @@
 // TypeScript port of kage's compose parser (../kage/internal/scan/compose.go). Same inputs, same
-// results: test/parity.test.ts holds it to the kage binary. It never interpolates variables, never
+// results: test/parity.test.ts holds it to the kagectl binary. It never interpolates variables, never
 // reads .env, and never keeps the value of an environment variable.
 import { parseAllDocuments, isMap, isScalar, isSeq, type Document } from 'yaml';
 import { classify } from './ip';

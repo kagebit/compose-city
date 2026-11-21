@@ -34,7 +34,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
         <h1 id="hero-title"><span>{t.heroA}</span> <em>{t.heroB}</em></h1>
         <p class="lede">{t.heroLede}</p>
         <div class="cmd">
-          <code id="cmd" tabindex="0"><span aria-hidden="true">$ </span><b data-copy-src>kage scan -f docker-compose.yml</b></code>
+          <code id="cmd" tabindex="0"><span aria-hidden="true">$ </span><b data-copy-src>kagectl scan -f docker-compose.yml</b></code>
           <button type="button" class="copy" data-copy aria-describedby="cmd">{t.copy}</button>
           <span class="sr" role="status" data-copy-status></span>
         </div>
@@ -60,7 +60,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
           </div>
           <div class="screen" data-term-screen aria-hidden="true">
             <div class="beam" data-term-beam></div>
-            <p class="ln"><span class="p">$ </span><span data-term-cmd>kage scan -f homelab.yml</span></p>
+            <p class="ln"><span class="p">$ </span><span data-term-cmd>kagectl scan -f homelab.yml</span></p>
             <p class="ln m" data-term-head>{term.header}</p>
             <p class="ln" data-term-head>{term.gradeLabel} <span class="F" data-term-grade>{term.grade}</span> <span class="tscore">{term.score}</span></p>
             <ol class="rows">

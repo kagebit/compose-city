@@ -180,6 +180,7 @@ test('copying the command is announced, also the second time', async ({ browser 
   const status = page.locator('[data-copy-status]');
   await page.locator('[data-copy]').click();
   await expect(status).not.toHaveText('');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('kagectl scan -f docker-compose.yml');
   const first = await status.textContent();
   await page.locator('[data-copy]').click();
   await expect(status).not.toHaveText(first ?? '');

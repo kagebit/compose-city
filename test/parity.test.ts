@@ -1,6 +1,6 @@
 // Compose City must give exactly the results kage gives. The expected values come from kage
 // itself: test/kage/cases/expected.json (copied by npm run sync) and test/parity/expected.json
-// (recorded from the kage binary by scripts/gen-parity.sh).
+// (recorded from the kagectl binary by scripts/gen-parity.sh).
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -22,7 +22,7 @@ describe('the three reference examples', () => {
   }
 });
 
-describe('kage binary parity corpus', () => {
+describe('kagectl binary parity corpus', () => {
   const expected = JSON.parse(read('parity/expected.json'));
   const files = readdirSync(join(__dirname, 'parity')).filter((f) => f.endsWith('.yml'));
   it('covers every fixture', () => expect(files.map((f) => f.replace('.yml', '')).sort()).toEqual(Object.keys(expected).sort()));

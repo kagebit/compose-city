@@ -6,7 +6,7 @@ export interface ScanResult extends Report {
   error?: string;
 }
 
-/** Everything kage scan --file does, in the browser. */
+/** Everything kagectl scan --file does, in the browser. */
 export function scan(text: string, set: RuleSet = defaultRules): ScanResult {
   const { services, error } = parseCompose(text);
   if (error) return { services: [], findings: [], score: 0, grade: '', warnings: [], error };
