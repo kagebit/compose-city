@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Records what kage itself says about every parity fixture. Needs the kage binary:
-#   (cd ../kage && go build -o kage ./cmd/kage)
+# Records what kage itself says about every parity fixture. Needs the kagectl binary:
+#   (cd ../kage && go build -o kagectl ./cmd/kagectl)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-KAGE=${KAGE:-../kage/kage}
+KAGE=${KAGE:-../kage/kagectl}
 {
   echo '{'
   first=1
