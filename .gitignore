@@ -11,3 +11,12 @@ C:*
 
 # Local copy of the Modern Web Guidance skill (CC-BY 4.0 guides, see its ATTRIBUTION.md): project level, not versioned
 .claude/skills/modern-web-guidance/
+
+# Pre-publication (2026-11-21): keys, local agent settings, Windows leftovers
+*.pem
+*.key
+.claude/settings.local.json
+*:Zone.Identifier
+Thumbs.db
+# Chrome profiles Lighthouse creates when TEMP is a Windows path
+C:*
