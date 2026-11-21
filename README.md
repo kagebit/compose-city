@@ -2,9 +2,11 @@
 
 > See your docker-compose.yml the way an attacker does. · [Español](README.es.md)
 
-**Status: v1.0.0, built locally. Not published yet.**
+![Compose City landing page at 1280 px: terminal with kage's real output, grade F with the findings list, and the city with Intruder Mode](docs/media/readme-hero.png)
 
-Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](../kage) command line tool gives, and the fix to copy.
+**Status: v1.3.2, tagged locally. Not published yet.**
+
+Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](https://github.com/kagebit/kage) command line tool (private for now) gives, and the fix to copy.
 
 The page opens with kage's real output for an example homelab, typed into a terminal, then shows why UFW does not see Docker's ports and how the grade climbs from F to A as each problem is fixed. Every finding and grade on the page is kage's real result.
 
@@ -16,7 +18,7 @@ Not hosted yet. Run it locally (below).
 ## Run it
 ```
 npm install
-npm run sync      # copies and validates ../kage/rules/rules.yaml
+npm run sync      # copies and validates rules.yaml from a kage checkout in ../kage
 npm run dev
 ```
 Tests: `npm test` (Vitest: parser, rules, parity with kage, fix, share, layout) and `npm run e2e` (Playwright with Debian's `chromium`, set `CHROME_PATH` elsewhere).
@@ -35,6 +37,8 @@ flowchart LR
 - Kage is the canonical SVG sprite laid over the canvas, never redrawn in 3D.
 
 ## Security and privacy
+Report vulnerabilities as described in [`SECURITY.md`](SECURITY.md).
+
 - No server side, no analytics, no third-party resources. The page's Content Security Policy sets `connect-src 'none'`, so the page cannot make a network request at all.
 - Share links put the file in the URL fragment (`#c=…`), which browsers never send to a server. Anyone with the link can read the file: share it like you would share the file.
 - Parse errors never quote the file. Pasted text reaches the page only as text, never as markup.
@@ -44,5 +48,11 @@ flowchart LR
 - Long-syntax ports (`target:` / `published:`) are reported, but the fix only rewrites short-syntax ones; the others are listed for a manual change.
 - The site is not deployed anywhere.
 
+## kagebit projects
+- [kage](https://github.com/kagebit/kage): command line guard for Docker hosts (private for now).
+- [pulse](https://github.com/kagebit/pulse): is it down for everyone, or just me? (private for now).
+- [portfolio](https://github.com/kagebit/portfolio): the kagebit site (private for now).
+- [selfhosted-n8n-ai-stack](https://github.com/kagebit/selfhosted-n8n-ai-stack): local AI stack in one compose file (public).
+
 ## License
-MIT. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The names and the mascot are not covered by the license ([`TRADEMARKS.md`](TRADEMARKS.md)).
+MIT. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The names and the mascot are not covered by the license ([`TRADEMARKS.md`](TRADEMARKS.md)). Attribution: [`NOTICE`](NOTICE).

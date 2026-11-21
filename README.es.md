@@ -2,9 +2,11 @@
 
 > Mira tu docker-compose.yml como lo ve un atacante. · [English](README.md)
 
-**Estado: v1.0.0, construida en local. Aún no publicada.**
+![Página de Compose City a 1280 px: terminal con la salida real de kage, nota F con la lista de avisos y la ciudad con el Modo Intruso](docs/media/readme-hero-es.png)
 
-Pega un archivo compose y Compose City lo dibuja como una pequeña ciudad isométrica: un edificio por servicio y una puerta por puerto publicado. Enciende el **Modo Intruso** y la ciudad se apaga; solo quedan encendidas las puertas que Docker abrió saltándose tu firewall. Recibes la misma nota, de la A a la F, que la herramienta de línea de comandos [kage](../kage), y el arreglo para copiar.
+**Estado: v1.3.2, etiquetada en local. Sin publicar todavía.**
+
+Pega un archivo compose y Compose City lo dibuja como una pequeña ciudad isométrica: un edificio por servicio y una puerta por puerto publicado. Enciende el **Modo Intruso** y la ciudad se apaga; solo quedan encendidas las puertas que Docker abrió saltándose tu firewall. Recibes la misma nota, de la A a la F, que la herramienta de línea de comandos [kage](https://github.com/kagebit/kage) (privado por ahora), y el arreglo para copiar.
 
 La página empieza con la salida real de kage para un homelab de ejemplo, tecleada en una terminal; después explica por qué UFW no ve los puertos de Docker y cómo la nota sube de F a A con cada arreglo. Cada aviso y cada nota de la página son el resultado real de kage.
 
@@ -16,7 +18,7 @@ Todavía no está alojada. Ejecútala en local (abajo).
 ## Ejecutarla
 ```
 npm install
-npm run sync      # copia y valida ../kage/rules/rules.yaml
+npm run sync      # copia y valida el rules.yaml de una copia de kage en ../kage
 npm run dev
 ```
 Tests: `npm test` (Vitest: parser, reglas, paridad con kage, arreglo, compartir, ciudad) y `npm run e2e` (Playwright con el `chromium` de Debian; en otro sistema, define `CHROME_PATH`).
@@ -35,6 +37,8 @@ flowchart LR
 - Kage es el sprite SVG canónico colocado sobre el lienzo; nunca se redibuja en 3D.
 
 ## Seguridad y privacidad
+Avisa de vulnerabilidades como indica [`SECURITY.md`](SECURITY.md).
+
 - Sin servidor, sin analítica, sin recursos de terceros. La política de seguridad de la página fija `connect-src 'none'`: la página no puede hacer ninguna petición de red.
 - Los enlaces para compartir guardan el archivo en el fragmento de la URL (`#c=…`), que los navegadores nunca envían a un servidor. Quien tenga el enlace puede leer el archivo: compártelo como compartirías el archivo.
 - Los errores de lectura nunca citan el archivo. El texto pegado solo llega a la página como texto, nunca como marcado.
@@ -44,5 +48,11 @@ flowchart LR
 - Los puertos en sintaxis larga (`target:` / `published:`) se avisan, pero el arreglo solo reescribe los de sintaxis corta; los otros se listan para cambiarlos a mano.
 - El sitio no está desplegado en ningún sitio.
 
+## Proyectos de kagebit
+- [kage](https://github.com/kagebit/kage): guardián de línea de comandos para hosts con Docker (privado por ahora).
+- [pulse](https://github.com/kagebit/pulse): ¿está caída para todos o solo para mí? (privado por ahora).
+- [portfolio](https://github.com/kagebit/portfolio): la web de kagebit (privado por ahora).
+- [selfhosted-n8n-ai-stack](https://github.com/kagebit/selfhosted-n8n-ai-stack): stack de IA local en un solo compose (público).
+
 ## Licencia
-MIT. Ver [`LICENSE`](LICENSE) y [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Los nombres y la mascota no quedan cubiertos por la licencia ([`TRADEMARKS.md`](TRADEMARKS.md)).
+MIT. Ver [`LICENSE`](LICENSE) y [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Los nombres y la mascota no quedan cubiertos por la licencia ([`TRADEMARKS.md`](TRADEMARKS.md)). Atribución: [`NOTICE`](NOTICE).
