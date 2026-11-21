@@ -4,7 +4,7 @@
 
 ![Compose City landing page at 1280 px: terminal with kage's real output, grade F with the findings list, and the city with Intruder Mode](docs/media/readme-hero.png)
 
-**Status: v1.3.2, tagged locally. Not published yet.**
+**Status: v1.3.3, tagged locally. Not published yet.**
 
 Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](https://github.com/kagebit/kage) command line tool (private for now) gives, and the fix to copy.
 

@@ -3,7 +3,8 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
-Proposed as 1.3.3 (not tagged).
+
+## [1.3.3] - 2026-11-21
 ### Fixed
 - The hero pill said "Pre-release v0.1" and the install notes "the public v0.1" while kage is at v0.5.0. The copy no
   longer names a kage version ("Pre-release" / «Pre-lanzamiento», "the first public release"; the phone mock

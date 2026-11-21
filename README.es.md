@@ -4,7 +4,7 @@
 
 ![Página de Compose City a 1280 px: terminal con la salida real de kage, nota F con la lista de avisos y la ciudad con el Modo Intruso](docs/media/readme-hero-es.png)
 
-**Estado: v1.3.2, etiquetada en local. Sin publicar todavía.**
+**Estado: v1.3.3, etiquetada en local. Sin publicar todavía.**
 
 Pega un archivo compose y Compose City lo dibuja como una pequeña ciudad isométrica: un edificio por servicio y una puerta por puerto publicado. Enciende el **Modo Intruso** y la ciudad se apaga; solo quedan encendidas las puertas que Docker abrió saltándose tu firewall. Recibes la misma nota, de la A a la F, que la herramienta de línea de comandos [kage](https://github.com/kagebit/kage) (privado por ahora), y el arreglo para copiar.
 
