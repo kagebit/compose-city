@@ -75,7 +75,6 @@ export const ui = {
     probSeeCap: 'What you check',
     probFileCap: 'What your compose file says',
     probKageCap: 'What kage tells you',
-    footLicence: 'Compose City is MIT licensed. kage is Apache 2.0.',
     prob: [
       ['UFW says blocked', 'You deny incoming traffic and the status looks clean.'],
       ['Docker opens its own door', 'Publishing a port adds rules in Docker’s own chain, which runs before the ones UFW manages.'],
@@ -101,7 +100,6 @@ export const ui = {
       ['Which systems does kage support?', 'Version 1 targets Ubuntu and Debian with UFW. On other setups it says so clearly instead of guessing.'],
       ['What does it cost?', 'Nothing. kage will be open source under Apache 2.0, Compose City under MIT.'],
     ],
-    footer: 'kagebit · built locally in Barcelona',
   },
   es: {
     heroA: 'Tu firewall dice cerrado.',
@@ -176,7 +174,6 @@ export const ui = {
     probSeeCap: 'Lo que tú compruebas',
     probFileCap: 'Lo que dice tu compose',
     probKageCap: 'Lo que te dice kage',
-    footLicence: 'Compose City tiene licencia MIT. kage, Apache 2.0.',
     prob: [
       ['UFW dice bloqueado', 'Deniegas el tráfico entrante y el estado sale limpio.'],
       ['Docker abre su propia puerta', 'Publicar un puerto añade reglas en la cadena de Docker, que se evalúa antes que las que gestiona UFW.'],
@@ -202,7 +199,6 @@ export const ui = {
       ['¿Qué sistemas soporta kage?', 'La versión 1 apunta a Ubuntu y Debian con UFW. En otros entornos lo dice con claridad en vez de suponer.'],
       ['¿Cuánto cuesta?', 'Nada. kage será código abierto con licencia Apache 2.0, y Compose City con MIT.'],
     ],
-    footer: 'kagebit · hecho en local en Barcelona',
   },
 } as const;
 

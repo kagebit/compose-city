@@ -1,0 +1,22 @@
+---
+// Compose City's footer: the shared kit (src/kit, pinned by sha256) with this site's columns.
+import SiteFooter from '../kit/SiteFooter.astro';
+import { policiesColumn, type Column, type Lang } from '../kit/legal';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const home = lang === 'es' ? '/es/' : '/';
+const repo = 'https://github.com/kagebit/compose-city';
+const es = lang === 'es';
+const columns: Column[] = [
+  { title: 'Compose City', links: [[es ? 'Inicio' : 'Home', home], [es ? 'Cómo funciona' : 'How it works', `${home}#how`], ['Demo', `${home}#demo`], [es ? 'Preguntas' : 'FAQ', `${home}#faq`]] },
+  { title: es ? 'Código' : 'Code', links: [[es ? 'Código fuente' : 'Source code', repo], [es ? 'Licencia (MIT)' : 'License (MIT)', `${repo}/blob/main/LICENSE`], [es ? 'Cambios' : 'Changelog', `${repo}/blob/main/CHANGELOG.md`], [es ? 'Seguridad' : 'Security', `${repo}/blob/main/SECURITY.md`]] },
+  { title: 'kagebit', links: [['kage', 'https://github.com/kagebit/kage'], ['pulse', 'https://github.com/kagebit/pulse']] },
+  policiesColumn(lang),
+];
+const note = es
+  ? 'Compose City tiene licencia MIT; kage, Apache 2.0. Tu compose no sale del navegador. kagebit · hecho en local en Barcelona.'
+  : 'Compose City is MIT licensed; kage is Apache 2.0. Your compose file never leaves the browser. kagebit · built locally in Barcelona.';
+---
+
+<SiteFooter label={es ? 'Pie de página' : 'Footer'} columns={columns} note={note} />

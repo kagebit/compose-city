@@ -1,0 +1,18 @@
+---
+// Layout of the policy pages (src/pages/*.md and src/pages/es/*.md): the site's Base, the kit's
+// policy body and the shared footer.
+import Base from './Base.astro';
+import SiteFoot from '../components/SiteFoot.astro';
+import LegalPage from '../kit/LegalPage.astro';
+import type { Lang, LegalPage as Page } from '../kit/legal';
+
+interface Props { frontmatter: { title: string; description: string; lang: Lang; page: Page } }
+const { title, description, lang, page } = Astro.props.frontmatter;
+---
+
+<Base lang={lang} title={`${title} · Compose City`} desc={description}>
+  <main id="main">
+    <LegalPage lang={lang} page={page} title={title}><slot /></LegalPage>
+  </main>
+  <SiteFoot lang={lang} />
+</Base>

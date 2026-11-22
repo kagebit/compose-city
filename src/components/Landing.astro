@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SiteFoot from './SiteFoot.astro';
 import { ui, scriptStrings, type Lang } from '../i18n';
 import { parseTerm } from '../lib/terminal';
 import { scan } from '../lib/scan';
@@ -242,13 +243,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
     </section>
     </main>
 
-    <footer class="foot">
-      <div class="wrap foot-in">
-        <p class="foot-brand"><svg class="kage" data-state="safe" viewBox="0 0 512 512" aria-hidden="true"><use href={`${sprite}#kage-safe`} /></svg>kage</p>
-        <p>{t.footLicence}</p>
-        <p>{t.footer}</p>
-      </div>
-    </footer>
+    <SiteFoot lang={lang} />
   </div>
 </Base>
 
@@ -547,8 +542,6 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   details { border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
   summary { cursor: pointer; padding: 12px 0; font-weight: 600; min-height: 48px; display: flex; align-items: center; }
   details p { margin: 0 0 16px; color: var(--fg-muted); max-width: 64ch; }
-  .foot { padding-block: 40px; color: var(--fg-muted); font-size: 0.875rem; border-top: 1px solid var(--line); }
-  .foot p { margin: 0; }
 
 
   @media (min-width: 960px) {
@@ -623,16 +616,10 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
     details::details-content { transition: block-size 300ms var(--ease-out), content-visibility 300ms, display 300ms; transition-behavior: allow-discrete; }
   }
   summary { list-style-position: inside; }
-  .foot { margin-top: 0; padding-block: 48px; border-top: 1px solid var(--line); color: var(--fg-muted); font-size: 0.875rem; line-height: 1.25rem; }
-  .foot-in { display: grid; gap: 8px; }
-  .foot p { margin: 0; }
-  .foot-brand { display: flex; align-items: center; gap: 8px; font: 700 1.125rem/1 var(--font-display); color: var(--fg); }
-  .foot-brand :global(.kage) { width: 28px; animation: none; }
 
   @media (min-width: 960px) {
     .prob-grid { grid-template-columns: 1fr 1fr 1.3fr; }
     .flow { grid-template-columns: repeat(3, 1fr); }
-    .foot-in { grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; }
   }
   .phone-sec h2 { margin-bottom: 16px; }
   .faq-sec .faq { margin-top: 32px; max-width: none; }

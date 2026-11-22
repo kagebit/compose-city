@@ -7,8 +7,8 @@ import '../styles/tokens.css';
 import fontDisplay from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import fontMono from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 import fontMonoBold from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2?url';
-interface Props { lang: 'en' | 'es' }
-const { lang } = Astro.props;
+interface Props { lang: 'en' | 'es'; title?: string; desc?: string }
+const { lang, title, desc } = Astro.props;
 
 const t = {
   en: { title: 'kage · Docker opened the ports your firewall says are closed', desc: 'kage reads your docker-compose files and tells you which ports, sockets and secrets you left open. Try the demo in your browser.', skip: 'Skip to content', nav: 'Main', how: 'How it works', demo: 'Demo', faq: 'FAQ', pre: 'Pre-release' },
@@ -26,12 +26,12 @@ const home = lang === 'es' ? '/es/' : '/';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content={csp} />
     <meta name="referrer" content="no-referrer" />
-    <title>{t.title}</title>
-    <meta name="description" content={t.desc} />
+    <title>{title ?? t.title}</title>
+    <meta name="description" content={desc ?? t.desc} />
     <meta name="theme-color" content="#0A0D12" />
     <meta name="color-scheme" content="dark" />
-    <meta property="og:title" content={t.title} />
-    <meta property="og:description" content={t.desc} />
+    <meta property="og:title" content={title ?? t.title} />
+    <meta property="og:description" content={desc ?? t.desc} />
     <meta property="og:type" content="website" />
     {[fontDisplay, fontMono, fontMonoBold].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" type="image/svg+xml" href="/brand/icon.svg" />
@@ -43,9 +43,9 @@ const home = lang === 'es' ? '/es/' : '/';
     <header class="top">
       <a class="brand" href={home}><svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><use href="/brand/kage-states.svg#kage-neutral" /></svg>kage</a>
       <nav class="links" aria-label={t.nav}>
-        <a href="#how">{t.how}</a>
-        <a href="#demo">{t.demo}</a>
-        <a href="#faq">{t.faq}</a>
+        <a href={`${home}#how`}>{t.how}</a>
+        <a href={`${home}#demo`}>{t.demo}</a>
+        <a href={`${home}#faq`}>{t.faq}</a>
       </nav>
       <div class="right">
         <span class="pill">{t.pre}</span>
@@ -70,6 +70,9 @@ const home = lang === 'es' ? '/es/' : '/';
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    /* Read by the shared site kit (src/kit). */
+    --kit-fg: var(--fg); --kit-muted: var(--fg-muted); --kit-line: var(--line); --kit-accent: var(--amber);
+    --kit-surface: var(--surface); --kit-display: var(--font-display); --kit-mono: var(--font-mono);
     color-scheme: dark;
   }
   *, *::before, *::after { box-sizing: border-box; }
