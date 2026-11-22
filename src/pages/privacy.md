@@ -10,7 +10,7 @@ Contact details for the person or organisation responsible will be added before 
 
 ## Your compose file never leaves the browser
 
-Compose City reads the compose file you paste or open **in your browser**. Parsing, the grade, the findings, the fix and the city all run on your machine. The file is not uploaded, stored or logged anywhere.
+Compose City reads the compose file you paste, or the example you pick, **in your browser**. Parsing, the grade, the findings, the fix and the city all run on your machine. The file is not uploaded, stored or logged anywhere.
 
 This is enforced, not just promised: the page's Content Security Policy sets `connect-src 'none'`, which stops the page from making any network request (fetch, beacon or socket) after it loads. The project's own browser test checks that no request carries the file.
 

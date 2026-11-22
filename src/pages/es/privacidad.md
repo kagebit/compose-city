@@ -10,7 +10,7 @@ Los datos de contacto de la persona u organización responsable se añadirán an
 
 ## Tu compose no sale del navegador
 
-Compose City lee el compose que pegas o abres **en tu navegador**. El análisis, la nota, los hallazgos, el arreglo y la ciudad se ejecutan en tu máquina. El archivo no se sube, ni se guarda, ni se registra en ningún sitio.
+Compose City lee el compose que pegas, o el ejemplo que eliges, **en tu navegador**. El análisis, la nota, los hallazgos, el arreglo y la ciudad se ejecutan en tu máquina. El archivo no se sube, ni se guarda, ni se registra en ningún sitio.
 
 No es solo una promesa: la política de seguridad de contenido (CSP) de la página fija `connect-src 'none'`, que impide a la página hacer cualquier petición de red (fetch, beacon o socket) una vez cargada. La prueba de navegador del proyecto comprueba que ninguna petición lleva el archivo.
 

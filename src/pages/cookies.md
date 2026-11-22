@@ -12,7 +12,7 @@ This site sets **no cookies**, and has no analytics, advertising or other third-
 
 ## What is stored in your browser
 
-Nothing. The site does not use `localStorage`, `sessionStorage` or IndexedDB. The compose file you open lives in the page's memory and is gone when you close the tab, unless you put it in a share link yourself (see [Privacy](/privacy/)).
+Nothing. The site does not use `localStorage`, `sessionStorage` or IndexedDB. The compose file you paste lives in the page's memory and is gone when you close the tab, unless you put it in a share link yourself (see [Privacy](/privacy/)).
 
 The language of the page is part of the URL (`/` or `/es/`) and is not stored.
 

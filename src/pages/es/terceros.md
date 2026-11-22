@@ -8,12 +8,15 @@ page: third-party
 
 Esta página resume `THIRD_PARTY_NOTICES.md`. Ese archivo, y los textos completos de las licencias en la carpeta `licenses/` del repositorio, son la lista que vale. Los avisos los genera `scripts/third-party-licenses.sh`.
 
-## Incluidos en las páginas
+## Cargados por las páginas
 
 - **three** 0.187.0 (MIT): la ciudad en 3D.
 - **yaml** 2.9.1 (ISC): lee el compose.
 - **lz-string** 1.5.0 (MIT): comprime los enlaces para compartir.
-- **Astro** 7.4.12 (MIT): construye el sitio.
+
+## Construido con
+
+**Astro** 7.4.12 (MIT). Construye las páginas; no es una biblioteca que carguen.
 
 ## Fuentes
 

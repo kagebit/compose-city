@@ -12,7 +12,7 @@ Este sitio **no pone cookies**, y no tiene analítica, publicidad ni otros scrip
 
 ## Qué se guarda en tu navegador
 
-Nada. El sitio no usa `localStorage`, `sessionStorage` ni IndexedDB. El compose que abres vive en la memoria de la página y desaparece al cerrar la pestaña, salvo que tú lo metas en un enlace para compartir (mira [Privacidad](/es/privacidad/)).
+Nada. El sitio no usa `localStorage`, `sessionStorage` ni IndexedDB. El compose que pegas vive en la memoria de la página y desaparece al cerrar la pestaña, salvo que tú lo metas en un enlace para compartir (mira [Privacidad](/es/privacidad/)).
 
 El idioma de la página va en la URL (`/` o `/es/`) y no se guarda.
 
