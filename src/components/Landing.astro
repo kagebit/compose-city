@@ -260,24 +260,24 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .block { padding-block: 96px; }
 
-  /* Kage keeps his shape; on this page his body is ink, his rim the page's amber. */
-  .app :global(.kage) { --kage: #2A2F45; --kage-rim: var(--amber); --scarf: var(--crit); --ink: #05070A; --warn: var(--amber); }
+  /* Kage keeps his shape; on this page his body is ink, his rim the page's violet. */
+  .app :global(.kage) { --kage-rim: var(--accent); --scarf: var(--crit); --ink: var(--kg-ink); --warn: var(--kg-warn); }
   .app :global(.kage[data-state='alert']) { --kage-rim: var(--crit); }
   .app :global(.kage[data-state='safe']) { --kage-rim: var(--ok); }
 
   /* ---------- Hero ---------- */
   .hero { position: relative; display: grid; gap: 48px; padding-block: 64px 96px; align-items: center; }
   .hero::before { content: ''; position: absolute; z-index: -1; right: -12%; top: -8%; width: min(760px, 120vw); aspect-ratio: 1; pointer-events: none;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--amber) 15%, transparent), transparent 70%); }
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 15%, transparent), transparent 70%); }
   .app { overflow-x: clip; }
   .hero > * { min-width: 0; }
   h1 { margin: 0; font: 750 clamp(2.5rem, 1.4rem + 3.6vw, 4.25rem) / 1 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
-  h1 em { font-style: normal; color: var(--amber); }
+  h1 em { font-style: normal; color: var(--accent); }
   .lede { margin: 24px 0 0; max-width: 34ch; color: var(--fg-muted); font-size: 1.125rem; line-height: 1.75rem; text-wrap: pretty; }
-  .cmd { margin-top: 32px; display: flex; max-width: 520px; background: #06080B; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 400 0.9375rem/1 var(--font-mono); }
+  .cmd { margin-top: 32px; display: flex; max-width: 520px; background: var(--kg-ink); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 400 0.9375rem/1 var(--font-mono); }
   .cmd code { flex: 1; min-width: 0; padding: 18px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
   .cmd code:focus-visible { outline-offset: -4px; } /* inside the box: .cmd clips anything outside */
-  .cmd code > span { color: var(--amber); }
+  .cmd code > span { color: var(--accent); }
   .cmd b { font-weight: 400; }
   .copy { flex: none; min-width: 88px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--fg-muted); font: 400 0.8125rem/1 var(--font-mono); cursor: pointer; transition: color 150ms ease, background-color 150ms ease; }
   @media (hover: hover) { .copy:hover { color: var(--fg); background: var(--surface); } }
@@ -285,9 +285,9 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .ctas { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 10px; font: 650 1.0625rem/1 var(--font-ui); text-decoration: none; transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease; }
   .btn:active, .copy:active, .ctl:active { transform: scale(0.96); }
-  .btn.primary { background: var(--amber); color: var(--on-amber); }
+  .btn.primary { background: var(--button); color: var(--on-button); }
   .btn.ghost { color: var(--fg); border: 1px solid var(--line); }
-  @media (hover: hover) { .btn.primary:hover { background: #FFC14D; } .btn.ghost:hover { border-color: var(--fg-muted); } }
+  @media (hover: hover) { .btn.primary:hover { background: color-mix(in oklab, var(--button) 85%, black); } .btn.ghost:hover { border-color: var(--fg-muted); } }
   .note { margin: 16px 0 0; font: 400 0.8125rem/1.25rem var(--font-mono); color: var(--fg-muted); }
 
   /* Terminal: a real window, Kage standing guard on its top edge. */
@@ -298,7 +298,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .term { position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
     box-shadow: 0 40px 80px -32px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.03); }
   .term-bar { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--line); font: 400 0.75rem/1 var(--font-mono); color: var(--fg-muted); }
-  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #262E38; }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
   .term-bar > span { margin-left: 8px; }
   .term-ctl { margin-left: auto; display: flex; gap: 4px; }
   .ctl { min-height: 32px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--fg-muted); font: 400 0.75rem/1 var(--font-mono); cursor: pointer; transition: color 150ms ease, transform 150ms var(--ease-out); }
@@ -308,19 +308,19 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .screen { position: relative; padding: 20px 22px 22px; font: 400 0.84375rem/1.7 var(--font-mono); overflow: hidden; }
   .ln { margin: 0; white-space: pre-wrap; }
   .ln.m, .tg { color: var(--fg-muted); }
-  .p { color: var(--amber); }
-  .F { display: inline-block; padding: 0 8px; border-radius: 4px; background: var(--crit); color: #1A0302; font-weight: 700; }
+  .p { color: var(--accent); }
+  .F { display: inline-block; padding: 0 8px; border-radius: 4px; background: var(--crit); color: var(--kg-ink); font-weight: 700; }
   .tscore { margin-left: 8px; }
   .rows { list-style: none; margin: 14px 0 0; padding: 0; }
   .rows li { display: grid; grid-template-columns: 5ch 4ch 1fr; column-gap: 1ch; }
   .rows .tg { grid-column: 3; overflow-wrap: anywhere; }
   .sev { font-weight: 700; border-radius: 3px; padding-inline: 2px; justify-self: start; }
   .sev.crit { color: var(--crit); } .sev.high { color: var(--high); } .sev.med { color: var(--med); } .sev.low { color: var(--low); }
-  .cursor { display: inline-block; width: 0.6em; height: 1.1em; background: var(--amber); vertical-align: -0.2em; animation: blink 1s steps(1) 6; } /* stops after a few seconds: nothing on the page blinks for long */
+  .cursor { display: inline-block; width: 0.6em; height: 1.1em; background: var(--accent); vertical-align: -0.2em; animation: blink 1s steps(1) 6; } /* stops after a few seconds: nothing on the page blinks for long */
   @keyframes blink { 50% { opacity: 0; } }
   [data-paused] .cursor { animation-play-state: paused; }
   .beam { position: absolute; inset: 0 0 auto; height: 40%; opacity: 0; pointer-events: none;
-    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--amber) 12%, transparent) 70%, color-mix(in oklab, var(--amber) 50%, transparent) 99%, transparent); }
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--accent) 12%, transparent) 70%, color-mix(in oklab, var(--accent) 50%, transparent) 99%, transparent); }
 
   /* ---------- How it works ---------- */
   .how { padding-block: 96px 128px; }
@@ -330,7 +330,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .three { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 32px; }
   .three li { padding-top: 24px; border-top: 1px solid var(--line); }
   .three p { margin: 0; color: var(--fg-muted); text-wrap: pretty; }
-  .num { font: 700 0.875rem/1 var(--font-mono); color: var(--amber); }
+  .num { font: 700 0.875rem/1 var(--font-mono); color: var(--accent); }
 
   .fix-grid { margin-top: 96px; display: grid; gap: 32px; timeline-scope: --f1, --f2, --f3, --f4, --f5, --f6, --f7, --f8, --f9; }
   .board-col { position: sticky; top: 0; z-index: 1; margin-inline: -16px; padding: 12px 16px; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
@@ -342,7 +342,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .st-big { font: 750 3.5rem/1 var(--font-display); letter-spacing: -0.03em; }
   .st-score { font: 700 1.25rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
   [data-g='A'], [data-g='B'] { color: var(--ok); }
-  [data-g='C'], [data-g='D'] { color: var(--amber); }
+  [data-g='C'], [data-g='D'] { color: var(--med); }
   [data-g='E'], [data-g='F'] { color: var(--crit); }
   .doors { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font: 400 0.75rem/1 var(--font-mono); }
   .doors li { padding: 5px 8px; border-radius: 6px; border: 1px solid color-mix(in oklab, var(--ok) 45%, transparent); color: var(--ok); }
@@ -425,7 +425,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   }
   .stage { min-width: 0; }
   .city { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-  [data-hero][data-theme='night'] .city { background: #0E1433; border-color: color-mix(in oklab, var(--scarf) 40%, transparent); }
+  [data-hero][data-theme='night'] .city { background: var(--kg-night); border-color: color-mix(in oklab, var(--scarf) 40%, transparent); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   /* Phones get this still instead of WebGL; lazy, so it is not fetched before the demo is near. */
   .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -443,7 +443,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   [data-hero][data-theme='night'] .hud .switch { background: color-mix(in oklab, var(--night) 88%, transparent); color: var(--paper); border-color: var(--paper); }
   .hud .grade-mini { padding: 6px 12px; border-radius: 8px; background: color-mix(in oklab, var(--paper) 92%, transparent); color: var(--ink-soft); }
   .hud .grade-mini strong { color: var(--ink); }
-  [data-hero][data-theme='night'] .hud .grade-mini { background: color-mix(in oklab, var(--night) 88%, transparent); color: #B9B6C9; }
+  [data-hero][data-theme='night'] .hud .grade-mini { background: color-mix(in oklab, var(--night) 88%, transparent); color: var(--kg-muted); }
   [data-hero][data-theme='night'] .hud .grade-mini strong { color: var(--paper); }
   .chip { min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid color-mix(in oklab, var(--fg) 24%, transparent); background: transparent; color: var(--fg); font: 500 0.875rem/1.25rem var(--font-ui); cursor: pointer; transition: background-color 200ms var(--ease-out), transform 160ms var(--ease-out); }
   .chip[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -482,7 +482,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .score { display: flex; align-items: center; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
   .grade { margin: 0; font: 700 5rem/1 var(--font-display); min-width: 1.2ch; }
   .grade[data-g='A'], .grade[data-g='B'] { color: var(--ok); }
-  .grade[data-g='C'], .grade[data-g='D'] { color: var(--amber); }
+  .grade[data-g='C'], .grade[data-g='D'] { color: var(--med); }
   .grade[data-g='E'], .grade[data-g='F'] { color: var(--crit); }
   .score-line { margin: 0; font: 600 1.125rem/1.75rem var(--font-ui); font-variant-numeric: tabular-nums; }
   .score-sub { margin: 0; color: var(--fg-muted); font-size: 0.875rem; line-height: 1.25rem; }
@@ -492,7 +492,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .findings :global(li) { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .findings :global(.sev) { grid-row: span 3; align-self: start; font: 600 0.75rem/1rem var(--font-mono); padding: 2px 6px; border-radius: 4px; border: 1px solid currentColor; }
   .findings :global(.sev.critical) { color: var(--crit); }
-  .findings :global(.sev.high) { color: var(--amber); }
+  .findings :global(.sev.high) { color: var(--high); }
   .findings :global(.sev.medium), .findings :global(.sev.low), .findings :global(.sev.unread) { color: var(--fg-muted); }
   .findings :global(.title) { font-weight: 600; }
   .findings :global(.targets) { font: 400 0.875rem/1.25rem var(--font-mono); color: var(--fg); }
@@ -501,9 +501,9 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .fix-sub { margin: 0 0 12px; color: var(--fg-muted); font-size: 0.875rem; }
   .diff { margin: 0 0 12px; padding: 12px 16px; border-radius: 8px; background: var(--ink); color: var(--paper); font: 400 0.875rem/1.5 var(--font-mono); overflow-x: auto; white-space: pre; }
   .diff:empty { display: none; }
-  .diff :global(.del) { color: #ff8fa1; }
-  .diff :global(.add) { color: #86efac; }
-  .diff :global(.svc) { color: #b9b6c9; }
+  .diff :global(.del) { color: var(--kg-scarf-soft); }
+  .diff :global(.add) { color: var(--kg-safe); }
+  .diff :global(.svc) { color: var(--kg-muted); }
   .manual { margin: 0 0 12px; padding-left: 20px; font-size: 0.875rem; }
 
   /* Tagline: words light up one at a time as they cross the middle of the screen. */
@@ -520,9 +520,9 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
 
   /* Phone: a real device silhouette running off the bottom of its stage. */
   .phone-sec { display: grid; gap: 48px; align-items: center; }
-  .soon { display: inline-block; margin: 0 0 16px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--amber); color: var(--amber); font: 600 0.75rem/1rem var(--font-mono); letter-spacing: 0.02em; }
+  .soon { display: inline-block; margin: 0 0 16px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); font: 600 0.75rem/1rem var(--font-mono); letter-spacing: 0.02em; }
   .phone-stage { overflow: hidden; border-radius: 24px; background: var(--night); padding: 48px 24px 0; height: 460px; display: grid; justify-items: center; }
-  .phone { width: 320px; height: 560px; border-radius: 48px; background: #0B0B10; border: 10px solid #26262E; padding: 12px; color: var(--paper); }
+  .phone { width: 320px; height: 560px; border-radius: 48px; background: #0B0B10; border: 10px solid var(--kg-raise); padding: 12px; color: var(--paper); }
   .phone-status { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 4px 16px 20px; font: 600 0.875rem/1 var(--font-ui); }
   .phone-status span:last-child { justify-self: end; }
   .island { width: 96px; height: 26px; border-radius: 13px; background: #000; }
@@ -584,9 +584,9 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .hud .grade-mini strong { color: var(--fg); }
   .city-note, .desktop-note { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); }
   .chip { border-color: var(--line); }
-  .chip[aria-pressed='true'] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
-  textarea { background: #06080B; color: var(--fg); border-color: var(--line); }
-  textarea:focus-visible { outline-color: var(--amber); }
+  .chip[aria-pressed='true'] { background: var(--button); color: var(--on-button); border-color: var(--accent); }
+  textarea { background: var(--kg-ink); color: var(--fg); border-color: var(--line); }
+  textarea:focus-visible { outline-color: var(--accent); }
   .act { border-color: var(--line); color: var(--fg); }
   @media (hover: hover) { .act:hover { background: var(--surface); } }
   .score { border-bottom-color: var(--line); }
@@ -595,20 +595,20 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .findings :global(.sev.high) { color: var(--high); }
   .findings :global(.empty) { color: var(--ok); }
   .error { border-color: var(--crit); color: var(--crit); }
-  .diff { background: #06080B; color: var(--fg); border: 1px solid var(--line); }
+  .diff { background: var(--kg-ink); color: var(--fg); border: 1px solid var(--line); }
   .big { margin-top: 0; background: transparent; border-block: 1px solid var(--line); }
   .big p { color: var(--fg); font-weight: 750; }
   .phone-sec { border-top: 1px solid var(--line); }
   .phone-stage { background: var(--surface); border: 1px solid var(--line); }
-  .phone { background: #05070A; border-color: #222A35; }
+  .phone { background: var(--kg-ink); border-color: var(--line); }
   .msg { background: var(--surface-2); color: var(--fg); }
-  .msg .state[data-state='alert'] { color: var(--crit); }
+  .msg .state[data-state='alert'] { color: var(--kg-scarf-soft); }
   .msg .state[data-state='safe'] { color: var(--ok); }
   .msg-btn { border-color: var(--line); color: var(--fg); }
-  .msg-btn.primary { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+  .msg-btn.primary { background: var(--button); color: var(--on-button); border-color: var(--accent); }
   #faq { border-top: 1px solid var(--line); }
   details { border-color: var(--line); background: var(--surface); }
-  details[open] summary { color: var(--amber); }
+  details[open] summary { color: var(--accent); }
   /* Slide open and closed. interpolate-size is Chromium-only: elsewhere items just open at once. */
   details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
   details:not([open])::details-content { block-size: 0; }

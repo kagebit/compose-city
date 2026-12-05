@@ -12,8 +12,9 @@ import {
 } from 'three';
 import type { Building, CityPlan, DoorState } from './layout';
 
-const DAY = { ground: '#10151C', body: '#1E2632', edge: '#3E4A5B', window: '#2B3442', sky: '#0A0D12', scaffold: '#3E4A5B' }; // night-watch palette of the landing
-const NIGHT = { ground: '#06080B', body: '#121821', edge: '#2A3340', window: '#0B0F14', sky: '#05070A', scaffold: '#2A3340' };
+// the shared palette (src/palette) as three.js needs it: ground = night, body = raise, sky = deep
+const DAY = { ground: '#141B3D', body: '#1A2250', edge: '#3A4378', window: '#262F66', sky: '#0D1230', scaffold: '#3A4378' };
+const NIGHT = { ground: '#0B0B10', body: '#141B3D', edge: '#2A3263', window: '#0D1230', sky: '#0B0B10', scaffold: '#2A3263' };
 const DOOR: Record<DoorState | 'closed', { day: string; night: string; glow: number }> = {
   open: { day: '#0B0B10', night: '#FF3B5C', glow: 1 },
   public: { day: '#0B0B10', night: '#4A4A57', glow: 0 },
