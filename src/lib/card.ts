@@ -14,9 +14,10 @@ const T = {
 export function drawCard(ctx: CanvasRenderingContext2D, report: Report, lang: Lang, kage: HTMLImageElement): void {
   const t = T[lang];
   const night = ['D', 'E', 'F'].includes(report.grade);
-  const bg = night ? '#141B3D' : '#F4EFE6';
-  const fg = night ? '#F4EFE6' : '#0B0B10';
-  const muted = night ? '#B9B6C9' : '#4A4A57';
+  // kagebit brand palette (--kb-*): noche / piedra, piedra / tinta, niebla / grafito; red only for the danger grade
+  const bg = night ? '#141B3D' : '#E2E3E0';
+  const fg = night ? '#E2E3E0' : '#0B0B10';
+  const muted = night ? '#B4BBE0' : '#45454F';
   const accent = night ? '#FF3B5C' : '#166534';
 
   ctx.fillStyle = bg;
@@ -31,12 +32,12 @@ export function drawCard(ctx: CanvasRenderingContext2D, report: Report, lang: La
   ctx.font = "600 56px 'Space Grotesk', system-ui, sans-serif";
   ctx.fillText(t.line(report.grade), 88, 452);
   ctx.fillStyle = muted;
-  ctx.font = "400 30px 'Geist Sans', system-ui, sans-serif";
+  ctx.font = "400 30px 'Hanken Grotesk', system-ui, sans-serif";
   ctx.fillText(`${report.score}/100 · ${t.sub}`, 88, 504);
 
   const count = (sev: string) => report.findings.filter((f) => f.severity === sev && !f.allowed).length;
   const others = report.findings.filter((f) => !f.allowed).length - count('critical') - count('high');
-  ctx.font = "500 26px 'Geist Mono', ui-monospace, monospace";
+  ctx.font = "500 26px 'JetBrains Mono', ui-monospace, monospace";
   ctx.fillStyle = fg;
   ctx.fillText(`${count('critical')} ${t.critical}  ·  ${count('high')} ${t.high}  ·  ${others} ${t.other}`, 88, 566);
 

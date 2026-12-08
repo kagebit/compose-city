@@ -20,7 +20,7 @@ Esta página resume `THIRD_PARTY_NOTICES.md`. Ese archivo, y los textos completo
 
 ## Fuentes
 
-Las sirve el propio sitio, con la **SIL Open Font License 1.1**, a través de Fontsource: Bricolage Grotesque y JetBrains Mono.
+Las sirve el propio sitio, con la **SIL Open Font License 1.1**: Hanken Grotesk y JetBrains Mono, las fuentes de la marca kagebit ([licencia](/licenses/hanken-grotesk-OFL.txt), [licencia](/licenses/jetbrains-mono-OFL.txt)).
 
 ## Dónde está todo
 

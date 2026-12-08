@@ -17,7 +17,7 @@ const DAY = { ground: '#141B3D', body: '#1A2250', edge: '#3A4378', window: '#262
 const NIGHT = { ground: '#0B0B10', body: '#141B3D', edge: '#2A3263', window: '#0D1230', sky: '#0B0B10', scaffold: '#2A3263' };
 const DOOR: Record<DoorState | 'closed', { day: string; night: string; glow: number }> = {
   open: { day: '#0B0B10', night: '#FF3B5C', glow: 1 },
-  public: { day: '#0B0B10', night: '#4A4A57', glow: 0 },
+  public: { day: '#0B0B10', night: '#45454F', glow: 0 },
   bound: { day: '#166534', night: '#22C55E', glow: 0.4 },
   closed: { day: '#166534', night: '#22C55E', glow: 0.4 },
 };

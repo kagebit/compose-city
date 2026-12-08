@@ -67,7 +67,7 @@ export function startTerminal() {
     rows.forEach((row, i) => {
       const d = rowsAt + 300 + i * (i < 3 ? 240 : 150);
       appear(row, d);
-      add(row.querySelector('.sev')!.animate([{ backgroundColor: 'currentColor', color: '#0A0D12' }, { backgroundColor: 'transparent' }], { duration: 700, delay: d + 120, easing: 'ease-out' }));
+      add(row.querySelector('.sev')!.animate([{ backgroundColor: 'currentColor', color: '#0B0B10' }, { backgroundColor: 'transparent' }], { duration: 700, delay: d + 120, easing: 'ease-out' }));
     });
     const end = rowsAt + 300 + 3 * 240 + (rows.length - 3) * 150 + 400;
     appear(screen.querySelector('[data-term-prompt]')!, end);

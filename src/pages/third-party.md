@@ -20,7 +20,7 @@ This page summarises `THIRD_PARTY_NOTICES.md`. That file, and the full license t
 
 ## Fonts
 
-Served by the site itself, under the **SIL Open Font License 1.1**, through Fontsource: Bricolage Grotesque and JetBrains Mono.
+Served by the site itself, under the **SIL Open Font License 1.1**: Hanken Grotesk and JetBrains Mono, the kagebit brand typefaces ([licence](/licenses/hanken-grotesk-OFL.txt), [licence](/licenses/jetbrains-mono-OFL.txt)).
 
 ## Where to find everything
 
@@ -29,4 +29,4 @@ Served by the site itself, under the **SIL Open Font License 1.1**, through Font
 - `LICENSE` and `NOTICE`: the license of Compose City itself. See [Terms and license](/terms/).
 
 <!-- licence-texts -->
-Licence texts served with this site: [@fontsource-variable/bricolage-grotesque](/licenses/fontsource-variable-bricolage-grotesque.txt) · [@fontsource/jetbrains-mono](/licenses/fontsource-jetbrains-mono.txt) · [astro](/licenses/astro.txt) · [lz-string](/licenses/lz-string.txt) · [three](/licenses/three.txt) · [yaml](/licenses/yaml.txt).
+Licence texts served with this site: [Hanken Grotesk](/licenses/hanken-grotesk-OFL.txt) · [JetBrains Mono](/licenses/jetbrains-mono-OFL.txt) · [astro](/licenses/astro.txt) · [lz-string](/licenses/lz-string.txt) · [three](/licenses/three.txt) · [yaml](/licenses/yaml.txt).

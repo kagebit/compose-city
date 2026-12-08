@@ -1,42 +1,30 @@
-/* kagebit: tokens de marca + componente Kage, en UN solo archivo reutilizable.
-   Fuente de verdad: _hq/BRAND.md. Cópialo tal cual a cada web junto con kage-states.svg. */
+/* Compose City's names for the kagebit brand palette (src/palette, --kb-*, manual: _hq/design/marca-nueva).
+   Red is the seal's and danger's only (danger always with its word); violet is pulse's, so none here. */
 @import '../palette/kagebit.css';
 :root {
-  /* color base: valores en ../palette/kagebit.css (paleta común) */
-  --ink: var(--kg-ink);
-  --paper: var(--kg-paper);
-  --night: var(--kg-night);
-  --kage: var(--kg-kage);
-  --scarf: var(--kg-scarf);
-  --safe: var(--kg-safe);
-  --warn: var(--kg-warn);
-  /* variantes para TEXTO sobre --paper (AA 4.5:1) */
-  --ink-soft: var(--kg-ink-soft);
-  --kage-ink: var(--kg-kage-ink);
-  --scarf-ink: var(--kg-scarf-ink);
-  --safe-ink: var(--kg-safe-ink);
-  --warn-ink: var(--kg-warn-ink);
-  /* variante para texto violeta sobre --night / --ink */
-  --kage-soft: var(--kg-kage-soft);
+  --ink: var(--kb-tinta);
+  --paper: var(--kb-piedra);
+  --night: var(--kb-noche);
+  --scarf: var(--kb-sello-luz);
+  --safe: var(--kb-ok-luz);
+  --warn: var(--kb-aviso-luz);
+  /* for TEXT on stone (AA 4.5:1) */
+  --ink-soft: var(--kb-grafito);
+  --scarf-ink: var(--kb-sello);
+  --safe-ink: var(--kb-ok);
+  --warn-ink: var(--kb-aviso);
 
-  /* semánticos (día) */
+  /* semantic (day) */
   --bg: var(--paper);
   --fg: var(--ink);
   --fg-muted: var(--ink-soft);
-  --accent: var(--kage);
-  --accent-text: var(--kage-ink);
   --danger-text: var(--scarf-ink);
   --ok-text: var(--safe-ink);
   --warn-text: var(--warn-ink);
-
-  /* tipografía */
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-ui: "Geist", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
   --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.25rem;
   --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.5rem; --text-4xl: 3.5rem; --text-5xl: 4.5rem;
 
-  /* rejilla de 8 px */
+  /* 8 px grid */
   --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px;
   --space-6: 48px; --space-7: 64px; --space-8: 96px; --space-9: 128px;
   --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px; --radius-full: 999px;
@@ -49,8 +37,7 @@
 [data-theme="night"] {
   --bg: var(--night);
   --fg: var(--paper);
-  --fg-muted: var(--kg-muted);
-  --accent-text: var(--kage-soft);
+  --fg-muted: var(--kb-niebla);
   --danger-text: var(--scarf);
   --ok-text: var(--safe);
   --warn-text: var(--warn);
