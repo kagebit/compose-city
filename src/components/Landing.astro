@@ -273,7 +273,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   .hero > * { min-width: 0; }
   h1 { margin: 0; font: 700 clamp(2.4375rem, 1.4rem + 3.6vw, 3.0625rem)/1 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
   h1 em { font-style: normal; color: var(--accent); }
-  .lede { margin: 24px 0 0; max-width: 34ch; color: var(--fg-muted); font-size: 1.25rem; line-height: 1.75rem; text-wrap: pretty; }
+  .lede { margin: 24px 0 0; max-width: 34ch; color: var(--fg-muted); font-size: 1.25rem; line-height: 1.6; text-wrap: pretty; }
   .cmd { margin-top: 32px; display: flex; max-width: 520px; background: var(--kb-tinta); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 400 1rem/1.6 var(--font-mono); }
   .cmd code { flex: 1; min-width: 0; padding: 18px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
   .cmd code:focus-visible { outline-offset: -4px; } /* inside the box: .cmd clips anything outside */
@@ -434,7 +434,7 @@ const kageFor = (i: number) => (i === 0 ? 'alert' : i === board.length - 1 ? 'sa
   @media (min-width: 768px) { .poster { display: none; } }
   .overlay { position: absolute; inset: 0; pointer-events: none; }
   .city-kage { --kage-size: 88px; position: absolute; left: 0; top: 0; translate: -50% -100%; pointer-events: none; }
-  .city-note, .desktop-note { position: absolute; inset: auto 16px 16px; margin: 0; padding: 12px 16px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.8125rem; line-height: 1.25rem; }
+  .city-note, .desktop-note { position: absolute; inset: auto 16px 16px; margin: 0; padding: 12px 16px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.8125rem; line-height: 1.5; }
   .desktop-note { display: none; }
 
   .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }

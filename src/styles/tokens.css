@@ -21,8 +21,8 @@
   --danger-text: var(--scarf-ink);
   --ok-text: var(--safe-ink);
   --warn-text: var(--warn-ink);
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.25rem;
-  --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.5rem; --text-4xl: 3.5rem; --text-5xl: 4.5rem;
+  --text-xs: 0.8125rem; --text-sm: 0.8125rem; --text-base: 1rem; --text-lg: 1.25rem;
+  --text-xl: 1.5625rem; --text-2xl: 1.9375rem; --text-3xl: 2.4375rem; --text-4xl: 3.0625rem; --text-5xl: 3.0625rem;
 
   /* 8 px grid */
   --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px;
