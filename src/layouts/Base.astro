@@ -2,6 +2,7 @@
 import '../fonts/fonts.css';
 import '../palette/kagebit.css';
 import '../styles/tokens.css';
+import '../brand/conform.css';
 import Logo from '../components/Logo.astro';
 // Preloaded so the first paint already uses them: a late font swap moved the hero (CLS).
 import fontDisplay from '../fonts/hanken-grotesk-latin-700-normal.woff2?url';
@@ -86,7 +87,7 @@ const home = lang === 'es' ? '/es/' : '/';
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.5 var(--font-ui); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--font-ui); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
   :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
   code, pre, kbd, samp, textarea { font-family: var(--font-mono); }
   ::selection { background: color-mix(in oklab, var(--accent) 35%, transparent); }
@@ -96,17 +97,17 @@ const home = lang === 'es' ? '/es/' : '/';
 <style>
   .top { position: relative; z-index: 2; display: flex; align-items: center; gap: 32px; max-width: 1240px; margin-inline: auto; padding: 12px 32px; min-height: 68px; border-bottom: 1px solid var(--line); }
   /* the horizontal logo, 120 px wide (minimum 96); the gap keeps one bit of the seal (≈5 px) clear before the product name */
-  .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 1.125rem/1 var(--font-display); color: var(--fg-muted); text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 1.25rem/1.35 var(--font-display); color: var(--fg-muted); text-decoration: none; }
   .brand :global(.logo) { width: 120px; flex: none; }
   .brand .product { padding-left: 12px; border-left: 1px solid var(--line); }
   .links { display: flex; gap: 24px; }
-  .links a, .right a { color: var(--fg-muted); text-decoration: none; font-size: 0.875rem; line-height: 1.25rem; transition: color 150ms ease; }
+  .links a, .right a { color: var(--fg-muted); text-decoration: none; font-size: 0.8125rem; line-height: 1.25rem; transition: color 150ms ease; }
   .links a { display: inline-grid; place-items: center; min-height: 44px; }
   @media (hover: hover) { .links a:hover, .right a:hover { color: var(--fg); } }
   .right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
   .right a { display: grid; place-items: center; min-width: 40px; min-height: 44px; font-weight: 600; }
   .right a[aria-current] { color: var(--fg); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-  .pill { margin-right: 8px; font: 700 0.75rem/1 var(--font-mono); color: var(--accent); border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill { margin-right: 8px; font: 700 0.8125rem/1.5 var(--font-mono); color: var(--accent); border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
   .skip { position: absolute; left: 12px; top: -100px; background: var(--button); color: var(--on-button); padding: 8px 12px; border-radius: 8px; z-index: 10; }
   .skip:focus { top: 12px; }
 
