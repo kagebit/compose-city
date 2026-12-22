@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/Legal.astro
 title: Privacy
-description: What Compose City does with your compose file and your visit, in plain facts. Draft pending review.
+description: What Compose City does with your compose file and your visit, in plain facts.
 lang: en
 page: privacy
 ---
 
-Contact details for the person or organisation responsible will be added before publication.
+**Controller & privacy contact:** kagebit · `privacy@kagebit.qzz.io` (for security reports, use [GitHub Security Advisories](https://github.com/kagebit/compose-city/security/advisories/new)).
 
 ## Your compose file never leaves the browser
 
@@ -28,7 +28,7 @@ Nothing. No cookies, no `localStorage`, no analytics, no tracking and no third-p
 
 ## Hosting
 
-**Hosting is not decided yet.** Whoever hosts the site may keep standard access logs (for example IP address, requested page and browser). Those logs never contain your compose file, which stays in the browser as described above. This section will be completed when the host is chosen.
+This static site is hosted on **Cloudflare Pages** (Cloudflare, Inc.). Cloudflare processes standard connection metadata (IP address, requested path, user agent and TLS metadata) to deliver the site, mitigate DDoS/automated scraping and apply security headers under Cloudflare's privacy policy. Those logs never contain your compose file, which stays strictly in the browser as described above. A small Cloudflare Pages Function also refuses known AI crawlers and scraping tools without keeping any personal record of you.
 
 ## Scope
 

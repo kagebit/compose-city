@@ -12,7 +12,7 @@ const { title, description, lang, page } = Astro.props.frontmatter;
 
 <Base lang={lang} title={`${title} · Compose City`} desc={description}>
   <main id="main">
-    <LegalPage lang={lang} page={page} title={title}><slot /></LegalPage>
+    <LegalPage lang={lang} page={page} title={title} draft={false}><slot /></LegalPage>
   </main>
   <SiteFoot lang={lang} />
 </Base>
