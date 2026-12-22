@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Legal.astro
 title: Términos y licencia
-description: Resumen en palabras sencillas de la licencia MIT del código de Compose City y de los límites de sus resultados. Borrador pendiente de revisión.
+description: Resumen en palabras sencillas de la licencia MIT del código de Compose City y de los límites de sus resultados.
 lang: es
 page: terms
 ---

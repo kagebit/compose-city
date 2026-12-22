@@ -1,12 +1,12 @@
 ---
 layout: ../../layouts/Legal.astro
 title: Privacidad
-description: Qué hace Compose City con tu compose y con tu visita, en hechos. Borrador pendiente de revisión.
+description: Qué hace Compose City con tu compose y con tu visita, en hechos.
 lang: es
 page: privacy
 ---
 
-Los datos de contacto de la persona u organización responsable se añadirán antes de la publicación.
+**Responsable y contacto de privacidad:** kagebit · `privacy@kagebit.qzz.io` (para avisos de seguridad, usa [GitHub Security Advisories](https://github.com/kagebit/compose-city/security/advisories/new)).
 
 ## Tu compose no sale del navegador
 
@@ -28,7 +28,7 @@ Nada. Ni cookies, ni `localStorage`, ni analítica, ni seguimiento, ni scripts d
 
 ## Alojamiento
 
-**El alojamiento aún no está decidido.** Quien aloje el sitio puede conservar registros de acceso estándar (por ejemplo, la dirección IP, la página pedida y el navegador). Esos registros nunca contienen tu compose, que se queda en el navegador como se explica arriba. Esta sección se completará cuando se elija el proveedor.
+Esta web estática se aloja en **Cloudflare Pages** (Cloudflare, Inc.). Cloudflare trata metadatos técnicos habituales de conexión (dirección IP, ruta pedida, agente de usuario y datos TLS) para servir las páginas, mitigar ataques DDoS/rastreadores y aplicar cabeceras de seguridad según su propia política de privacidad. Esos registros nunca contienen tu compose, que se queda estrictamente en tu navegador como se explica arriba. Una pequeña Cloudflare Pages Function rechaza además rastreadores de IA conocidos y herramientas de copiado sin guardar ningún registro personal.
 
 ## Alcance
 

@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Legal.astro
 title: Terms and license
-description: A plain summary of the MIT license that covers Compose City's code, and the limits of its results. Draft pending review.
+description: A plain summary of the MIT license that covers Compose City's code, and the limits of its results.
 lang: en
 page: terms
 ---
