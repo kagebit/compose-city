@@ -196,3 +196,10 @@ test('desktop never downloads the phone still of the city', async ({ page }) => 
   await page.waitForTimeout(500);
   expect(asked).toEqual([]);
 });
+
+test('an unknown address answers 404 with its own page, in both languages', async ({ page }) => {
+  const res = await page.goto('/no-such-page');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ir a Compose City' })).toHaveAttribute('href', '/es/');
+});

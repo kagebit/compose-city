@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteFoot from '../components/SiteFoot.astro';
+---
+
+<Base lang="en" title="Page not found · Compose City">
+  <main id="main" class="missing">
+    <h1>Page not found</h1>
+    <p>There is nothing at this address. <a href="/">Go to Compose City</a>.</p>
+    <p lang="es">En esta dirección no hay nada. <a href="/es/">Ir a Compose City</a>.</p>
+  </main>
+  <SiteFoot lang="en" />
+</Base>
+
+<style>
+  .missing { max-width: 1240px; margin-inline: auto; padding: 96px 32px; min-height: 50vh; }
+  h1 { font: 600 2rem/1.25 var(--font-display); margin: 0 0 16px; }
+  p { color: var(--fg-muted); }
+  a { color: var(--fg); }
+</style>
