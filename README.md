@@ -44,7 +44,7 @@ Report vulnerabilities as described in [`SECURITY.md`](SECURITY.md).
 - Parse errors never quote the file. Pasted text reaches the page only as text, never as markup.
 
 ## Limits
-- The phone section simulates kage's Telegram alerts; kage v0.2 exists but is not published yet. The section is labelled "Coming in v0.2".
+- The phone section simulates kage's Telegram alerts; the guard is built, but kage is not published yet, and the section says so.
 - Long-syntax ports (`target:` / `published:`) are reported, but the fix only rewrites short-syntax ones; the others are listed for a manual change.
 - The site is not deployed anywhere.
 

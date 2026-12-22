@@ -44,7 +44,7 @@ Avisa de vulnerabilidades como indica [`SECURITY.md`](SECURITY.md).
 - Los errores de lectura nunca citan el archivo. El texto pegado solo llega a la página como texto, nunca como marcado.
 
 ## Límites
-- La sección del móvil simula los avisos de kage por Telegram; kage v0.2 existe pero aún no está publicado. La sección lleva la etiqueta «Llega en la v0.2».
+- La sección del móvil simula los avisos de kage por Telegram; el guardián está hecho, pero kage aún no está publicado, y la sección lo dice.
 - Los puertos en sintaxis larga (`target:` / `published:`) se avisan, pero el arreglo solo reescribe los de sintaxis corta; los otros se listan para cambiarlos a mano.
 - El sitio no está desplegado en ningún sitio.
 

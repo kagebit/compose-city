@@ -3,6 +3,12 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Security headers for the static host (`public/_headers`) and a 404 page in EN and ES.
+### Fixed
+- README: the note about the phone section matched an older label.
+### Changed
+- `minimatch` updated in the lockfile (`npm audit`).
 
 ## [1.3.3] - 2026-11-21
 ### Fixed
