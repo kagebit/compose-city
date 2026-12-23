@@ -2,7 +2,7 @@
 
 Primary target: **Cloudflare Pages (Free plan)** via direct upload:
 ```sh
-SITE_URL=https://city.kagebit.qzz.io npm run build && wrangler pages deploy dist --project-name compose-city
+SITE_URL=https://city.kagebit.qzz.io npm run build && wrangler pages deploy dist --project-name kagebit-city --branch main
 ```
 Optional S3/CloudFront Functions (`viewer-request.js`, `viewer-response.js`) are also included and tested in `test/deploy.test.ts`.
 
