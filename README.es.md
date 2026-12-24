@@ -2,13 +2,17 @@
 
 > Mira tu docker-compose.yml como lo ve un atacante. · [English](README.md)
 
-![Página de Compose City a 1280 px: terminal con la salida real de kage, nota F con la lista de avisos y la ciudad con el Modo Intruso](docs/media/readme-hero-es.png)
+[![Vídeo: el compose se convierte en una ciudad, cae la noche, los puertos abiertos brillan en rojo y pasan a verde uno a uno, de la nota F a la A](docs/media/demo-es.webp)](docs/media/demo-es.mp4)
+
+<sub>14 s. Haz clic para abrir el vídeo con sonido.</sub>
 
 **Estado: v1.3.3, etiquetada en local. Sin publicar todavía.**
 
 Pega un archivo compose y Compose City lo dibuja como una pequeña ciudad isométrica: un edificio por servicio y una puerta por puerto publicado. Enciende el **Modo Intruso** y la ciudad se apaga; solo quedan encendidas las puertas que Docker abrió saltándose tu firewall. Recibes la misma nota, de la A a la F, que la herramienta de línea de comandos [kage](https://github.com/kagebit/kage) (privado por ahora), y el arreglo para copiar.
 
-La página empieza con la salida real de kage para un homelab de ejemplo, tecleada en una terminal; después explica por qué UFW no ve los puertos de Docker y cómo la nota sube de F a A con cada arreglo. Cada aviso y cada nota de la página son el resultado real de kage.
+La página empieza con un homelab de ejemplo dibujado como una ciudad de día. Al bajar cae la noche y solo queda encendido lo que ve un atacante: los puertos que Docker publicó saltándose UFW. Después llega la salida real de kage y la nota sube de F a A con cada arreglo. Cada aviso y cada nota de la página son el resultado real de kage.
+
+![Página de Compose City: el homelab de ejemplo dibujado como una ciudad de día, con Kage dormido en un tejado](docs/media/readme-hero-es.png)
 
 Todo funciona en tu navegador. El archivo nunca se sube.
 
