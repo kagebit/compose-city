@@ -7,7 +7,7 @@
 // one frame, so the visitor's scroll is the only clock.
 import {
   BoxGeometry, BufferGeometry, Color, DirectionalLight, EdgesGeometry, Float32BufferAttribute, Group, HemisphereLight,
-  LineBasicMaterial, LineSegments, Mesh, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, Scene, Vector3,
+  LineBasicMaterial, LineSegments, Mesh, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, Scene, ShadowMaterial, Vector3,
   WebGLRenderer, type Material,
 } from 'three';
 import type { Building, CityPlan, DoorState } from './layout';
@@ -15,6 +15,10 @@ import type { Building, CityPlan, DoorState } from './layout';
 // the shared palette (src/palette) as three.js needs it: ground = night, body = raise, sky = deep
 const DAY = { ground: '#141B3D', body: '#1A2250', edge: '#3A4378', window: '#262F66', sky: '#0D1230', scaffold: '#3A4378' };
 const NIGHT = { ground: '#0B0B10', body: '#141B3D', edge: '#2A3263', window: '#0D1230', sky: '#0B0B10', scaffold: '#2A3263' };
+// The scroll story stands on the page itself: stone by day, no ground of its own, only what blocks the sun.
+// Night is the colour of the shadows, so when they grow long enough there is nothing else left.
+const STONE = { ground: '#E2E3E0', body: '#FFFFFF', edge: '#141B3D', window: '#141B3D', sky: '#E2E3E0', scaffold: '#141B3D' };
+const DUSK = { ground: '#0D1230', body: '#141B3D', edge: '#2A3263', window: '#0D1230', sky: '#0D1230', scaffold: '#2A3263' };
 const DOOR: Record<DoorState | 'closed', { day: string; night: string; glow: number }> = {
   open: { day: '#0B0B10', night: '#FF3B5C', glow: 1 },
   public: { day: '#0B0B10', night: '#45454F', glow: 0 },
@@ -36,6 +40,7 @@ export interface Anchor {
 export interface DriveState {
   build: number; // 0…1, how much of the city stands
   night: number; // 0 day … 1 night
+  sun: number; // 0 high … 1 on the horizon
   lit: number; // how many open doors glow (fractional fades the next one in)
   closed: number; // how many open doors are closed
   zoom: number; // 1 = the whole city
@@ -55,7 +60,7 @@ export interface City {
 
 interface BuiltDoor {
   mesh: Mesh<PlaneGeometry, MeshLambertMaterial>;
-  beam: Mesh<PlaneGeometry, MeshLambertMaterial>;
+  beam: Mesh<BufferGeometry, MeshLambertMaterial>;
   state: DoorState | 'closed';
   service: string;
   label: string;
@@ -87,19 +92,25 @@ function scaffoldGeometry(w: number, h: number): BufferGeometry {
 export function createCity(
   canvas: HTMLCanvasElement,
   onFrame: (anchors: Anchor[], kage: { x: number; y: number; visible: boolean }) => void,
-  opts: { reducedMotion: boolean },
+  opts: { reducedMotion: boolean; stone?: boolean },
 ): City {
+  const [day, dark] = opts.stone ? [STONE, DUSK] : [DAY, NIGHT];
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   const scene = new Scene();
-  scene.background = new Color(DAY.sky);
+  scene.background = new Color(day.sky);
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
   const hemi = new HemisphereLight('#ffffff', '#b8b0a2', 1.6);
   const sun = new DirectionalLight('#ffffff', 1.4);
   scene.add(hemi, sun);
 
-  const ground = new Mesh(new PlaneGeometry(1, 1), new MeshLambertMaterial({ color: DAY.ground }));
+  const ground = new Mesh(new PlaneGeometry(1, 1), opts.stone ? new ShadowMaterial({ color: dark.sky, opacity: 1 }) : new MeshLambertMaterial({ color: day.ground }));
   ground.rotation.x = -Math.PI / 2;
+  if (opts.stone) {
+    renderer.shadowMap.enabled = sun.castShadow = ground.receiveShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 120 });
+  }
   scene.add(ground);
 
   let group = new Group();
@@ -121,8 +132,13 @@ export function createCity(
   geoBox.translate(0, 0.5, 0);
   const geoEdges = new EdgesGeometry(geoBox);
   const geoPlane = new PlaneGeometry(1, 1);
-  let windowMat = new MeshLambertMaterial({ color: DAY.window });
-  const scaffoldMat = new LineBasicMaterial({ color: DAY.scaffold, transparent: true, opacity: 0 });
+  // the light of an open door, widening over the ground
+  const geoBeam = new BufferGeometry();
+  geoBeam.setAttribute('position', new Float32BufferAttribute([-0.15, 0, 0, -0.7, -2.8, 0, 0.7, -2.8, 0, 0.15, 0, 0], 3));
+  geoBeam.setIndex([0, 1, 2, 0, 2, 3]);
+  geoBeam.computeVertexNormals();
+  let windowMat = new MeshLambertMaterial({ color: day.window });
+  const scaffoldMat = new LineBasicMaterial({ color: day.scaffold, transparent: true, opacity: 0 });
 
   function disposeGroup() {
     group.traverse((o) => {
@@ -137,15 +153,16 @@ export function createCity(
 
   function build(p: CityPlan) {
     disposeGroup();
-    windowMat = new MeshLambertMaterial({ color: DAY.window });
+    windowMat = new MeshLambertMaterial({ color: day.window });
     doors = [];
     bodies = [];
     for (const b of p.buildings) {
       const w = 1.9;
-      const body = new Mesh(geoBox, new MeshLambertMaterial({ color: DAY.body }));
+      const body = new Mesh(geoBox, new MeshLambertMaterial({ color: day.body }));
       body.scale.set(w, b.height, w);
+      body.castShadow = !!opts.stone;
       body.position.set(b.x, 0, b.z);
-      const edges = new LineSegments(geoEdges, new LineBasicMaterial({ color: DAY.edge }));
+      const edges = new LineSegments(geoEdges, new LineBasicMaterial({ color: day.edge }));
       edges.scale.copy(body.scale);
       edges.position.copy(body.position);
       const scaffold = new LineSegments(scaffoldGeometry(w, b.height), scaffoldMat);
@@ -181,16 +198,16 @@ export function createCity(
         door.scale.set(0.3, 0.62, 1);
         const x = b.x + (i - (n - 1) / 2) * (w / Math.max(n, 3));
         door.position.set(x, 0.31, b.z + w / 2 + 0.01);
-        const beam = new Mesh(geoPlane, new MeshLambertMaterial({ color: '#FF3B5C', emissive: '#FF3B5C', transparent: true, opacity: 0, depthWrite: false }));
+        const beam = new Mesh(opts.stone ? geoBeam : geoPlane, new MeshLambertMaterial({ color: '#FF3B5C', emissive: '#FF3B5C', transparent: true, opacity: 0, depthWrite: false }));
         beam.rotation.x = -Math.PI / 2;
-        beam.scale.set(0.3, 1.4, 1);
-        beam.position.set(x, 0.02, b.z + w / 2 + 0.72);
+        if (!opts.stone) beam.scale.set(0.3, 1.4, 1);
+        beam.position.set(x, 0.02, b.z + w / 2 + (opts.stone ? 0 : 0.72));
         group.add(door, beam);
         doors.push({ mesh: door, beam, state: d.state, service: b.service, label: d.label, hostPort: d.hostPort, world: new Vector3(x, 0.6, b.z + w / 2) });
       });
     }
     lookY = Math.max(0.6, Math.max(0, ...p.buildings.map((b) => b.height)) * 0.42);
-    const size = Math.max(p.extent + 4, 8);
+    const size = opts.stone ? 120 : Math.max(p.extent + 4, 8);
     ground.scale.set(size, size, 1);
   }
 
@@ -199,7 +216,7 @@ export function createCity(
     const h = canvas.clientHeight || 1;
     renderer.setSize(w, h, false);
     const aspect = w / h;
-    const view = Math.max(plan.extent * 0.5, 3.6) * (aspect < 1 ? 1.35 : 1); // portrait frames need more height
+    const view = Math.max(plan.extent * 0.5, 3.6) * (opts.stone ? Math.max(1, 16 / 9 / aspect) : aspect < 1 ? 1.35 : 1); // portrait frames need more height; the story keeps its width, the words stand beside it
     camera.left = -view * aspect;
     camera.right = view * aspect;
     camera.top = view;
@@ -223,13 +240,13 @@ export function createCity(
       const shown = Math.max(building.height * easeOut(k), 0.001);
       mesh.scale.y = edges.scale.y = shown;
       scaffold.visible = k > 0 && k < 1;
-      (mesh.material as MeshLambertMaterial).color.copy(mix(DAY.body, NIGHT.body, nightNow));
-      (edges.material as LineBasicMaterial).color.copy(mix(DAY.edge, NIGHT.edge, nightNow));
+      (mesh.material as MeshLambertMaterial).color.copy(mix(day.body, dark.body, nightNow));
+      (edges.material as LineBasicMaterial).color.copy(mix(day.edge, dark.edge, nightNow));
       for (const win of windows) win.visible = win.userData.y < shown;
     });
     scaffoldMat.opacity = 0.9;
-    scaffoldMat.color.copy(mix(DAY.scaffold, NIGHT.scaffold, nightNow));
-    windowMat.color.copy(mix(DAY.window, NIGHT.window, nightNow));
+    scaffoldMat.color.copy(mix(day.scaffold, dark.scaffold, nightNow));
+    windowMat.color.copy(mix(day.window, dark.window, nightNow));
 
     for (const d of doors) {
       let state = d.state;
@@ -246,12 +263,13 @@ export function createCity(
       d.beam.material.opacity = state === 'open' ? 0.32 * nightNow * glow : 0;
       d.mesh.visible = stage(bodies.findIndex((b) => b.building.service === d.service)) > 0.6;
     }
-    (ground.material as MeshLambertMaterial).color.copy(mix(DAY.ground, NIGHT.ground, nightNow));
-    (scene.background as Color).copy(mix(DAY.sky, NIGHT.sky, nightNow));
+    if (!opts.stone) (ground.material as MeshLambertMaterial).color.copy(mix(day.ground, dark.ground, nightNow));
+    (scene.background as Color).copy(mix(day.sky, dark.sky, nightNow));
     hemi.intensity = 1.6 - 0.9 * nightNow;
     sun.intensity = 1.4 - 1.0 * nightNow;
     // The sun sinks towards the horizon as night falls: the scroll is the sun.
-    sun.position.set(6, 12 - 10 * nightNow, 4 + 6 * nightNow);
+    if (opts.stone) sun.position.set(7, 24 - 22.8 * Math.sqrt(driven?.sun ?? 0), -6).multiplyScalar(3);
+    else sun.position.set(6, 12 - 10 * nightNow, 4 + 6 * nightNow);
 
     const focusB = driven?.focus ? bodies.find((b) => b.building.service === driven!.focus)?.building : undefined;
     const zoom = driven ? driven.zoom : 1;
@@ -290,7 +308,7 @@ export function createCity(
     }
     const target = bodies.find((b) => b.building.service === (focusB?.service ?? plan.worst));
     const kage = target
-      ? { ...project(new Vector3(target.building.x, target.building.height + 2.2, target.building.z)), visible: true }
+      ? { ...project(new Vector3(target.building.x, target.building.height + (opts.stone ? 0 : 2.2), target.building.z)), visible: true }
       : { x: rect.w / 2, y: rect.h * 0.4, visible: true };
     onFrame(anchors, kage);
   }
@@ -364,6 +382,7 @@ export function createCity(
       geoBox.dispose();
       geoEdges.dispose();
       geoPlane.dispose();
+      geoBeam.dispose();
       scaffoldMat.dispose();
       renderer.dispose();
     },

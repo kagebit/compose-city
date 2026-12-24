@@ -8,8 +8,9 @@ import Logo from '../components/Logo.astro';
 import fontDisplay from '../fonts/hanken-grotesk-latin-700-normal.woff2?url';
 import fontText from '../fonts/hanken-grotesk-latin-400-normal.woff2?url';
 import fontMono from '../fonts/jetbrains-mono-latin-400-normal.woff2?url';
-interface Props { lang: 'en' | 'es'; title?: string; desc?: string }
-const { lang, title, desc } = Astro.props;
+// day: the page opens on stone, so the header lies over it in ink.
+interface Props { lang: 'en' | 'es'; title?: string; desc?: string; day?: boolean }
+const { lang, title, desc, day } = Astro.props;
 
 const t = {
   en: { title: 'kage · Docker opened the ports your firewall says are closed', desc: 'kage reads your docker-compose files and tells you which ports, sockets and secrets you left open. Try the demo in your browser.', skip: 'Skip to content', nav: 'Main', how: 'How it works', demo: 'Demo', faq: 'FAQ', pre: 'Pre-release' },
@@ -57,7 +58,7 @@ const isHome = path === '/' || path === '/es/' || path === '/es';
     <!-- The skip link targets the <main id="main"> each page renders (Landing.astro). -->
     <a class="skip" href="#main">{t.skip}</a>
     <div class="progress" aria-hidden="true"></div>
-    <header class="top">
+    <header class:list={["top", { day }]}>
       <a class="brand" href={home}><Logo label="kagebit" /><span class="product">kage</span></a>
       <nav class="links" aria-label={t.nav}>
         <a href={`${home}#how`}>{t.how}</a>
@@ -108,6 +109,8 @@ const isHome = path === '/' || path === '/es/' || path === '/es';
   .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 1.25rem/1.35 var(--font-display); color: var(--fg-muted); text-decoration: none; }
   .brand :global(.logo) { width: 120px; flex: none; }
   .brand .product { padding-left: 12px; border-left: 1px solid var(--line); }
+  .top.day { position: absolute; inset: 0 0 auto; border-color: transparent;
+    --fg: var(--kb-noche); --fg-muted: var(--kb-grafito); --accent: var(--kb-noche); --line: var(--kb-linea-piedra); --logo-seal: var(--kb-sello); --logo-ink: var(--kb-noche); }
   .links { display: flex; gap: 24px; }
   .links a, .right a { color: var(--fg-muted); text-decoration: none; font-size: 0.8125rem; line-height: 1.25rem; transition: color 150ms ease; }
   .links a { display: inline-grid; place-items: center; min-height: 44px; }

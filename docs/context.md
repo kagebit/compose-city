@@ -7,7 +7,7 @@ La landing y la demo pública de kage, en el navegador. Desktop-first, EN en `/`
 `v1.0.0`. Hecho todo el alcance v1 de la spec, incluido lo que la spec ponía en v1.1 (tarjeta, compartir y simulación del móvil).
 
 ## Arquitectura
-- `src/lib/` motor (compose, ip, rules, scan, fix, share, card). `src/scene/` ciudad (layout puro + Three.js). `src/scripts/app.ts` cableado del DOM. `src/components/Landing.astro` toda la página. `src/i18n.ts` textos EN/ES.
+- `src/lib/` motor (compose, ip, rules, scan, fix, share, card). `src/scene/` ciudad (layout puro + Three.js). `src/scripts/app.ts` cableado del DOM. `src/components/Landing.astro` la página; `Story.astro` + `src/scripts/story.ts` la historia con scroll (`src/scene/story.ts` es su guion) y `CityFlat.astro` la ciudad en SVG para móvil, sin WebGL o sin JavaScript. `src/i18n.ts` textos EN/ES.
 - `src/rules/rules.json` lo genera `npm run sync` desde `../kage/rules/rules.yaml`; nunca se edita a mano.
 
 ## Comandos

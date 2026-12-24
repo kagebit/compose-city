@@ -10,7 +10,7 @@ import { CARD_H, CARD_W, drawCard } from '../lib/card';
 import { doorKey, layoutCity } from '../scene/layout';
 import type { City, Anchor } from '../scene/city';
 import type { Finding } from '../lib/types';
-import { startTerminal } from './terminal';
+import { startStory } from './story';
 
 const EXAMPLES: Record<string, string> = { homelab, 'ai-stack': aiStack, hardened };
 const SPRITE = '/brand/kage-states.svg';
@@ -257,17 +257,6 @@ function setDoor(closed: boolean) {
 phone.querySelector('[data-close]')!.addEventListener('click', () => setDoor(true));
 phone.querySelector('[data-undo]')!.addEventListener('click', () => setDoor(false));
 
-// Tagline: words light up as they cross the middle of the viewport.
-const words = root.querySelectorAll<HTMLElement>('[data-word]');
-if (reduced) words.forEach((w) => w.setAttribute('data-on', ''));
-else {
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && (e.target.setAttribute('data-on', ''), io.unobserve(e.target))),
-    { rootMargin: '0px 0px -45% 0px' },
-  );
-  words.forEach((w) => io.observe(w));
-}
-
 // The city: desktop only, loaded after the page is usable.
 const overlay = $('[data-overlay]');
 const kageSvg = $<SVGElement>('.city-kage');
@@ -310,10 +299,13 @@ async function startCity() {
   city.setIntruder(intruder);
 }
 
-startTerminal();
+// Two cities, one module: the story's (homelab, driven by the scroll) and the console's (your file).
+const wide = matchMedia('(min-width: 768px)').matches && webglAvailable();
+startStory(wide ? () => import('../scene/city') : null, layoutCity(scan(homelab)));
 
 const shared = decodeShare(location.hash);
 if (shared) load(shared);
 else load(homelab, 'homelab');
-const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 300));
-idle(() => void startCity());
+// The console's city starts when the visitor is one screen away from it.
+const near = new IntersectionObserver(([e]) => e.isIntersecting && (near.disconnect(), void startCity()), { rootMargin: '100% 0px' });
+near.observe(hero);

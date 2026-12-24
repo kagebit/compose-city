@@ -1,0 +1,72 @@
+---
+// The homelab as a flat drawing: the same plan and the same camera angle as the 3D city, as inline SVG.
+// It is the first frame everywhere, and the whole city on phones, without WebGL or without script.
+import type { CityPlan } from '../scene/layout';
+interface Props { plan: CityPlan }
+const { plan } = Astro.props;
+const S = 40;
+const R = 0.95; // half a building
+const pt = (x: number, y: number, z: number) => `${((x - z) * 0.707 * S).toFixed(1)},${(((x + z) * 0.348 - y * 0.87) * S).toFixed(1)}`;
+const poly = (...p: [number, number, number][]) => p.map((c) => pt(...c)).join(' ');
+const blds = plan.buildings
+  .map((b) => {
+    const { x, z, height: h } = b;
+    const [vx, vz] = [-h * 0.62, h * 0.38]; // the roof's shadow, sun at the back right
+    const rows = Math.max(1, Math.floor((h - 0.9) / 0.42));
+    const wins = Array.from({ length: rows * 3 }, (_, i) => [((i % 3) - 1) * 0.55, 0.95 + Math.floor(i / 3) * 0.42] as const);
+    return {
+      service: b.service,
+      order: x + z,
+      shadow: poly([x + R, 0, z - R], [x - R, 0, z - R], [x - R + vx, 0, z - R + vz], [x - R + vx, 0, z + R + vz], [x + R + vx, 0, z + R + vz], [x + R, 0, z + R]),
+      front: poly([x - R, 0, z + R], [x + R, 0, z + R], [x + R, h, z + R], [x - R, h, z + R]),
+      side: poly([x + R, 0, z + R], [x + R, 0, z - R], [x + R, h, z - R], [x + R, h, z + R]),
+      roof: poly([x - R, h, z + R], [x + R, h, z + R], [x + R, h, z - R], [x - R, h, z - R]),
+      wins: wins.flatMap(([o, y]) => [
+        poly([x + o - 0.16, y - 0.1, z + R], [x + o + 0.16, y - 0.1, z + R], [x + o + 0.16, y + 0.1, z + R], [x + o - 0.16, y + 0.1, z + R]),
+        poly([x + R, y - 0.1, z + o - 0.16], [x + R, y - 0.1, z + o + 0.16], [x + R, y + 0.1, z + o + 0.16], [x + R, y + 0.1, z + o - 0.16]),
+      ]),
+      doors: b.doors.map((d, i) => {
+        const dx = x + (i - (b.doors.length - 1) / 2) * (1.9 / Math.max(b.doors.length, 3));
+        const [lx, ly] = pt(dx, 0, z + R + 1.5).split(',').map(Number);
+        return {
+          open: d.state === 'open', label: d.label, lx, ly: ly + 24,
+          leaf: poly([dx - 0.17, 0, z + R], [dx + 0.17, 0, z + R], [dx + 0.17, 0.62, z + R], [dx - 0.17, 0.62, z + R]),
+          beam: poly([dx - 0.17, 0, z + R], [dx + 0.17, 0, z + R], [dx + 0.6, 0, z + R + 2.2], [dx - 0.6, 0, z + R + 2.2]),
+        };
+      }),
+    };
+  });
+// Which open door is which follows the plan's own order, as in the 3D city; painting goes back to front.
+let n = 0;
+const drawn = blds.map((b) => ({ ...b, doors: b.doors.map((d) => ({ ...d, i: d.open ? n++ : -1 })) })).sort((a, b) => a.order - b.order);
+---
+<svg class="flat" viewBox="-235 -205 470 320" aria-hidden="true" focusable="false">
+  {drawn.map((b) => <polygon class="sh" points={b.shadow} />)}
+  {drawn.map((b) => (
+    <g class="b">
+      <polygon class="fr" points={b.front} /><polygon class="si" points={b.side} /><polygon class="ro" points={b.roof} />
+      {b.wins.map((w) => <polygon class="wi" points={w} />)}
+      {b.doors.map((d) => <polygon class="do" data-door={d.i >= 0 ? d.i : undefined} points={d.leaf} />)}
+    </g>
+  ))}
+  {drawn.flatMap((b) => b.doors.filter((d) => d.open).map((d) => (
+    <g class="out" data-door={d.i}><polygon points={d.beam} /><text x={Math.max(d.lx, -190)} y={d.ly} text-anchor="middle">{d.label}</text></g>
+  )))}
+</svg>
+
+<style is:global>
+  .flat { display: block; width: 100%; height: 100%; }
+  .flat polygon { stroke-linejoin: round; transition: fill 500ms var(--ease-out), stroke 500ms var(--ease-out); }
+  .flat .sh { fill: var(--kb-profundo); }
+  .flat .fr, .flat .si, .flat .ro { stroke: var(--kb-noche); stroke-width: 1.5; }
+  .flat .fr { fill: var(--kb-niebla); } .flat .si { fill: var(--kb-piedra-clara); } .flat .ro { fill: #fff; }
+  .flat .wi { fill: var(--kb-noche); } .flat .do { fill: var(--kb-profundo); }
+  .flat .out { opacity: 0; transition: opacity 400ms var(--ease-out); }
+  .flat .out polygon { fill: var(--kb-sello-luz); opacity: 0.35; }
+  .flat .out text { fill: var(--kb-sello-luz); font: 600 22px var(--kb-mono); }
+  .night .flat .fr, .night .flat .si, .night .flat .ro { fill: var(--kb-noche); stroke: #2A3263; }
+  .night .flat .sh, .night .flat .wi { fill: var(--kb-profundo); }
+  .night .flat .do[data-lit] { fill: var(--kb-sello-luz); }
+  .night .flat .out[data-lit] { opacity: 1; }
+  .flat .do[data-shut] { fill: var(--kb-ok); } .night .flat .do[data-shut] { fill: var(--kb-ok-luz); }
+</style>

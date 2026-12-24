@@ -1,0 +1,190 @@
+---
+// The scroll story: a small server in daylight, the night falls on it, and the only thing left lit is
+// what an attacker sees. The scroll position is the only clock (scene/story.ts); this file is its page.
+import CityFlat from './CityFlat.astro';
+import { ui, type Lang } from '../i18n';
+import { parseTerm } from '../lib/terminal';
+import { scan } from '../lib/scan';
+import { layoutCity } from '../scene/layout';
+import { fixSteps } from '../scene/story';
+import homelab from '../examples/homelab.yml?raw';
+import termEn from '../terminal/homelab.en.txt?raw';
+import termEs from '../terminal/homelab.es.txt?raw';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const term = parseTerm(lang === 'es' ? termEs : termEn); // kage's own output, recorded by scripts/gen-terminal.sh
+const report = scan(homelab);
+const steps = fixSteps(report.findings); // kage's real score after each fix
+const board = [{ grade: report.grade, score: report.score }, ...steps];
+const plan = layoutCity(report);
+const open = plan.buildings.flatMap((b) => b.doors).filter((d) => d.state === 'open').length;
+---
+<section class="story" data-story data-open={open} data-rows={term.findings.length} data-steps={steps.length} data-focus="db">
+  <div class="sky" data-sky>
+    <div class="town">
+      <CityFlat plan={plan} />
+      <canvas data-story-city aria-hidden="true"></canvas>
+      <div class="names" data-story-names aria-hidden="true"></div>
+      <svg class="kage story-kage" data-state="asleep" viewBox="0 0 512 512" aria-hidden="true"><use data-story-kage href="/brand/kage-states.svg#kage-asleep" /></svg>
+    </div>
+
+    <div class="panel day left" data-panel data-on>
+      <h1 id="hero-title">{t.h1}</h1>
+      <p class="say">{t.storySub}</p>
+      <div class="ctas">
+        <a class="btn solid" href="#demo">{t.cta}</a>
+        <a class="btn line" href="#how">{t.howLink}</a>
+      </div>
+    </div>
+
+    <div class="panel day left" data-panel>
+      <pre class="ufw" aria-label={t.ufwLabel}>{t.ufw.join('\n')}</pre>
+      <p class="huge">{t.heroA}</p>
+      <p class="say">{t.safeLine}</p>
+    </div>
+
+    <div class="panel dark right" data-panel>
+      <h2 class="huge">{t.heroB}</h2>
+      <p class="say">{t.nightBody}</p>
+    </div>
+
+    <div class="panel dark right scan" data-panel>
+      <div class="term">
+        <div data-term-screen aria-hidden="true">
+          <p><span class="ps">$ </span>kagectl scan -f homelab.yml</p>
+          <p class="dim">{term.header}</p>
+          <p>{term.gradeLabel} <b class="F" data-term-grade>{term.grade}</b> {term.score}</p>
+          <ol class="rows">
+            {term.findings.map((f) => (
+              <li data-term-row data-on><span class={`sev ${f.sev.toLowerCase()}`}>{f.sev}</span><span>{f.rule}</span><span class="ti">{f.title}</span><span class="tg">{f.targets}</span></li>
+            ))}
+          </ol>
+        </div>
+        <div class="sr">
+          <p>{t.termSr} {term.header}. {term.gradeLabel} {term.grade}, {term.score}.</p>
+          <ul>{term.findings.map((f) => <li>{f.sev} {f.rule}: {f.title}. {f.targets}.</li>)}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel dark left fixing" data-panel>
+      <h2>{t.fixTitle2}</h2>
+      <div class="fix-row">
+        <div class="board" aria-hidden="true">
+          {board.map((b, i) => <div class="st" data-st data-on={i === board.length - 1 ? '' : undefined}><span class="st-big" data-g={b.grade}>{b.grade}</span><span class="st-score">{b.score}/100</span></div>)}
+        </div>
+        <ol class="fixes">
+          {steps.map((s) => (
+            <li data-fix-step data-on><i class="bit" aria-hidden="true"></i><span>{s.rules.map((r) => t.ruleNames[r] ?? r).join(' · ')}</span><span class="res">{s.grade} {s.score}<span class="sr">/100</span></span></li>
+          ))}
+        </ol>
+      </div>
+      <p class="doors-note">{t.doorsNote}</p>
+    </div>
+
+    <div class="panel day right" data-panel>
+      <h2 class="huge">{t.yoursTitle}</h2>
+      <p class="say">{t.local}</p>
+      <div class="ctas"><a class="btn solid" href="#demo">{t.cta}</a></div>
+    </div>
+
+    <div class="hours" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i class="bit" data-hour data-on={i === 0 ? '' : undefined}></i>)}</div>
+  </div>
+</section>
+
+<style>
+  .story { position: relative; height: 700vh; margin-top: -1px; background: var(--kb-piedra); }
+  .sky { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 600px; overflow: clip; background: var(--kb-piedra); transition: background-color 500ms var(--ease-out); }
+  .sky.night { background: var(--kb-profundo); }
+  .town, .town canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .town canvas { display: none; }
+  .names { position: absolute; inset: 0; pointer-events: none; }
+  .story-kage { --kage-size: clamp(88px, 9vw, 132px); position: absolute; left: 0; top: 0; translate: -50% -100%; animation: none; opacity: 0; }
+  /* WebGL took over from the drawing */
+  .live canvas, .live .story-kage { display: block; opacity: 1; }
+  .live :global(.flat) { display: none; }
+  .names :global(.tag) { position: absolute; translate: -50% -100%; padding: 4px 8px; font: 600 1rem/1.25 var(--kb-mono); white-space: nowrap; }
+  .names :global(.service) { color: var(--kb-noche); background: var(--kb-piedra); font-size: 0.8125rem; }
+  .night .names :global(.service) { color: var(--kb-piedra); background: var(--kb-profundo); }
+  .names :global(.open) { color: var(--kb-sello-luz); background: var(--kb-profundo); }
+  .names :global(.open)::before { content: '\25B2' / ''; margin-right: 6px; }
+  .names :global(.closed) { display: none; }
+  .night .names :global(.closed) { display: block; color: var(--kb-ok-luz); background: var(--kb-profundo); font-size: 0.8125rem; }
+
+  .panel { position: absolute; top: 50%; width: min(600px, 44vw); opacity: 0; pointer-events: none; transform: translateY(calc(-50% + 24px)); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+  .panel[data-on] { opacity: 1; pointer-events: auto; transform: translateY(-50%); transition-duration: 500ms; }
+  .left { left: max(32px, calc(50vw - 588px)); }
+  .right { right: max(32px, calc(50vw - 588px)); }
+  .day { color: var(--kb-noche); --soft: var(--kb-grafito); }
+  .dark { color: var(--kb-piedra); --soft: var(--kb-niebla); }
+  h1, h2, .huge { margin: 0; font-family: var(--kb-sans); font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
+  h1, .huge { font-size: clamp(2.4375rem, 6vw, 5.9375rem); line-height: 0.96; }
+  h1 { font-size: clamp(2.4375rem, 5.4vw, 4.75rem); }
+  h2 { font-size: clamp(1.9375rem, 3.4vw, 3.0625rem); line-height: 1.02; }
+  .say { margin: 24px 0 0; max-width: 40ch; font-size: 1.25rem; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 4px; font: 600 1rem/1.5 var(--kb-sans); text-decoration: none; border: 1px solid var(--kb-noche); color: var(--kb-noche); transition: transform 150ms var(--ease-out), background-color 150ms ease; }
+  .btn:active { transform: scale(0.97); }
+  .btn.solid { background: var(--kb-noche); color: var(--kb-piedra); }
+  .btn:focus-visible { outline-color: var(--kb-noche); }
+  @media (hover: hover) { .btn.solid:hover { background: var(--kb-superficie); } .btn.line:hover { background: var(--kb-piedra-clara); } }
+  .ufw { margin: 0 0 32px; font: 400 1rem/1.6 var(--kb-mono); color: var(--kb-noche); }
+
+  .term { position: relative; font: 400 0.8125rem/1.5 var(--kb-mono); }
+  .term p { margin: 0; }
+  .ps, .dim, .tg { color: var(--kb-niebla); }
+  .F { padding: 0 8px; background: var(--kb-sello-luz); color: var(--kb-tinta); }
+  .rows { list-style: none; margin: 16px 0 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: 5ch 4ch 1fr; column-gap: 1ch; padding-block: 6px; }
+  .rows .tg { grid-column: 3; overflow-wrap: anywhere; }
+  .rows li, .fixes li { transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); }
+  .rows li:not([data-on]) { opacity: 0; transform: translateX(-12px); }
+  .sev { font-weight: 600; } .crit { color: var(--kb-sello-luz); } .high { color: var(--kb-aviso-luz); } .med { color: var(--med); } .low { color: var(--kb-niebla); }
+
+  .fix-row { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-top: 32px; }
+  .board { display: grid; min-width: 136px; }
+  .st { grid-area: 1 / 1; display: grid; opacity: 0; }
+  .st[data-on] { opacity: 1; }
+  .st-big { font: 700 9.3125rem/0.85 var(--kb-sans); letter-spacing: -0.04em; }
+  .st-score { margin-top: 16px; font: 600 1.25rem/1.35 var(--kb-mono); font-variant-numeric: tabular-nums; }
+  [data-g='A'], [data-g='B'] { color: var(--kb-ok-luz); } [data-g='C'], [data-g='D'] { color: var(--kb-aviso-luz); } [data-g='E'], [data-g='F'] { color: var(--kb-sello-luz); }
+  .fixes { list-style: none; margin: 0; padding: 0; }
+  .fixes li { display: grid; grid-template-columns: 8px 1fr auto; gap: 12px; align-items: center; padding-block: 5px; font-size: 1rem; line-height: 1.5; }
+  .fixes li:not([data-on]) { color: var(--kb-niebla); }
+  .bit { display: block; width: 8px; height: 8px; border: 1px solid var(--kb-niebla); transition: background-color 200ms var(--ease-out); }
+  [data-on] > .bit, .bit[data-on] { background: currentColor; border-color: currentColor; }
+  .res { font: 400 0.8125rem/1.5 var(--kb-mono); font-variant-numeric: tabular-nums; }
+  .fixes li:not([data-on]) .res { opacity: 0; }
+  .doors-note { margin: 24px 0 0; max-width: 60ch; font-size: 1rem; line-height: 1.5; color: var(--soft); }
+
+  /* the six acts, as the six bits of the seal */
+  .hours { position: absolute; left: max(32px, calc(50vw - 588px)); bottom: 32px; display: flex; gap: 8px; color: var(--kb-noche); }
+  .hours .bit { border-color: currentColor; }
+  .night .hours { color: var(--kb-piedra); }
+
+  @media (max-width: 767px) {
+    .town { inset: 60px 0 auto; height: 40svh; transform-origin: 50% 0; transition: transform 500ms var(--ease-out); } .small .town { transform: scale(0.76); }
+    .panel, .panel[data-on] { left: 16px; right: 16px; width: auto; top: calc(40svh + 76px); transform: none; }
+    .say { margin-top: 16px; font-size: 1rem; }
+    .ufw { margin-bottom: 16px; font-size: 0.8125rem; }
+    .ctas { margin-top: 24px; } .ctas .btn { flex: 1 1 auto; justify-content: center; }
+    .hours { left: 16px; bottom: 16px; }
+    @media (max-height: 740px) { .hours { display: none; } }
+    .scan, .scan[data-on], .fixing, .fixing[data-on] { top: calc(30svh + 56px); }
+    .rows { margin-top: 8px; } .rows li { padding-block: 2px; } .rows .tg { display: none; }
+    .fix-row { gap: 16px; margin-top: 16px; } .board { min-width: 84px; }
+    .st-big { font-size: 4.75rem; } .st-score { margin-top: 8px; font-size: 1rem; }
+    .fixes li { font-size: 0.8125rem; padding-block: 3px; gap: 8px; }
+    .doors-note { margin-top: 12px; font-size: 0.8125rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .town, .panel, .panel[data-on], .rows li, .fixes li, .sky, .bit { transition: none; } }
+  /* Without script: the drawing at night, and every act one after the other. */
+  @media (scripting: none) {
+    .story, .sky { height: auto; position: relative; background: var(--kb-profundo); }
+    .town { position: relative; inset: auto; height: 60vw; max-height: 480px; background: var(--kb-piedra); }
+    .panel, .panel[data-on] { position: static; transform: none; opacity: 1; width: auto; max-width: 760px; margin: 0 auto; padding: 64px 24px; }
+    .panel.day { background: var(--kb-piedra); max-width: none; padding-inline: max(24px, calc(50vw - 356px)); }
+    .hours { display: none; }
+  }
+</style>

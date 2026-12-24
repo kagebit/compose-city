@@ -5,6 +5,10 @@ import AxeBuilder from '@axe-core/playwright';
 const MARKER = 'kagebit-marker-7f3a9c';
 const pasted = `services:\n  db:\n    image: postgres:16\n    ports: ["5432:5432"]\n    environment:\n      - POSTGRES_PASSWORD=${MARKER}\n`;
 
+/** Puts the scroll at p (0 to 1) of the story. */
+const scrollStory = (page: Page, p: number) =>
+  page.locator('[data-story]').evaluate((e: HTMLElement, p) => scrollTo({ top: e.offsetTop + p * (e.offsetHeight - innerHeight), behavior: 'instant' }), p);
+
 function watchErrors(page: Page) {
   const errors: string[] = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -126,11 +130,13 @@ test('mobile gets the landing and the check, not the 3D city', async ({ browser 
   await page.close();
 });
 
-test('reduced motion shows everything at once', async ({ browser }) => {
+test('reduced motion: no transitions, and each act arrives finished', async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const off = await page.locator('[data-word]:not([data-on])').count();
-  expect(off).toBe(0);
+  // no movement anywhere: each act of the story is simply there when its part of the page is reached
+  for (const sel of ['.panel', '.rows li', '.fixes li']) expect(await page.locator(sel).first().evaluate((e) => getComputedStyle(e).transitionDuration), sel).toBe('0s');
+  await scrollStory(page, 0.6);
+  await expect(page.locator('[data-term-row]:not([data-on])')).toHaveCount(0);
   await page.close();
 });
 
