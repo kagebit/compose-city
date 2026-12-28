@@ -13,8 +13,8 @@ interface Props { lang: 'en' | 'es'; title?: string; desc?: string; day?: boolea
 const { lang, title, desc, day } = Astro.props;
 
 const t = {
-  en: { title: 'kage · Docker opened the ports your firewall says are closed', desc: 'kage reads your docker-compose files and tells you which ports, sockets and secrets you left open. Try the demo in your browser.', skip: 'Skip to content', nav: 'Main', how: 'How it works', demo: 'Demo', faq: 'FAQ', pre: 'Pre-release' },
-  es: { title: 'kage · Docker abrió los puertos que tu firewall da por cerrados', desc: 'kage lee tus docker-compose y te dice qué puertos, sockets y secretos has dejado abiertos. Prueba la demo en tu navegador.', skip: 'Saltar al contenido', nav: 'Principal', how: 'Cómo funciona', demo: 'Demo', faq: 'Preguntas', pre: 'Pre-lanzamiento' },
+  en: { title: 'kage · Docker opened the ports your firewall says are closed', desc: 'kage reads your docker-compose files and tells you which ports, sockets and secrets you left open. Try the demo in your browser.', skip: 'Skip to content', nav: 'Main', how: 'How it works', faq: 'FAQ', story: 'The story', mobile: 'Mobile app', dev: 'In development', pre: 'Pre-release' },
+  es: { title: 'kage · Docker abrió los puertos que tu firewall da por cerrados', desc: 'kage lee tus docker-compose y te dice qué puertos, sockets y secretos has dejado abiertos. Prueba la demo en tu navegador.', skip: 'Saltar al contenido', nav: 'Principal', how: 'Cómo funciona', faq: 'Preguntas', story: 'La historia', mobile: 'App móvil', dev: 'En desarrollo', pre: 'Pre-lanzamiento' },
 }[lang];
 // The YAML never leaves the browser: connect-src 'none' forbids every fetch, beacon and socket.
 const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
@@ -62,8 +62,9 @@ const isHome = path === '/' || path === '/es/' || path === '/es';
       <a class="brand" href={home}><Logo label="kagebit" /><span class="product">kage</span></a>
       <nav class="links" aria-label={t.nav}>
         <a href={`${home}#how`}>{t.how}</a>
-        <a href={`${home}#demo`}>{t.demo}</a>
+        <a href={`${home}story/`}>{t.story}</a>
         <a href={`${home}#faq`}>{t.faq}</a>
+        <a href={`${home}#mobile`}>{t.mobile} <span class="dev">{t.dev}</span></a>
       </nav>
       <div class="right">
         <span class="pill">{t.pre}</span>
@@ -113,8 +114,10 @@ const isHome = path === '/' || path === '/es/' || path === '/es';
     --fg: var(--kb-noche); --fg-muted: var(--kb-grafito); --accent: var(--kb-noche); --line: var(--kb-linea-piedra); --logo-seal: var(--kb-sello); --logo-ink: var(--kb-noche); }
   .links { display: flex; gap: 24px; }
   .links a, .right a { color: var(--fg-muted); text-decoration: none; font-size: 0.8125rem; line-height: 1.25rem; transition: color 150ms ease; }
-  .links a { display: inline-grid; place-items: center; min-height: 44px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
   @media (hover: hover) { .links a:hover, .right a:hover { color: var(--fg); } }
+  .dev { margin-left: 6px; padding: 2px 8px; border: 1px solid var(--kb-aviso-luz); border-radius: 999px; font: 600 0.75rem/1.5 var(--font-mono); color: var(--kb-aviso-luz); }
+  .top.day .dev { color: inherit; border-color: currentColor; }
   .right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
   .right a { display: grid; place-items: center; min-width: 40px; min-height: 44px; font-weight: 600; }
   .right a[aria-current] { color: var(--fg); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
@@ -134,7 +137,8 @@ const isHome = path === '/' || path === '/es/' || path === '/es';
 
   @media (max-width: 767px) {
     .top { padding-inline: 16px; gap: 16px; }
-    .links { display: none; }
+    .top { flex-wrap: wrap; row-gap: 0; }
+    .links { order: 3; width: 100%; overflow-x: auto; gap: 16px; white-space: nowrap; }
     .pill { margin-right: 4px; }
   }
   /* phones: the logo at 104 px (minimum 96) and the pre-release pill goes (the hero says it again below) */

@@ -113,6 +113,8 @@ test('intruder mode and the phone are usable from the keyboard', async ({ page }
   await page.keyboard.press('Space');
   await expect(page.locator('[data-intruder]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-hero]')).toHaveAttribute('data-theme', 'night');
+  await page.getByRole('link', { name: /Mobile app/ }).focus();
+  await page.keyboard.press('Enter');
   await page.locator('[data-close]').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-pill]')).toHaveText('Safe');
@@ -132,7 +134,7 @@ test('mobile gets the landing and the check, not the 3D city', async ({ browser 
 
 test('reduced motion: no transitions, and each act arrives finished', async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/story/');
   // no movement anywhere: each act of the story is simply there when its part of the page is reached
   for (const sel of ['.panel', '.rows li', '.fixes li']) expect(await page.locator(sel).first().evaluate((e) => getComputedStyle(e).transitionDuration), sel).toBe('0s');
   await scrollStory(page, 0.6);
@@ -182,7 +184,7 @@ test('the command and the fix diff can be reached with the keyboard', async ({ p
 test('copying the command is announced, also the second time', async ({ browser }) => {
   const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
   const page = await ctx.newPage();
-  await page.goto('/');
+  await page.goto('/#how');
   const status = page.locator('[data-copy-status]');
   await page.locator('[data-copy]').click();
   await expect(status).not.toHaveText('');
@@ -208,4 +210,19 @@ test('an unknown address answers 404 with its own page, in both languages', asyn
   expect(res?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Ir a Compose City' })).toHaveAttribute('href', '/es/');
+});
+
+test('the home page is one screen and the sheets open from the header', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+  const box = (await page.locator('#demo').boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(721);
+  for (const [name, id] of [['How it works', 'how'], ['FAQ', 'faq'], [/Mobile app/, 'mobile'], ['How it works', 'how']] as const) {
+    await page.locator('header').getByRole('link', { name }).click();
+    await expect(page.locator(`#${id}`)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator(`#${id}`)).toBeHidden();
+  }
+  await page.locator('header').getByRole('link', { name: 'The story' }).click();
+  await expect(page.locator('[data-story]')).toBeVisible();
 });

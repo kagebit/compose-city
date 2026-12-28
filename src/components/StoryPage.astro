@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteFoot from './SiteFoot.astro';
+import Story from './Story.astro';
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} day title={`${ui[lang].story} · Compose City`}>
+  <main id="main"><Story lang={lang} /></main>
+  <SiteFoot lang={lang} />
+</Base>
+
+<script>
+  import '../scripts/story-page';
+</script>

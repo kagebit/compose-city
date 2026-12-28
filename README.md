@@ -10,7 +10,7 @@
 
 Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](https://github.com/kagebit/kage) command line tool (private for now) gives, and the fix to copy.
 
-The page opens on an example homelab drawn as a city in daylight. As you scroll, the night falls and the only thing left lit is what an attacker sees: the ports Docker published past UFW. Then kage's real output comes in and the grade climbs from F to A as each problem is fixed. Every finding and grade on the page is kage's real result.
+The home page is one screen: your compose file, its city and the report, side by side. The scroll story lives at `/story/`: an example homelab in daylight where, as you scroll, the night falls and the only thing left lit is what an attacker sees: the ports Docker published past UFW. Then kage's real output comes in and the grade climbs from F to A as each problem is fixed. Every finding and grade on the page is kage's real result.
 
 ![Compose City landing page: the example homelab drawn as a city in daylight, with Kage asleep on a roof](docs/media/readme-hero.png)
 

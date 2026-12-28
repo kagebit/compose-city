@@ -13,6 +13,7 @@ import termEs from '../terminal/homelab.es.txt?raw';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
+const home = lang === 'es' ? '/es/' : '/';
 const term = parseTerm(lang === 'es' ? termEs : termEn); // kage's own output, recorded by scripts/gen-terminal.sh
 const report = scan(homelab);
 const steps = fixSteps(report.findings); // kage's real score after each fix
@@ -33,8 +34,8 @@ const open = plan.buildings.flatMap((b) => b.doors).filter((d) => d.state === 'o
       <h1 id="hero-title">{t.h1}</h1>
       <p class="say">{t.storySub}</p>
       <div class="ctas">
-        <a class="btn solid" href="#demo">{t.cta}</a>
-        <a class="btn line" href="#how">{t.howLink}</a>
+        <a class="btn solid" href={`${home}#demo`}>{t.cta}</a>
+        <a class="btn line" href={`${home}#how`}>{t.howLink}</a>
       </div>
     </div>
 
@@ -86,7 +87,7 @@ const open = plan.buildings.flatMap((b) => b.doors).filter((d) => d.state === 'o
     <div class="panel day right" data-panel>
       <h2 class="huge">{t.yoursTitle}</h2>
       <p class="say">{t.local}</p>
-      <div class="ctas"><a class="btn solid" href="#demo">{t.cta}</a></div>
+      <div class="ctas"><a class="btn solid" href={`${home}#demo`}>{t.cta}</a></div>
     </div>
 
     <div class="hours" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i class="bit" data-hour data-on={i === 0 ? '' : undefined}></i>)}</div>

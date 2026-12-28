@@ -10,7 +10,7 @@ import { CARD_H, CARD_W, drawCard } from '../lib/card';
 import { doorKey, layoutCity } from '../scene/layout';
 import type { City, Anchor } from '../scene/city';
 import type { Finding } from '../lib/types';
-import { startStory } from './story';
+import { webglAvailable } from '../scene/webgl';
 
 const EXAMPLES: Record<string, string> = { homelab, 'ai-stack': aiStack, hardened };
 const SPRITE = '/brand/kage-states.svg';
@@ -197,6 +197,7 @@ sw.addEventListener('click', () => {
 
 // Share: the file goes into the URL fragment, which browsers never send to a server.
 $('[data-share]').addEventListener('click', async () => {
+  update();
   if (hasPlainSecrets(report, editor.value)) return say(T.shareSecret);
   const { hash, ok } = encodeShare(editor.value);
   if (!ok) return say(T.shareLong);
@@ -219,6 +220,7 @@ $('[data-copy-fixed]').addEventListener('click', async () => {
 });
 
 $('[data-card]').addEventListener('click', async () => {
+  update();
   if (report.error) return;
   const img = new Image();
   img.src = '/brand/kage.svg';
@@ -275,15 +277,6 @@ function onFrame(anchors: Anchor[], k: { x: number; y: number; visible: boolean 
   kageSvg.style.top = `${Math.max(k.y, 156)}px`; // keep the whole of Kage inside the frame
 }
 
-function webglAvailable(): boolean {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
-
 async function startCity() {
   if (!matchMedia('(min-width: 768px)').matches) return;
   const note = $('[data-city-note]');
@@ -299,13 +292,23 @@ async function startCity() {
   city.setIntruder(intruder);
 }
 
-// Two cities, one module: the story's (homelab, driven by the scroll) and the console's (your file).
-const wide = matchMedia('(min-width: 768px)').matches && webglAvailable();
-startStory(wide ? () => import('../scene/city') : null, layoutCity(scan(homelab)));
+// The sheets (how, mobile, questions) are native popovers; a #link opens them, from here or from another page.
+function openSheet() {
+  const s = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if (s?.hasAttribute('popover')) s.showPopover();
+}
+for (const s of root.querySelectorAll<HTMLElement>('[popover]')) {
+  s.addEventListener('toggle', (e) => {
+    // forget the #link on close, so the same link opens the sheet again
+    if ((e as ToggleEvent).newState === 'closed' && location.hash === `#${s.id}`) history.replaceState(null, '', location.pathname + location.search);
+  });
+}
+addEventListener('hashchange', openSheet);
+openSheet();
 
 const shared = decodeShare(location.hash);
 if (shared) load(shared);
 else load(homelab, 'homelab');
-// The console's city starts when the visitor is one screen away from it.
+// The city starts when it is on screen or about to be.
 const near = new IntersectionObserver(([e]) => e.isIntersecting && (near.disconnect(), void startCity()), { rootMargin: '100% 0px' });
 near.observe(hero);
