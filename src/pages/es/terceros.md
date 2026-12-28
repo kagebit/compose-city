@@ -6,7 +6,7 @@ lang: es
 page: third-party
 ---
 
-Esta página resume `THIRD_PARTY_NOTICES.md`. Ese archivo, y los textos completos de las licencias en la carpeta `licenses/` del repositorio, son la lista que vale. Los avisos los genera `scripts/third-party-licenses.sh`.
+Esta página resume `THIRD_PARTY_NOTICES.md`. [Ese archivo](/THIRD_PARTY_NOTICES.txt), y los textos de licencia enlazados abajo, son la lista que vale. Los avisos los genera `scripts/third-party-licenses.sh`.
 
 ## Cargados por las páginas
 
@@ -25,5 +25,4 @@ Las sirve el propio sitio, con la **SIL Open Font License 1.1**: Hanken Grotesk 
 ## Dónde está todo
 
 - `THIRD_PARTY_NOTICES.md`: la tabla completa con las versiones exactas.
-- `licenses/npm/`: el texto de la licencia de cada paquete.
-- `LICENSE` y `NOTICE`: la licencia del propio Compose City. Mira [Términos y licencia](/es/terminos/).
+- [LICENSE](/LICENSE.txt) y [NOTICE](/NOTICE.txt): la licencia del propio Compose City. Mira [Términos y licencia](/es/terminos/).

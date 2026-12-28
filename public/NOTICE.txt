@@ -1,0 +1,9 @@
+Compose City
+Copyright 2026 kagebit
+
+Licensed under the MIT License: see LICENSE.
+Third-party components and their licenses: THIRD_PARTY_NOTICES.md (full texts in licenses/).
+The names Kage and kagebit and the Kage mascot are not covered by the license: see TRADEMARKS.md.
+
+The rule data (src/rules, synced from kage's rules/rules.yaml) comes from kage, by the same author,
+published there under Apache-2.0 and here under MIT.

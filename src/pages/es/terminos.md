@@ -6,7 +6,7 @@ lang: es
 page: terms
 ---
 
-El código de Compose City tiene **licencia MIT**. Esta página es un resumen en palabras sencillas; el texto completo es el archivo `LICENSE` del repositorio, y es la única versión que vale.
+El código de Compose City tiene **licencia MIT**. Esta página es un resumen en palabras sencillas; el texto completo es el archivo [LICENSE](/LICENSE.txt), y es la única versión que vale.
 
 ## Puntos clave de la licencia
 

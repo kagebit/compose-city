@@ -6,7 +6,7 @@ lang: en
 page: terms
 ---
 
-The code of Compose City is licensed under the **MIT License**. This page is a summary in plain words; the full text is the `LICENSE` file in the repository, and it is the only authoritative version.
+The code of Compose City is licensed under the **MIT License**. This page is a summary in plain words; the full text is the [LICENSE](/LICENSE.txt) file, and it is the only authoritative version.
 
 ## Key terms of the license
 
