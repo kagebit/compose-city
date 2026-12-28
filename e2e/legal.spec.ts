@@ -25,15 +25,15 @@ for (const { lang, page, path } of paths) {
 }
 
 for (const home of ['/', '/es/']) {
-  test(`footer on ${home}: four columns, internal links resolve, external ones only to kagebit on GitHub`, async ({ page, request }) => {
+  test(`footer on ${home}: three columns, internal links resolve, external ones only to our own sites`, async ({ page, request }) => {
     await page.goto(home);
     const footer = page.locator('footer.kit-foot');
-    await expect(footer.locator('nav > div')).toHaveCount(4);
+    await expect(footer.locator('nav > div')).toHaveCount(3);
     const axe = await new AxeBuilder({ page }).include('footer.kit-foot').analyze();
     expect(axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
     const hrefs = await footer.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
     for (const href of hrefs) {
-      if (/^https?:/.test(href)) expect(href, href).toMatch(/^https:\/\/github\.com\/kagebit\//);
+      if (/^https?:/.test(href)) expect(href, href).toMatch(/^https:\/\/kagebit-[a-z]+\.pages\.dev/);
       else expect((await request.get(href.split('#')[0])).status(), href).toBe(200);
     }
   });

@@ -7,12 +7,10 @@ import { policiesColumn, type Column, type Lang } from '../kit/legal';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const home = lang === 'es' ? '/es/' : '/';
-const repo = 'https://github.com/kagebit/compose-city';
 const es = lang === 'es';
 const columns: Column[] = [
   { title: 'Compose City', links: [[es ? 'Inicio' : 'Home', home], [es ? 'Cómo funciona' : 'How it works', `${home}#how`], ['Demo', `${home}#demo`], [es ? 'Preguntas' : 'FAQ', `${home}#faq`]] },
-  { title: es ? 'Código' : 'Code', links: [[es ? 'Código fuente' : 'Source code', repo], [es ? 'Licencia (MIT)' : 'License (MIT)', `${repo}/blob/main/LICENSE`], [es ? 'Cambios' : 'Changelog', `${repo}/blob/main/CHANGELOG.md`], [es ? 'Seguridad' : 'Security', `${repo}/blob/main/SECURITY.md`]] },
-  { title: 'kagebit', links: [['kage', 'https://github.com/kagebit/kage'], ['pulse', 'https://github.com/kagebit/pulse']] },
+  { title: 'kagebit', links: [['kage', 'https://kagebit-kage.pages.dev'], ['pulse', 'https://kagebit-pulse.pages.dev']] },
   policiesColumn(lang),
 ];
 const note = es
