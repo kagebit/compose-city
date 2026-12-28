@@ -9,8 +9,8 @@ const { lang } = Astro.props;
 const home = lang === 'es' ? '/es/' : '/';
 const es = lang === 'es';
 const columns: Column[] = [
-  { title: 'Compose City', links: [[es ? 'Inicio' : 'Home', home], [es ? 'Cómo funciona' : 'How it works', `${home}#how`], ['Demo', `${home}#demo`], [es ? 'Preguntas' : 'FAQ', `${home}#faq`]] },
-  { title: 'kagebit', links: [['kage', 'https://kagebit-kage.pages.dev'], ['pulse', 'https://kagebit-pulse.pages.dev']] },
+  { title: 'Compose City', links: [[es ? 'Inicio' : 'Home', home], [es ? 'Cómo funciona' : 'How it works', `${home}#how`], [es ? 'Probar' : 'Try it', `${home}#demo`], [es ? 'Preguntas' : 'FAQ', `${home}#faq`]] },
+  { title: 'kagebit', links: [['kage', 'https://kagebit-kage.pages.dev']] },
   policiesColumn(lang),
 ];
 const note = es
