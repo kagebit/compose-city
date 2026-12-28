@@ -6,7 +6,7 @@ lang: es
 page: privacy
 ---
 
-**Responsable y contacto de privacidad:** kagebit · `privacy@kagebit.qzz.io` (para avisos de seguridad, usa [GitHub Security Advisories](https://github.com/kagebit/compose-city/security/advisories/new)).
+**Responsable y contacto de privacidad:** kagebit · `kagebit.factoid863@aleeas.com` (también para avisos de seguridad).
 
 ## Tu compose no sale del navegador
 

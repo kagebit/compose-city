@@ -6,7 +6,7 @@ lang: en
 page: privacy
 ---
 
-**Controller & privacy contact:** kagebit · `privacy@kagebit.qzz.io` (for security reports, use [GitHub Security Advisories](https://github.com/kagebit/compose-city/security/advisories/new)).
+**Controller & privacy contact:** kagebit · `kagebit.factoid863@aleeas.com` (also for security reports).
 
 ## Your compose file never leaves the browser
 
