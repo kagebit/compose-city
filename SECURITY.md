@@ -1,6 +1,6 @@
 # Security
 
-Compose City is not published yet and has no public issue tracker. Until it is, report problems directly to the maintainer.
+Report problems privately to `kagebit.factoid863@aleeas.com`. Please don't open a public issue for a vulnerability.
 
 What matters most here:
 - any way for a pasted compose file to leave the browser (a request, a beacon, a referrer, a third-party resource);

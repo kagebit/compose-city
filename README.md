@@ -6,9 +6,9 @@
 
 <sub>14 s. Click it to open the video with sound.</sub>
 
-**Status: v1.3.3, tagged locally. Not published yet.**
+**Status: v1.3.3.** Live at [kagebit-city.pages.dev](https://kagebit-city.pages.dev).
 
-Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](https://github.com/kagebit/kage) command line tool (private for now) gives, and the fix to copy.
+Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](https://github.com/kagebit/kage) command line tool gives, and the fix to copy.
 
 The home page is one screen: your compose file, its city and the report, side by side. The scroll story lives at `/story/`: an example homelab in daylight where, as you scroll, the night falls and the only thing left lit is what an attacker sees: the ports Docker published past UFW. Then kage's real output comes in and the grade climbs from F to A as each problem is fixed. Every finding and grade on the page is kage's real result.
 
@@ -17,7 +17,7 @@ The home page is one screen: your compose file, its city and the report, side by
 Everything runs in your browser. The file is never uploaded.
 
 ## Demo
-Not hosted yet. Run it locally (below).
+Try it at [kagebit-city.pages.dev](https://kagebit-city.pages.dev).
 
 ## Run it
 ```
@@ -48,14 +48,11 @@ Report vulnerabilities as described in [`SECURITY.md`](SECURITY.md).
 - Parse errors never quote the file. Pasted text reaches the page only as text, never as markup.
 
 ## Limits
-- The phone section simulates kage's Telegram alerts; the guard is built, but kage is not published yet, and the section says so.
+- The phone section simulates kage's Telegram alerts.
 - Long-syntax ports (`target:` / `published:`) are reported, but the fix only rewrites short-syntax ones; the others are listed for a manual change.
-- The site is not deployed anywhere.
 
 ## kagebit projects
-- [kage](https://github.com/kagebit/kage): command line guard for Docker hosts (private for now).
-- [pulse](https://github.com/kagebit/pulse): is it down for everyone, or just me? (private for now).
-- [portfolio](https://github.com/kagebit/portfolio): the kagebit site (private for now).
+- [kage](https://github.com/kagebit/kage): command line guard for Docker hosts.
 - [selfhosted-n8n-ai-stack](https://github.com/kagebit/selfhosted-n8n-ai-stack): local AI stack in one compose file (public).
 
 ## License
