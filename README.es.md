@@ -6,7 +6,7 @@
 
 <sub>14 s. Haz clic para abrir el vídeo con sonido.</sub>
 
-**Estado: v1.3.3.** En línea en [kagebit-city.pages.dev](https://kagebit-city.pages.dev/es/).
+**Estado: v1.4.0.** En línea en [kagebit-city.pages.dev](https://kagebit-city.pages.dev/es/).
 
 Pega un archivo compose y Compose City lo dibuja como una pequeña ciudad isométrica: un edificio por servicio y una puerta por puerto publicado. Enciende el **Modo Intruso** y la ciudad se apaga; solo quedan encendidas las puertas que Docker abrió saltándose tu firewall. Recibes la misma nota, de la A a la F, que la herramienta de línea de comandos [kage](https://github.com/kagebit/kage), y el arreglo para copiar.
 

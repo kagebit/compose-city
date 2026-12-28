@@ -6,7 +6,7 @@
 
 <sub>14 s. Click it to open the video with sound.</sub>
 
-**Status: v1.3.3.** Live at [kagebit-city.pages.dev](https://kagebit-city.pages.dev).
+**Status: v1.4.0.** Live at [kagebit-city.pages.dev](https://kagebit-city.pages.dev).
 
 Paste a compose file and Compose City draws it as a small isometric city: one building per service, one door per published port. Switch on **Intruder Mode** and the city goes dark, leaving lit only the doors Docker opened past your firewall. You get the same grade, A to F, that the [kage](https://github.com/kagebit/kage) command line tool gives, and the fix to copy.
 

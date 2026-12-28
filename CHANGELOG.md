@@ -3,10 +3,14 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.4.0] - 2026-12-28
 ### Added
 - The home page is one screen: file, city and report side by side; how it works, the mobile app (marked as in development) and questions open as side sheets. The scroll story moved to `/story/`.
 - Security headers for the static host (`public/_headers`) and a 404 page in EN and ES.
 ### Fixed
+- A port whose host number comes from a variable (`"${DB_PORT}:5432"`) now counts in the findings and the grade,
+  as in `kagectl` 0.6.1. It was only listed as unreadable.
 - README: the note about the phone section matched an older label.
 ### Changed
 - `minimatch` updated in the lockfile (`npm audit`).
