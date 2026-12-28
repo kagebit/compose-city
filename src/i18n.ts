@@ -9,7 +9,7 @@ export const ui = {
     copy: 'Copy',
     installNote: 'Install: coming with the first public release',
     howLink: 'How it works',
-    heroNote: 'Pre-release. Runs on your machine; nothing is sent anywhere.',
+    heroNote: 'Runs on your machine; nothing is sent anywhere.',
     termSr: 'Example output of kagectl scan on the homelab example:',
     howSteps: [
       ['Scan', 'kagectl scan checks the containers running on your server. kagectl scan -f reads a compose file, no Docker needed.'],
@@ -93,7 +93,7 @@ export const ui = {
     copy: 'Copiar',
     installNote: 'Instalación: con la primera versión pública',
     howLink: 'Cómo funciona',
-    heroNote: 'Pre-release. Funciona en tu máquina; no envía nada a ningún sitio.',
+    heroNote: 'Funciona en tu máquina; no envía nada a ningún sitio.',
     termSr: 'Ejemplo de salida de kagectl scan sobre el ejemplo homelab:',
     howSteps: [
       ['Revisa', 'kagectl scan revisa los contenedores que corren en tu servidor. kagectl scan -f lee un compose, sin necesidad de Docker.'],
