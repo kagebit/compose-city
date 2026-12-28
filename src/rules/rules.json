@@ -8,6 +8,10 @@
   },
   "scoring": {
     "start": 100,
+    "once_per_rule": [
+      "medium",
+      "low"
+    ],
     "grades": {
       "A": 90,
       "B": 80,

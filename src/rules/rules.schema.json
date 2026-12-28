@@ -17,6 +17,7 @@
       "additionalProperties": false,
       "properties": {
         "start": { "type": "integer", "minimum": 1 },
+        "once_per_rule": { "type": "array", "items": { "type": "string" } },
         "grades": {
           "type": "object",
           "minProperties": 1,

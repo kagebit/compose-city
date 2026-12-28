@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [Unreleased]
+
+### Changed
+- Grade: medium and low findings cost points once per rule, not once per service, as in kagectl.
+
 ## [1.4.0] - 2026-12-28
 ### Added
 - The home page is one screen: file, city and report side by side; how it works, the mobile app (marked as in development) and questions open as side sheets. The scroll story moved to `/story/`.

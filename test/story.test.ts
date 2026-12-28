@@ -14,7 +14,7 @@ describe('fixSteps', () => {
     expect(steps.at(-1)).toMatchObject({ score: 100, grade: 'A' });
   });
   it('never claims a better grade than the real one after the doors alone', () => {
-    expect(steps[0]).toMatchObject({ score: 0, grade: 'F' }); // the homelab is still F with the doors closed
+    expect(steps[0]).toMatchObject({ score: 10, grade: 'F' }); // the homelab is still F with the doors closed
   });
   it('climbs monotonically', () => {
     for (let i = 1; i < steps.length; i++) expect(steps[i].score).toBeGreaterThanOrEqual(steps[i - 1].score);
